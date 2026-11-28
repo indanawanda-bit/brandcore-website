@@ -3,27 +3,40 @@ import PromoPopup from "./components/PromoPopup";
 
 
 
-export default function Home(){
+export default async function Home(){
+ const bannerResponse = await fetch("https://apps.brandcore.id/api/public/website-banner", { cache: "no-store" }).catch(() => null);
+ const bannerPayload = bannerResponse?.ok ? await bannerResponse.json().catch(() => null) : null;
+ const bannerEnabled = bannerResponse?.ok ? !!bannerPayload?.banner : true;
+ const banner = bannerPayload?.banner || {
+  eyebrow: "PENAWARAN KHUSUS BRANDCORE", title: "Publikasi di 100+ Media",
+  description: "Perluas jangkauan brand dan tingkatkan eksposur melalui publikasi di jaringan media online.",
+  original_price: 4000000, promo_price: 2000000, discount_label: "DISKON 50%",
+  price_caption: "Harga promo", footnote: "Untuk publikasi 100+ media",
+  cta_text: "Klaim Promo via WhatsApp",
+  cta_url: "https://wa.me/6281286897880?text=Halo%20BrandCore%2C%20saya%20tertarik%20dengan%20promo%20publikasi%20100%2B%20media.",
+  background_start: "#751f32", background_end: "#a7354a", image_url: null
+ };
+ const formatPromoPrice = (value:number) => new Intl.NumberFormat("id-ID", { style:"currency", currency:"IDR", maximumFractionDigits:0 }).format(Number(value)||0);
  return <><main><section className="hero"><div className="shell hero-layout"><div className="hero-copy"><div className="eyebrow">Strategic Communication · Media · Digital Visibility</div><h1>Digital PR Agency untuk membangun <em>reputasi dan visibilitas brand.</em></h1><p className="lead">BrandCore adalah Digital PR Agency yang membantu organisasi membangun reputasi, memperkuat hubungan dengan media, mendistribusikan informasi, dan meningkatkan visibilitas digital melalui strategi komunikasi yang terukur.</p><div className="actions"><Link className="btn" href="/contact">Diskusikan kebutuhan Anda ↗</Link><Link className="btn outline" href="/services">Lihat seluruh layanan</Link></div><div className="herofoot"><div><strong>01</strong>Strategic PR</div><div><strong>02</strong>Media Relations</div><div><strong>03</strong>Digital Visibility</div></div></div><div className="agency-visual" role="img" aria-label="Ilustrasi ekosistem Digital PR Agency yang menghubungkan brand, media, audiens, dan kanal digital"><div className="agency-glow"></div><div className="agency-ring ring-outer"></div><div className="agency-ring ring-inner"></div><div className="agency-connectors"><i></i><i></i><i></i><i></i></div><div className="agency-core"><span className="core-orbit"></span><img className="agency-brand-logo" src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="BrandCore" /><small>DIGITAL PR AGENCY</small></div><div className="agency-node node-media"><span className="node-icon">M</span><b>MEDIA</b><small>Relations & Coverage</small></div><div className="agency-node node-brand"><span className="node-icon">B</span><b>BRAND</b><small>Reputation & Trust</small></div><div className="agency-node node-audience"><span className="node-icon">A</span><b>AUDIENCE</b><small>Engagement & Reach</small></div><div className="agency-node node-digital"><span className="node-icon">D</span><b>DIGITAL</b><small>Search & Visibility</small></div><div className="agency-caption"><span className="caption-pulse"></span> STRATEGY · STORY · IMPACT</div><div className="agency-float float-top"><span>↗</span><div><b>Strategic communication</b><small>From insight to action</small></div></div><div className="agency-float float-bottom"><span>◎</span><div><b>Connected ecosystem</b><small>Media · Brand · People</small></div></div></div></div></section>
- <section className="promo-section" aria-label="Promo publikasi media">
+ {bannerEnabled && <section className="promo-section" aria-label="Promo publikasi media">
   <div className="shell">
-   <div className="promo-banner">
+   <div className="promo-banner" style={{backgroundImage: banner.image_url ? "linear-gradient(110deg, "+banner.background_start+", "+banner.background_end+"), url("+banner.image_url+")" : "linear-gradient(110deg, "+banner.background_start+", "+banner.background_end+")", backgroundSize:"cover", backgroundPosition:"center"}}>
     <div className="promo-copy">
-     <div className="promo-kicker"><span className="promo-dot"></span> PENAWARAN KHUSUS BRANDCORE</div>
-     <h2>Publikasi di <em>100+ Media</em></h2>
-     <p>Perluas jangkauan brand dan tingkatkan eksposur melalui publikasi di jaringan media online.</p>
-     <a className="promo-cta" href="https://wa.me/6281286897880?text=Halo%20BrandCore%2C%20saya%20tertarik%20dengan%20promo%20publikasi%20100%2B%20media%20seharga%20Rp2.000.000.">Klaim Promo via WhatsApp <span aria-hidden="true">↗</span></a>
+     <div className="promo-kicker"><span className="promo-dot"></span> {banner.eyebrow}</div>
+     <h2>{banner.title}</h2>
+     <p>{banner.description}</p>
+     <a className="promo-cta" href={banner.cta_url} target="_blank" rel="noopener noreferrer">{banner.cta_text} <span aria-hidden="true">↗</span></a>
     </div>
     <div className="promo-price">
-     <span className="promo-badge">DISKON 50%</span>
-     <span className="promo-old-price">Rp4.000.000</span>
-     <span className="promo-price-label">Harga promo</span>
-     <strong>Rp2.000.000</strong>
-     <small>Untuk publikasi 100+ media</small>
+     <span className="promo-badge">{banner.discount_label}</span>
+     <span className="promo-old-price">{formatPromoPrice(banner.original_price)}</span>
+     <span className="promo-price-label">{banner.price_caption}</span>
+     <strong>{formatPromoPrice(banner.promo_price)}</strong>
+     <small>{banner.footnote}</small>
     </div>
    </div>
   </div>
- </section>
+ </section>}
  <section className="section featured-solutions"><div className="shell"><div className="sectionhead"><div><div className="eyebrow">What BrandCore delivers</div><h2>Strategi PR dan digital<br/>yang saling terhubung.</h2></div><p>Mulai dari pengelolaan PR dengan CorePR, distribusi press release ke media, hingga SEO untuk memperkuat visibilitas organik. Semua dirancang untuk mendukung kebutuhan komunikasi dan pertumbuhan brand.</p></div><div className="solution-grid">
 <article className="solution-card solution-corepr"><div className="solution-index">01 / DIGITAL PRODUCT</div><div className="solution-tag">PLATFORM MANAJEMEN PR</div><h3>CorePR</h3><p>Kurangi pekerjaan PR yang repetitif. Kelola publikasi, media, aktivitas, dan laporan dalam satu workspace. Tempel URL artikel untuk mengekstrak informasi publikasi secara otomatis, lalu tinjau hasilnya sebelum disimpan.</p><ul><li>Ekstraksi data artikel dari URL</li><li>Pengelolaan publikasi dan media</li><li>Analisis sentimen berbantuan AI</li><li>Workspace dan pelaporan PR</li></ul><Link className="btn light" href="/products/corepr">Jelajahi CorePR ↗</Link><a className="solution-secondary" href="https://apps.brandcore.id/register">Mulai gunakan CorePR ↗</a></article>
 <article className="solution-card"><div className="solution-index">02 / MEDIA DISTRIBUTION</div><div className="solution-tag">PRESS RELEASE DISTRIBUTION</div><h3>Distribusi Press Release</h3><p>Perluas jangkauan informasi perusahaan melalui distribusi press release ke jaringan media online. BrandCore membantu menyiapkan kebutuhan publikasi, mengelola distribusi, dan menyusun rekap hasil penayangan.</p><ul><li>Review materi dan kesiapan publikasi</li><li>Rekomendasi media sesuai kebutuhan</li><li>Koordinasi dan distribusi ke media</li><li>Rekap tautan publikasi dan coverage</li></ul><Link className="textlink" href="/services/press-release-distribution">Pelajari layanan distribusi ↗</Link></article>
