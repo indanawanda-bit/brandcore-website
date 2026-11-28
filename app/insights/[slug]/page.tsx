@@ -43,6 +43,22 @@ export default async function InsightArticlePage({params}:{params:Promise<{slug:
   <section className="pagehero"><div className="shell"><div className="eyebrow"><Link href="/insights" style={{color:"inherit",textDecoration:"none"}}>Insights</Link> / {a.category}</div><h1>{a.title}</h1><p>{a.excerpt}</p><div style={{fontSize:11,color:"#8992a0",marginTop:18}}>{a.author_name} · {a.published_at?new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""}</div>{a.cover_image_url&&<img src={a.cover_image_url} alt={a.title} style={{display:"block",width:"100%",maxHeight:470,objectFit:"cover",borderRadius:14,marginTop:34}}/>}</div></section>
   <section className="content"><div className="shell" style={{maxWidth:900}}>
    <style>{`.insight-rich-content{color:#4c5667;font-size:17px;line-height:1.9}.insight-rich-content p{margin:0 0 22px}.insight-rich-content h2{font-size:27px;line-height:1.3;color:#202124;margin:42px 0 16px}.insight-rich-content h3{font-size:21px;color:#202124;margin:32px 0 12px}.insight-rich-content ul,.insight-rich-content ol{padding-left:26px;margin:0 0 24px}.insight-rich-content li{padding-left:5px;margin:7px 0}.insight-rich-content img{display:block;max-width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:12px;margin:28px auto}.insight-rich-content blockquote{border-left:3px solid #962d42;padding:8px 20px;margin:26px 0;color:#626d7d;background:#f7f2f2}.insight-rich-content a{color:#922c40;text-decoration:underline}`}</style><article>{renderBlocks(a.content)}</article>
+   <section aria-label="CTA BrandCore" style={{marginTop:54,padding:"34px 36px",borderRadius:16,background:"linear-gradient(120deg,#241f22 0%,#49232d 58%,#8f293f 100%)",color:"#fff",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:24}}>
+    <div style={{maxWidth:560}}>
+     <div style={{fontSize:10,fontWeight:800,letterSpacing:2,color:"#edc5cc",marginBottom:10}}>LANGKAH BERIKUTNYA · BRANDCORE</div>
+     <h2 style={{fontSize:27,lineHeight:1.25,margin:"0 0 12px",color:"#fff"}}>Saatnya mengubah insight menjadi aksi komunikasi.</h2>
+     <p style={{fontSize:14,lineHeight:1.7,margin:0,color:"#f1e6e8"}}>Kelola pekerjaan PR dengan CorePR, perluas jangkauan melalui distribusi media, atau perkuat visibilitas organik bersama BrandCore.</p>
+    </div>
+    <div style={{display:"flex",flexDirection:"column",gap:10,minWidth:190}}>
+     <a href="https://apps.brandcore.id/register" style={{display:"inline-block",textAlign:"center",padding:"13px 18px",borderRadius:8,background:"#fff",color:"#82283b",fontWeight:800,fontSize:13,textDecoration:"none"}}>Mulai Gunakan CorePR ↗</a>
+     <a href="https://www.brandcore.id/contact" style={{display:"inline-block",textAlign:"center",padding:"12px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.55)",color:"#fff",fontWeight:700,fontSize:13,textDecoration:"none"}}>Konsultasi dengan BrandCore ↗</a>
+    </div>
+    <div style={{width:"100%",borderTop:"1px solid rgba(255,255,255,.2)",paddingTop:14,display:"flex",gap:18,flexWrap:"wrap",fontSize:12}}>
+     <a href="https://www.brandcore.id/services/press-release-distribution" style={{color:"#fff",textDecoration:"underline"}}>Distribusi Press Release</a>
+     <a href="https://www.brandcore.id/services/seo" style={{color:"#fff",textDecoration:"underline"}}>SEO Services</a>
+     <a href="https://www.brandcore.id/services/media-intelligence" style={{color:"#fff",textDecoration:"underline"}}>Media Intelligence</a>
+    </div>
+   </section>
    <div style={{borderTop:"1px solid #e7e9ee",marginTop:48,paddingTop:22}}><Link href="/insights" style={{color:"#8d293b",fontWeight:800,textDecoration:"none",fontSize:13}}>← Kembali ke Insights</Link></div>
   </div></section>
  </main>;
