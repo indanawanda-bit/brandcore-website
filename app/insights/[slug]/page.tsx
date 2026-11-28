@@ -7,30 +7,30 @@ async function getArticle(slug:string):Promise<Article|null>{
 }
 function escapeHtml(value:string){return value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
 function markdownToHtml(content:string){
- return content.split(/\\r?\\n\\s*\\r?\\n/).map(block=>{
+ return content.split(/\r?\n\s*\r?\n/).map(block=>{
   const t=block.trim();if(!t)return "";
-  const inline=(s:string)=>escapeHtml(s).replace(/\\*\\*(.+?)\\*\\*/g,"<strong>$1</strong>").replace(/\\*(.+?)\\*/g,"<em>$1</em>");
+  const inline=(s:string)=>escapeHtml(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>");
   if(t.startsWith("### "))return "<h3>"+inline(t.slice(4))+"</h3>";
   if(t.startsWith("## "))return "<h2>"+inline(t.slice(3))+"</h2>";
   if(t.startsWith("# "))return "<h2>"+inline(t.slice(2))+"</h2>";
-  const lines=t.split("\\n");
+  const lines=t.split("\n");
   if(lines.every(x=>/^[-*] /.test(x)))return "<ul>"+lines.map(x=>"<li>"+inline(x.replace(/^[-*] /,""))+"</li>").join("")+"</ul>";
-  if(lines.every(x=>/^\\d+\\. /.test(x)))return "<ol>"+lines.map(x=>"<li>"+inline(x.replace(/^\\d+\\. /,""))+"</li>").join("")+"</ol>";
+  if(lines.every(x=>/^\d+\. /.test(x)))return "<ol>"+lines.map(x=>"<li>"+inline(x.replace(/^\d+\. /,""))+"</li>").join("")+"</ol>";
   return "<p>"+lines.map(inline).join("<br>")+"</p>";
  }).join("");
 }
 function safeArticleHtml(content:string){
- const source=/<\\/?(p|h[1-6]|ul|ol|li|strong|b|em|i|u|blockquote|a|img|br)\\b/i.test(content)?content:markdownToHtml(content);
- return source.replace(/<(script|style|iframe|object|embed)[^>]*>[\\s\\S]*?<\\/\\1>/gi,"")
- .replace(/\\s+on[a-z]+\\s*=\\s*("[^"]*"|'[^']*'|[^\\s>]+)/gi,"")
- .replace(/\\s+(href|src)\\s*=\\s*("|')\\s*(javascript:|data:)[\\s\\S]*?\\2/gi,"")
- .replace(/<([a-z][a-z0-9]*)\\b([^>]*)>/gi,(all,tag,attrs)=>{
+ const source=/<\/?(p|h[1-6]|ul|ol|li|strong|b|em|i|u|blockquote|a|img|br)\b/i.test(content)?content:markdownToHtml(content);
+ return source.replace(/<(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\/\1>/gi,"")
+ .replace(/\s+on[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi,"")
+ .replace(/\s+(href|src)\s*=\s*("|')\s*(javascript:|data:)[\s\S]*?\2/gi,"")
+ .replace(/<([a-z][a-z0-9]*)\b([^>]*)>/gi,(all,tag,attrs)=>{
   const t=tag.toLowerCase(),allowed=["p","h2","h3","h4","ul","ol","li","strong","b","em","i","u","blockquote","a","img","br"];
   if(!allowed.includes(t))return "";
-  if(t==="img"){const src=attrs.match(/\\bsrc\\s*=\\s*("|')(https?:\\/\\/[^"']+)\\1/i)?.[2];const alt=attrs.match(/\\balt\\s*=\\s*("|')([^"']*)\\1/i)?.[2]||"";return src?'<img src="'+src+'" alt="'+escapeHtml(alt)+'" loading="lazy" />':"";}
-  if(t==="a"){const href=attrs.match(/\\bhref\\s*=\\s*("|')(https?:\\/\\/[^"']+)\\1/i)?.[2];return href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">':"<span>";}
+  if(t==="img"){const src=attrs.match(/\bsrc\s*=\s*("|')(https?:\/\/[^"']+)\1/i)?.[2];const alt=attrs.match(/\balt\s*=\s*("|')([^"']*)\1/i)?.[2]||"";return src?'<img src="'+src+'" alt="'+escapeHtml(alt)+'" loading="lazy" />':"";}
+  if(t==="a"){const href=attrs.match(/\bhref\s*=\s*("|')(https?:\/\/[^"']+)\1/i)?.[2];return href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">':"<span>";}
   return "<"+t+">";
- }).replace(/<\\/([a-z][a-z0-9]*)\\s*>/gi,(all,tag)=>{const t=tag.toLowerCase();return ["p","h2","h3","h4","ul","ol","li","strong","b","em","i","u","blockquote","a"].includes(t)?"</"+t+">":t==="a"?"</span>":"";});
+ }).replace(/<\/([a-z][a-z0-9]*)\s*>/gi,(all,tag)=>{const t=tag.toLowerCase();return ["p","h2","h3","h4","ul","ol","li","strong","b","em","i","u","blockquote","a"].includes(t)?"</"+t+">":t==="a"?"</span>":"";});
 }
 function renderBlocks(content:string){return <div className="insight-rich-content" dangerouslySetInnerHTML={{__html:safeArticleHtml(content)}}/>;}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
