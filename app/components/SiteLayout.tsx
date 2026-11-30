@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FloatingWhatsApp from "./FloatingWhatsApp";
+import MobileMenu from "./MobileMenu";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return <>
@@ -7,7 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <header className="nav"><div className="shell navinner">
       <Link href="/" className="brand brand-logo" aria-label="BrandCore Indonesia — Home"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="Logo BrandCore Indonesia" title="BrandCore Indonesia" width="138" height="155" loading="eager" fetchPriority="high" /></Link>
       <nav className="navlinks" aria-label="Main navigation"><Link href="/about">About</Link><Link href="/services">Services</Link><Link href="/products/corepr">CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link></nav>
-      <Link className="navcta" href="/contact">LET'S TALK ↗</Link>
+      <Link className="navcta" href="/contact">LET'S TALK ↗</Link><MobileMenu />
     </div></header>
     {children}
     <footer className="footer"><div className="shell"><div className="footergrid">
