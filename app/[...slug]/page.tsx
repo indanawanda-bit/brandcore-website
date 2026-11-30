@@ -86,15 +86,15 @@ function DistributionMediaPartners(){
      <small>Login atau daftar untuk mulai memilih media dan melakukan pembayaran.</small>
     </div>
     <div className="distribution-dashboard" aria-label="Ilustrasi daftar pilihan media di dashboard CorePR">
-     <div className="distribution-dashboard-top"><b>CorePR</b><span>Dashboard · Pilih Media</span><span className="distribution-cart">🛒 3</span></div>
+     <div className="distribution-dashboard-top"><b>CorePR</b><span>Dashboard · Pilih Media</span><span className="distribution-cart">🛒</span></div>
      <div className="distribution-dashboard-body">
-      <div className="distribution-dashboard-title"><div><strong>Pilih Media Publikasi</strong><small>Temukan media untuk distribusi press release Anda</small></div><span className="distribution-count">328 Media</span></div>
+      <div className="distribution-dashboard-title"><div><strong>Pilih Media Publikasi</strong><small>Temukan media untuk distribusi press release Anda</small></div><span className="distribution-count">300+ Media</span></div>
       <div className="distribution-searchbar">⌕ &nbsp;Cari nama media atau kategori...</div>
       <div className="distribution-filter-row"><span>Semua Media</span><span>Nasional</span><span>Bisnis</span><span>Teknologi</span><span>Regional</span></div>
       <div className="distribution-media-grid">{featured.slice(0,6).map(media=><div className="distribution-media-card" key={media.name}><img src={media.src} alt={media.name+" logo resmi situs"} loading="lazy"/><b>{media.name}</b><small>Media online</small></div>)}</div>
       <div className="distribution-dashboard-footer"><span>100 media dipilih</span><b>Lanjut ke pemesanan →</b></div>
      </div>
-     <div className="distribution-promo-card"><div className="distribution-promo-heading"><span>◆</span> Paket Promo CorePR <b>PROMO</b></div><div className="distribution-promo-option"><small>PAKET PUBLIKASI</small><strong>100+ Media</strong><del>Rp 2.500.000</del><b>Rp 2.000.000</b><span>Harga promo</span></div><p>Paket pilihan untuk distribusi press release ke media online.</p></div>
+     <div className="distribution-promo-card"><div className="distribution-promo-heading"><span>◆</span> Paket Promo CorePR <b>PROMO</b></div><div className="distribution-promo-option"><small>PAKET PUBLIKASI</small><strong>100+ Media</strong><b>Rp 2.000.000</b><span>Harga promo</span></div><p>Paket pilihan untuk distribusi press release ke media online.</p></div>
      <div className="distribution-order-card"><strong>▤ &nbsp;Ringkasan Pesanan</strong><div><span>Media dipilih</span><b>100 media</b></div><div><span>Total biaya</span><b>Rp 2.000.000</b></div><a href="https://apps.brandcore.id/login" target="_blank" rel="noopener noreferrer">Lanjut ke Pembayaran&nbsp; →</a></div>
     </div>
    </div>
