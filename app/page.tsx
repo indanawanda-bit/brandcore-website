@@ -3,6 +3,17 @@ import PromoPopup from "./components/PromoPopup";
 
 
 
+
+const homeClientNames = ["PLN", "BRI Insurance", "Mandiri Taspen", "Pertamina", "Kementerian Pariwisata", "GoTo", "Indosat", "FLOQ"];
+function HomeClientShowcase(){
+ const loop=[...homeClientNames,...homeClientNames];
+ return <section className="client-showcase home-client-showcase" aria-label="Klien dan organisasi yang bekerja sama dengan BrandCore">
+  <div className="shell"><div className="client-showcase-head"><div><div className="eyebrow">TRUSTED BY ORGANIZATIONS</div><h2>Dipercaya berbagai<br/><em>organisasi dan brand.</em></h2></div><p>Kolaborasi bersama berbagai perusahaan, institusi, dan brand lintas sektor.</p></div></div>
+  <div className="client-marquee" aria-label={homeClientNames.join(", ")}><div className="client-marquee-track">{loop.map((name,i)=><div className="client-logo-tile" key={name+"-"+i}><div className={"client-wordmark client-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}><span>{name}</span></div></div>)}</div></div>
+  <div className="shell"><p className="client-note">Lihat pilihan kolaborasi dan portofolio BrandCore.</p><a className="textlink" href="/portfolio">Jelajahi portfolio ↗</a></div>
+ </section>;
+}
+
 export default async function Home(){
  const bannerResponse = await fetch("https://apps.brandcore.id/api/public/website-banner", { cache: "no-store" }).catch(() => null);
  const bannerPayload = bannerResponse?.ok ? await bannerResponse.json().catch(() => null) : null;
@@ -18,6 +29,7 @@ export default async function Home(){
  };
  const formatPromoPrice = (value:number) => new Intl.NumberFormat("id-ID", { style:"currency", currency:"IDR", maximumFractionDigits:0 }).format(Number(value)||0);
  return <><main><section className="hero"><div className="shell hero-layout"><div className="hero-copy"><div className="eyebrow">Strategic Communication · Media · Digital Visibility</div><h1>Digital PR Agency untuk membangun <em>reputasi dan visibilitas brand.</em></h1><p className="lead">BrandCore adalah Digital PR Agency yang membantu organisasi membangun reputasi, memperkuat hubungan dengan media, mendistribusikan informasi, dan meningkatkan visibilitas digital melalui strategi komunikasi yang terukur.</p><div className="actions"><Link className="btn" href="/contact">Diskusikan kebutuhan Anda ↗</Link><Link className="btn outline" href="/services">Lihat seluruh layanan</Link></div><div className="herofoot"><div><strong>01</strong>Strategic PR</div><div><strong>02</strong>Media Relations</div><div><strong>03</strong>Digital Visibility</div></div></div><div className="agency-visual" role="img" aria-label="Ilustrasi ekosistem Digital PR Agency yang menghubungkan brand, media, audiens, dan kanal digital"><div className="agency-glow"></div><div className="agency-ring ring-outer"></div><div className="agency-ring ring-inner"></div><div className="agency-connectors"><i></i><i></i><i></i><i></i></div><div className="agency-core"><span className="core-orbit"></span><img className="agency-brand-logo" src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="BrandCore" /><small>DIGITAL PR AGENCY</small></div><div className="agency-node node-media"><span className="node-icon">M</span><b>MEDIA</b><small>Relations & Coverage</small></div><div className="agency-node node-brand"><span className="node-icon">B</span><b>BRAND</b><small>Reputation & Trust</small></div><div className="agency-node node-audience"><span className="node-icon">A</span><b>AUDIENCE</b><small>Engagement & Reach</small></div><div className="agency-node node-digital"><span className="node-icon">D</span><b>DIGITAL</b><small>Search & Visibility</small></div><div className="agency-caption"><span className="caption-pulse"></span> STRATEGY · STORY · IMPACT</div><div className="agency-float float-top"><span>↗</span><div><b>Strategic communication</b><small>From insight to action</small></div></div><div className="agency-float float-bottom"><span>◎</span><div><b>Connected ecosystem</b><small>Media · Brand · People</small></div></div></div></div></section>
+ <HomeClientShowcase />
  {bannerEnabled && <section className="promo-section" aria-label="Promo publikasi media">
   <div className="shell">
    <div className="promo-banner" style={{backgroundImage: banner.image_url ? "linear-gradient(110deg, "+banner.background_start+", "+banner.background_end+"), url("+banner.image_url+")" : "linear-gradient(110deg, "+banner.background_start+", "+banner.background_end+")", backgroundSize:"cover", backgroundPosition:"center"}}>
