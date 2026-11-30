@@ -416,3 +416,28 @@
 
 /* Preserve the page's semantic SEO heading without showing the duplicate intro above the visual hero */
 .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* Promotional package and checkout summary layered over the CorePR product preview */
+.distribution-hero-grid{position:relative;min-height:590px;align-items:center}
+.distribution-hero-copy{padding:26px 0 34px;position:relative;z-index:2}
+.distribution-dashboard{position:relative;z-index:1;margin:22px 0 34px}
+.distribution-promo-card,.distribution-order-card{position:absolute;z-index:4;background:rgba(255,255,255,.97);border:1px solid #eadde1;border-radius:18px;box-shadow:0 18px 42px rgba(55,22,30,.18);backdrop-filter:blur(10px)}
+.distribution-promo-card{left:-110px;bottom:12px;width:250px;padding:17px}
+.distribution-promo-heading{display:flex;align-items:center;gap:8px;font:800 14px Manrope,sans-serif;color:#30272b;margin-bottom:12px}
+.distribution-promo-heading>span{color:#a01e37;font-size:19px}.distribution-promo-heading>b{margin-left:auto;border-radius:20px;background:#a51f39;color:#fff;padding:4px 8px;font-size:9px}
+.distribution-promo-option{position:relative;border:1px solid #e7aab5;background:linear-gradient(145deg,#fff7f8,#fff);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:3px}
+.distribution-promo-option small{font-size:9px;letter-spacing:.1em;color:#9b5360;font-weight:700}
+.distribution-promo-option strong{font:800 19px Manrope,sans-serif;color:#272126}
+.distribution-promo-option del{font-size:11px;color:#999}
+.distribution-promo-option>b{font:800 21px Manrope,sans-serif;color:#9c1e36}
+.distribution-promo-option>span{position:absolute;right:10px;top:10px;font-size:9px;color:#9c1e36;background:#f9e3e7;border-radius:12px;padding:4px 7px}
+.distribution-promo-card p{margin:10px 0 0;color:#80757a;font-size:10px;line-height:1.5}
+.distribution-order-card{right:-22px;bottom:-28px;width:280px;padding:18px}
+.distribution-order-card>strong{display:block;font:800 15px Manrope,sans-serif;color:#2d272b;padding-bottom:12px;border-bottom:1px solid #eee7e9}
+.distribution-order-card>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f0eaec;font-size:11px;color:#6f666b}
+.distribution-order-card>div b{color:#262126}
+.distribution-order-card>a{display:block;text-align:center;margin-top:13px;border-radius:10px;background:linear-gradient(90deg,#971b35,#b52442);color:#fff;text-decoration:none;padding:12px 10px;font:700 12px Manrope,sans-serif;box-shadow:0 6px 14px rgba(151,27,53,.2)}
+.distribution-logo-heading{margin-top:55px}
+@media(max-width:1100px){.distribution-promo-card{left:-35px;bottom:-24px}.distribution-order-card{right:-12px;bottom:-52px}.distribution-hero-grid{margin-bottom:70px}}
+@media(max-width:900px){.distribution-hero-grid{min-height:0;margin-bottom:0}.distribution-dashboard{margin:12px 0 155px}.distribution-promo-card{left:12px;bottom:42px}.distribution-order-card{right:12px;bottom:-75px}.distribution-logo-heading{margin-top:20px}}
+@media(max-width:560px){.distribution-dashboard{margin-bottom:250px}.distribution-promo-card{left:0;bottom:116px;width:210px;padding:12px}.distribution-order-card{right:0;bottom:-95px;width:230px;padding:14px}.distribution-promo-option strong{font-size:16px}.distribution-promo-option>b{font-size:18px}.distribution-logo-heading{margin-top:10px}}
