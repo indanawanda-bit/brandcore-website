@@ -413,3 +413,6 @@
 @media(max-width:900px){.distribution-hero-grid{grid-template-columns:1fr;gap:30px}.distribution-hero-copy{max-width:680px}.distribution-dashboard{max-width:700px;width:100%;margin:0 auto}}
 @media(max-width:560px){.distribution-hero{padding:34px 0}.distribution-dashboard{border-width:6px;border-radius:16px}.distribution-dashboard-body{padding:15px 12px}.distribution-dashboard-title strong{font-size:16px}.distribution-media-grid{gap:7px}.distribution-media-card{min-height:88px;padding:9px}.distribution-media-card b{font-size:10px}.distribution-media-card img{width:26px;height:26px}.distribution-logo-heading{display:block}.distribution-logo-heading small{display:block;margin-top:6px}.distribution-dashboard-top{height:42px}}
 @media(prefers-reduced-motion:reduce){.distribution-dashboard,.distribution-media-card{animation:none}.distribution-real-logos .media-partners-track{animation:none}}
+
+/* Preserve the page's semantic SEO heading without showing the duplicate intro above the visual hero */
+.visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
