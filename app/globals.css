@@ -335,20 +335,13 @@
 .client-marquee:hover .client-marquee-track{animation-play-state:paused}
 .client-logo-tile{width:210px;height:112px;margin-right:16px;display:grid;place-items:center;border:1px solid #eee8e6;background:#fff;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .client-logo-tile:hover{transform:translateY(-4px);border-color:#d9bdc2;box-shadow:0 12px 28px rgba(55,24,29,.07)}
-.client-wordmark{min-height:46px;display:flex;align-items:center;justify-content:center;padding:8px 14px;color:#343033;font-family:Manrope,sans-serif;font-size:22px;font-weight:800;letter-spacing:-.045em;text-align:center;line-height:1.05}
-.client-wordmark span{display:block}
-.client-pln{color:#1478b8;font-size:29px;letter-spacing:.04em}
-.client-bri-insurance{color:#0c4a86;font-size:19px;letter-spacing:-.035em}
-.client-mandiri-taspen{color:#176c9b;font-size:17px;letter-spacing:-.03em}
-.client-pertamina{color:#174d78;font-size:23px;font-style:italic;letter-spacing:-.05em}
-.client-kementerian-pariwisata{color:#8a6335;font-size:13px;letter-spacing:.015em;max-width:180px}
-.client-go-to{color:#147b58;font-size:27px;letter-spacing:-.08em}
-.client-indosat{color:#e4a51d;font-size:23px;letter-spacing:-.045em}
-.client-floq{color:#5846b8;font-size:29px;letter-spacing:.04em}
+.client-logo-image{display:block;width:auto;height:auto;max-width:78%;max-height:64px;object-fit:contain;filter:none}
+.client-image-kementerian-pariwisata{max-height:76px;max-width:68%}
+.client-image-floq{max-width:68%;max-height:58px}
 .client-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .client-grid-tile{min-height:104px;border:1px solid #eee8e6;background:#fdfcfc;display:grid;place-items:center;transition:background .25s ease,transform .25s ease}
 .client-grid-tile:hover{background:#fff;transform:translateY(-3px)}
 .client-note{margin:18px 0 0;color:#929092;font-size:11px;letter-spacing:.02em}
 @keyframes client-marquee-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:760px){.client-showcase{padding:58px 0 66px}.client-showcase-head{display:block}.client-showcase-head p{margin-top:16px}.client-logo-tile{width:168px;height:96px;margin-right:10px}.client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.client-wordmark{font-size:19px}.client-pln,.client-go-to,.client-floq{font-size:24px}.client-kementerian-pariwisata{font-size:12px}}
+@media(max-width:760px){.client-showcase{padding:58px 0 66px}.client-showcase-head{display:block}.client-showcase-head p{margin-top:16px}.client-logo-tile{width:168px;height:96px;margin-right:10px}.client-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.client-logo-image{max-height:54px}.client-image-kementerian-pariwisata{max-height:64px}}
 @media(prefers-reduced-motion:reduce){.client-marquee-track{animation:none;transform:none}.client-marquee{overflow-x:auto}.client-marquee-track{width:max-content}}
