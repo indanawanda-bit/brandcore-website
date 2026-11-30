@@ -372,3 +372,5 @@
 .distribution-corepr-cta p{margin:0;color:var(--muted);font-size:14px;line-height:1.8}
 .distribution-corepr-cta .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:10px}
 @media(max-width:760px){.distribution-corepr-cta{padding:24px;align-items:stretch;flex-direction:column}.distribution-corepr-cta .btn{justify-content:center;width:100%;white-space:normal;text-align:center}}
+.distribution-corepr-preview{margin:48px auto 0;max-width:1160px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid #eadfe1;box-shadow:0 24px 70px rgba(48,24,29,.09)}
+.distribution-corepr-preview img{display:block;width:100%;height:auto}
