@@ -77,6 +77,7 @@ function DistributionMediaPartners(){
  return <section className="media-partners distribution-media-partners" aria-label="Jaringan media distribusi BrandCore">
   <div className="shell"><div className="media-partners-heading"><div><div className="eyebrow">MEDIA DISTRIBUTION NETWORK</div><h2>Jaringan <em>Media Partner</em></h2></div><p>Jangkauan publikasi lintas media nasional dan digital. Daftar media aktual disesuaikan dengan topik, kebutuhan, serta ruang lingkup kerja sama setiap proyek.</p></div></div>
   <div className="media-partners-marquee"><div className="media-partners-track">{loop.map((media,i)=><div className="media-partner-item" key={media.name+"-"+i}><img src={media.src} alt={media.name+" logo"} loading="lazy"/><span>{media.name}</span></div>)}</div></div>
+  <div className="shell"><div className="distribution-corepr-cta"><div><div className="eyebrow">MULAI DISTRIBUSI PRESS RELEASE</div><h2>Pilih media publikasi dan lanjutkan pemesanan di CorePR.</h2><p>Lihat pilihan media, sesuaikan kebutuhan publikasi, lalu lanjutkan proses pemesanan dan pembayaran melalui dashboard CorePR.</p></div><a className="btn" href="https://apps.brandcore.id/login" target="_blank" rel="noopener noreferrer">Pilih Media & Pesan Sekarang <span aria-hidden="true">↗</span></a></div></div>
  </section>;
 }
 
