@@ -4,12 +4,12 @@ import PromoPopup from "./components/PromoPopup";
 
 
 
-const homeClientNames = ["PLN", "BRI Insurance", "Mandiri Taspen", "Pertamina", "Kementerian Pariwisata", "GoTo", "Indosat", "FLOQ"];
+const homeClientAssets = [{"name":"PLN","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Logo%20PLN.svg"},{"name":"BRI Insurance","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/BRI%20Insurance%202025.svg"},{"name":"Mandiri Taspen","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Mandiri%20Taspen.svg"},{"name":"Pertamina","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Pertamina%20Logo.svg"},{"name":"Kementerian Pariwisata","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Lambang%20Kementerian%20Pariwisata%20Republik%20Indonesia%20%282024%29.svg"},{"name":"GoTo","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/GoTo%20logo.svg"},{"name":"Indosat","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Indosat%20Ooredoo%20Hutchison.svg"},{"name":"FLOQ","src":"https://strapi-cms-production-uploads.s3.ap-southeast-3.amazonaws.com/logo_floq_01_1_55c3f91d64.svg"}];
 function HomeClientShowcase(){
- const loop=[...homeClientNames,...homeClientNames];
+ const loop=[...homeClientAssets,...homeClientAssets];
  return <section className="client-showcase home-client-showcase" aria-label="Klien dan organisasi yang bekerja sama dengan BrandCore">
   <div className="shell"><div className="client-showcase-head"><div><div className="eyebrow">TRUSTED BY ORGANIZATIONS</div><h2>Dipercaya berbagai<br/><em>organisasi dan brand.</em></h2></div><p>Kolaborasi bersama berbagai perusahaan, institusi, dan brand lintas sektor.</p></div></div>
-  <div className="client-marquee" aria-label={homeClientNames.join(", ")}><div className="client-marquee-track">{loop.map((name,i)=><div className="client-logo-tile" key={name+"-"+i}><div className={"client-wordmark client-"+name.toLowerCase().replace(/[^a-z0-9]+/g,"-")}><span>{name}</span></div></div>)}</div></div>
+  <div className="client-marquee" aria-label={homeClientAssets.map(x=>x.name).join(", ")}><div className="client-marquee-track">{loop.map((client,i)=><div className="client-logo-tile" key={client.name+"-"+i}><img className="client-logo-image" src={client.src} alt={"Logo resmi "+client.name} loading="lazy"/></div>)}</div></div>
   <div className="shell"><p className="client-note">Lihat pilihan kolaborasi dan portofolio BrandCore.</p><a className="textlink" href="/portfolio">Jelajahi portfolio ↗</a></div>
  </section>;
 }
