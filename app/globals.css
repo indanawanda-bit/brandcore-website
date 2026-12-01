@@ -765,3 +765,28 @@
 .promo-carousel .corepr-yearly{padding:7px 8px;border-radius:3px;background:#eee2e3;color:#79263a;font-size:8px;font-weight:800}
 @media(max-width:900px){.promo-carousel .corepr-subscription-banner{height:auto;min-height:0;max-height:none;grid-template-columns:1fr}.promo-carousel .corepr-sub-copy{padding:26px 24px;border-right:0;border-bottom:1px solid #eee5e5}.promo-carousel .corepr-sub-visual{height:auto;min-height:250px;padding:18px}.promo-carousel .corepr-dashboard-frame{height:200px}}
 @media(max-width:560px){.promo-carousel .corepr-sub-copy{padding:23px 18px}.promo-carousel .corepr-sub-copy h2{font-size:27px}.promo-carousel .corepr-sub-visual{grid-template-columns:1fr;gap:12px}.promo-carousel .corepr-dashboard-frame{height:170px}.promo-carousel .corepr-plan-stack{grid-template-columns:1fr 1fr}.promo-carousel .corepr-plan-heading,.promo-carousel .corepr-yearly{grid-column:1/-1}.promo-carousel .corepr-plan{align-items:flex-start;flex-direction:column;gap:4px}}
+
+
+/* High-contrast primary CTA: electric lime against BrandCore maroon */
+.promo-carousel .promo-cta,
+.promo-carousel .corepr-sub-cta{
+  background:#D7FF35 !important;
+  color:#211f1b !important;
+  border:1px solid #D7FF35;
+  font-weight:900;
+  box-shadow:0 5px 16px rgba(20,20,10,.16);
+  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.promo-carousel .promo-cta:hover,
+.promo-carousel .corepr-sub-cta:hover{
+  background:#c6f000 !important;
+  border-color:#c6f000;
+  color:#171713 !important;
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(20,20,10,.22);
+}
+.promo-carousel .promo-cta:focus-visible,
+.promo-carousel .corepr-sub-cta:focus-visible{
+  outline:3px solid #211f1b;
+  outline-offset:3px;
+}
