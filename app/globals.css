@@ -790,3 +790,18 @@
   outline:3px solid #211f1b;
   outline-offset:3px;
 }
+
+
+/* WhatsApp green primary CTA */
+.promo-carousel .promo-cta,
+.promo-carousel .corepr-sub-cta{
+  background:#25D366 !important;
+  color:#082b18 !important;
+  border-color:#25D366;
+}
+.promo-carousel .promo-cta:hover,
+.promo-carousel .corepr-sub-cta:hover{
+  background:#1fbd5a !important;
+  border-color:#1fbd5a;
+  color:#062313 !important;
+}
