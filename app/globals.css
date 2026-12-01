@@ -743,3 +743,24 @@
  88%,100%{left:135%;opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.content .shell>div[style*="grid"]>article:before,.service:before,.industry:before,.contactbox:before,.about-steps article:before,.about-principle-grid article:before,.insight-topic-visual:before,.insight-infographic:before{animation:none;display:none}}
+
+/* Distinct CorePR dashboard navigation CTA */
+.navlinks a.nav-corepr-cta{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:11px 15px;border-radius:5px;
+ color:#fff!important;background:linear-gradient(135deg,#9b3048 0%,#762036 100%);
+ border:1px solid rgba(255,255,255,.24);
+ box-shadow:0 5px 14px rgba(112,27,49,.22),inset 0 1px 0 rgba(255,255,255,.22);
+ font-weight:800;letter-spacing:.01em;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.navlinks a.nav-corepr-cta:hover{
+ color:#fff!important;filter:brightness(1.09);transform:translateY(-2px);
+ box-shadow:0 9px 20px rgba(112,27,49,.3),inset 0 1px 0 rgba(255,255,255,.3);
+}
+.mobile-menu-panel a.mobile-corepr-cta{
+ display:block;margin:10px 0;padding:13px 15px;border-radius:6px;
+ background:linear-gradient(135deg,#9b3048,#762036);color:#fff!important;
+ font-weight:800;box-shadow:0 5px 14px rgba(112,27,49,.2);
+}
+@media(max-width:900px){.navlinks a.nav-corepr-cta{padding:9px 10px;font-size:11px}}
