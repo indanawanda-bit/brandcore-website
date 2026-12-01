@@ -8,7 +8,7 @@ function editorialPhoto(a:Article){
  const text=(a.category+" "+a.title).toLowerCase();
  if(text.includes("media")||text.includes("press")||text.includes("relations")) return "https://img.idxchannel.com/images/idx/2024/07/11/MRT_Jakarta_konpers.jpg";
  if(text.includes("digital")||text.includes("seo")||text.includes("visibility")) return "https://pelindo.co.id/uploads/rI1mLbW9rRoKKjUAIm9MFTQNwvKGGeDRKtJzkBPI.jpg";
- return "https://www.bappenas.go.id/files/7439d28a-36e0-4361-947b-1abb7461b971/download";
+ return "https://www.telkom.co.id/minio/show/data/image_upload/news/1575437742794_compress_YLKI%20Dukung%20Telkom%20Prioritaskan%20Pemulihan%20Layanan%20Pelanggan%20Satelit%20Telkom%201.jpeg";
 }
 export const metadata={title:"Insights | BrandCore Indonesia",description:"Perspektif BrandCore tentang komunikasi strategis, reputasi, media intelligence, SEO, GEO, dan transformasi digital.",alternates:{canonical:"/insights"}};
 export default async function InsightsPage(){
