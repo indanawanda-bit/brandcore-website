@@ -4,6 +4,12 @@ type Article={id:string;slug:string;title:string;excerpt:string;category:string;
 async function getArticles():Promise<Article[]>{
  try{const r=await fetch("https://apps.brandcore.id/api/public/insights",{cache:"no-store"});if(!r.ok)return [];const j=await r.json();return j.articles||[];}catch{return [];}
 }
+function editorialPhoto(a:Article){
+ const text=(a.category+" "+a.title).toLowerCase();
+ if(text.includes("media")||text.includes("press")||text.includes("relations")) return "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1400&q=85";
+ if(text.includes("digital")||text.includes("seo")||text.includes("visibility")) return "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1400&q=85";
+ return "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85";
+}
 export const metadata={title:"Insights | BrandCore Indonesia",description:"Perspektif BrandCore tentang komunikasi strategis, reputasi, media intelligence, SEO, GEO, dan transformasi digital.",alternates:{canonical:"/insights"}};
 export default async function InsightsPage(){
  const articles=await getArticles();
@@ -13,7 +19,7 @@ export default async function InsightsPage(){
    {articles.length===0?<div className="contactbox"><h2>Insight terbaru sedang disiapkan.</h2><p className="copy">Tim editorial BrandCore sedang menyiapkan artikel dan perspektif terbaru. Silakan kunjungi kembali dalam waktu dekat.</p></div>:
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:22}}>
      {articles.map(a=><article key={a.id} style={{border:"1px solid #e8eaf0",borderRadius:14,overflow:"hidden",background:"#fff",display:"flex",flexDirection:"column"}}>
-      {a.cover_image_url?<img src={a.cover_image_url} alt={a.title} style={{width:"100%",height:190,objectFit:"cover"}}/>:<div style={{height:190,background:"linear-gradient(135deg,#76283a,#b85a65)",display:"grid",placeItems:"center",color:"#fff",fontSize:13,fontWeight:800,letterSpacing:2}}>BRANDCORE INSIGHTS</div>}
+      <img src={editorialPhoto(a)} alt={a.title+" — fotografi editorial tim komunikasi dan media"} style={{width:"100%",height:220,objectFit:"cover"}}/>
       <div style={{padding:20,display:"flex",flexDirection:"column",flex:1}}><div style={{fontSize:10,fontWeight:800,letterSpacing:1,color:"#9a3042",textTransform:"uppercase"}}>{a.category}</div><h2 style={{fontSize:20,lineHeight:1.3,margin:"10px 0"}}>{a.title}</h2><p style={{fontSize:13,lineHeight:1.7,color:"#687386",margin:"0 0 16px"}}>{a.excerpt}</p><div style={{fontSize:10,color:"#9299a5",marginTop:"auto"}}>{a.author_name} · {new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</div><Link href={"/insights/"+a.slug} style={{marginTop:16,color:"#8d293b",fontSize:12,fontWeight:800,textDecoration:"none"}}>Baca selengkapnya ↗</Link></div>
      </article>)}
     </div>}
