@@ -41,7 +41,6 @@ export default function PromoCarousel({ banner }: { banner: Banner }) {
             </div>
             <div className="corepr-sub-visual">
               <div className="corepr-dashboard-frame"><img src="/corepr-media-preview.svg" alt="Pratinjau antarmuka distribusi media CorePR" /></div>
-              <div className="corepr-sub-person" aria-label="Ilustrasi profesional perempuan Indonesia"><span>BC</span><b>Partner kerja tim PR Anda</b><small>CorePR by BrandCore</small></div>
               <div className="corepr-plan-stack">
                 <div className="corepr-plan-heading">PILIH PAKET LANGGANAN</div>
                 <div className="corepr-plan"><span><b>Starter</b><small>Untuk tim yang baru mulai</small></span><strong>Rp1.190.000<small>/bulan</small></strong></div>
