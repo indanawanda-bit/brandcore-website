@@ -767,54 +767,62 @@
 @media(max-width:560px){.promo-carousel .corepr-sub-copy{padding:23px 18px}.promo-carousel .corepr-sub-copy h2{font-size:27px}.promo-carousel .corepr-sub-visual{grid-template-columns:1fr;gap:12px}.promo-carousel .corepr-dashboard-frame{height:170px}.promo-carousel .corepr-plan-stack{grid-template-columns:1fr 1fr}.promo-carousel .corepr-plan-heading,.promo-carousel .corepr-yearly{grid-column:1/-1}.promo-carousel .corepr-plan{align-items:flex-start;flex-direction:column;gap:4px}}
 
 
-/* High-contrast primary CTA: electric lime against BrandCore maroon */
-.promo-carousel .promo-cta,
-.promo-carousel .corepr-sub-cta{
-  background:#D7FF35 !important;
-  color:#211f1b !important;
-  border:1px solid #D7FF35;
-  font-weight:900;
-  box-shadow:0 5px 16px rgba(20,20,10,.16);
-  transition:transform .18s ease,background .18s ease,box-shadow .18s ease;
-}
-.promo-carousel .promo-cta:hover,
-.promo-carousel .corepr-sub-cta:hover{
-  background:#c6f000 !important;
-  border-color:#c6f000;
-  color:#171713 !important;
-  transform:translateY(-2px);
-  box-shadow:0 8px 20px rgba(20,20,10,.22);
-}
-.promo-carousel .promo-cta:focus-visible,
-.promo-carousel .corepr-sub-cta:focus-visible{
-  outline:3px solid #211f1b;
-  outline-offset:3px;
-}
-
-
-/* WhatsApp green primary CTA */
-.promo-carousel .promo-cta,
-.promo-carousel .corepr-sub-cta{
-  background:#25D366 !important;
-  color:#082b18 !important;
-  border-color:#25D366;
-}
-.promo-carousel .promo-cta:hover,
-.promo-carousel .corepr-sub-cta:hover{
-  background:#1fbd5a !important;
-  border-color:#1fbd5a;
-  color:#062313 !important;
-}
-
-
-/* BrandCore CTA system: consistent WhatsApp green across the website */
-:root{--cta-green:#25D366;--cta-green-hover:#1fbd5a;--cta-ink:#082b18}
+/* BrandCore CTA system: maroon with a clear, restrained attention cue */
+:root{--cta-maroon:#8f2638;--cta-maroon-dark:#681b2a;--cta-ink:#fff}
 a.btn,button.btn,.navcta,.promo-cta,.corepr-sub-cta,
 .navlinks a.nav-corepr-cta,.mobile-menu-panel a.mobile-corepr-cta{
-  background:var(--cta-green)!important;border-color:var(--cta-green)!important;color:var(--cta-ink)!important;
+  position:relative;
+  isolation:isolate;
+  overflow:visible;
+  background:linear-gradient(135deg,#a43b50 0%,#842238 58%,#681b2a 100%)!important;
+  border:1px solid rgba(255,255,255,.18)!important;
+  color:var(--cta-ink)!important;
+  box-shadow:0 5px 0 rgba(75,15,29,.2),0 8px 18px rgba(104,27,42,.22),inset 0 1px 0 rgba(255,255,255,.2);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+a.btn:after,button.btn:after,.navcta:after,.promo-cta:after,.corepr-sub-cta:after,
+.navlinks a.nav-corepr-cta:after,.mobile-menu-panel a.mobile-corepr-cta:after{
+  content:"";
+  position:absolute;
+  inset:-4px;
+  z-index:-1;
+  border:1px solid rgba(143,38,56,.38);
+  border-radius:inherit;
+  opacity:0;
+  transform:scale(.94);
+  transition:opacity .2s ease,transform .2s ease;
+  pointer-events:none;
 }
 a.btn:hover,button.btn:hover,.navcta:hover,.promo-cta:hover,.corepr-sub-cta:hover,
 .navlinks a.nav-corepr-cta:hover,.mobile-menu-panel a.mobile-corepr-cta:hover{
-  background:var(--cta-green-hover)!important;border-color:var(--cta-green-hover)!important;color:#062313!important;
+  background:linear-gradient(135deg,#ad4559 0%,#8f2638 58%,#741d30 100%)!important;
+  color:#fff!important;
+  transform:translateY(-2px);
+  filter:saturate(1.08);
+  box-shadow:0 7px 0 rgba(75,15,29,.16),0 12px 24px rgba(104,27,42,.3),inset 0 1px 0 rgba(255,255,255,.25);
 }
-a.btn.outline{background:var(--cta-green)!important;border-color:var(--cta-green)!important;color:var(--cta-ink)!important}
+a.btn:hover:after,button.btn:hover:after,.navcta:hover:after,.promo-cta:hover:after,.corepr-sub-cta:hover:after,
+.navlinks a.nav-corepr-cta:hover:after,.mobile-menu-panel a.mobile-corepr-cta:hover:after{
+  opacity:1;
+  transform:scale(1);
+}
+a.btn:focus-visible,button.btn:focus-visible,.navcta:focus-visible,.promo-cta:focus-visible,.corepr-sub-cta:focus-visible,
+.navlinks a.nav-corepr-cta:focus-visible,.mobile-menu-panel a.mobile-corepr-cta:focus-visible{
+  outline:3px solid #c98b98;
+  outline-offset:4px;
+}
+a.btn.outline{background:linear-gradient(135deg,#a43b50,#681b2a)!important;border-color:#8f2638!important;color:#fff!important}
+@media(prefers-reduced-motion:no-preference){
+  .actions a.btn:first-child,.cta a.btn,.promo-cta,.corepr-sub-cta,.navcta{
+    animation:cta-attention 3.8s ease-in-out 1.2s 2;
+  }
+  @keyframes cta-attention{
+    0%,72%,100%{box-shadow:0 5px 0 rgba(75,15,29,.2),0 8px 18px rgba(104,27,42,.22),inset 0 1px 0 rgba(255,255,255,.2)}
+    78%{box-shadow:0 5px 0 rgba(75,15,29,.2),0 8px 18px rgba(104,27,42,.22),0 0 0 5px rgba(143,38,56,.13),inset 0 1px 0 rgba(255,255,255,.2)}
+    84%{box-shadow:0 5px 0 rgba(75,15,29,.2),0 8px 18px rgba(104,27,42,.22),0 0 0 9px rgba(143,38,56,0),inset 0 1px 0 rgba(255,255,255,.2)}
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  a.btn,button.btn,.navcta,.promo-cta,.corepr-sub-cta,
+  .navlinks a.nav-corepr-cta,.mobile-menu-panel a.mobile-corepr-cta{animation:none!important;transition:none!important}
+}
