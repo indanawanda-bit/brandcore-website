@@ -80,10 +80,11 @@ function safeArticleHtml(content:string){
 }
 function renderBlocks(content:string,article:Article){
  const html=safeArticleHtml(content);
- const blocks=html.split(/(?<=<\\/p>)/i);
- const insertAt=Math.min(2,Math.max(1,blocks.length-1));
- const before=blocks.slice(0,insertAt).join("");
- const after=blocks.slice(insertAt).join("");
+ const first=html.indexOf("</p>");
+ const second=first>=0?html.indexOf("</p>",first+4):-1;
+ const splitAt=second>=0?second+4:first>=0?first+4:Math.floor(html.length/2);
+ const before=html.slice(0,splitAt);
+ const after=html.slice(splitAt);
  return <div className="insight-rich-content"><div dangerouslySetInnerHTML={{__html:before}}/><ArticleInfographic article={article}/><div dangerouslySetInnerHTML={{__html:after}}/></div>;
 }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
