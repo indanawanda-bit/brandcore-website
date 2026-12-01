@@ -643,3 +643,7 @@
 .insight-info-step i{font:800 10px Manrope,sans-serif;color:#b27a88;font-style:normal}.insight-info-step b{font:800 12px Manrope,sans-serif;color:#4a343c}.insight-info-step em{position:absolute;right:-12px;top:39px;z-index:2;color:#92243a;font-style:normal;font-weight:900}
 .insight-info-bottom{border-top:1px solid #eadde0;margin-top:18px;padding-top:14px;font-size:8px}.insight-info-bottom b{color:#92243a}
 @media(max-width:560px){.insight-infographic{padding:17px}.insight-infographic-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.insight-info-step em{display:none}.insight-infographic-head{font-size:7px}}
+
+.insight-topic-flow{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:680px){.insight-topic-flow{grid-template-columns:repeat(2,minmax(0,1fr))!important}.insight-topic-arrow{display:none}}
+@media(max-width:420px){.insight-topic-flow{grid-template-columns:1fr!important}}
