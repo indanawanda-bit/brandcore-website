@@ -805,3 +805,16 @@
   border-color:#1fbd5a;
   color:#062313 !important;
 }
+
+
+/* BrandCore CTA system: consistent WhatsApp green across the website */
+:root{--cta-green:#25D366;--cta-green-hover:#1fbd5a;--cta-ink:#082b18}
+a.btn,button.btn,.navcta,.promo-cta,.corepr-sub-cta,
+.navlinks a.nav-corepr-cta,.mobile-menu-panel a.mobile-corepr-cta{
+  background:var(--cta-green)!important;border-color:var(--cta-green)!important;color:var(--cta-ink)!important;
+}
+a.btn:hover,button.btn:hover,.navcta:hover,.promo-cta:hover,.corepr-sub-cta:hover,
+.navlinks a.nav-corepr-cta:hover,.mobile-menu-panel a.mobile-corepr-cta:hover{
+  background:var(--cta-green-hover)!important;border-color:var(--cta-green-hover)!important;color:#062313!important;
+}
+a.btn.outline{background:var(--cta-green)!important;border-color:var(--cta-green)!important;color:var(--cta-ink)!important}
