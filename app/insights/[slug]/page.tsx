@@ -15,14 +15,40 @@ function ArticleInfographic({article}:{article:Article}){
  const text=(article.category+" "+article.title).toLowerCase();
  const media=text.includes("media")||text.includes("press")||text.includes("relations");
  const digital=text.includes("digital")||text.includes("seo")||text.includes("visibility");
- const steps=media?["Riset media","Pesan relevan","Distribusi","Relasi berkelanjutan"]:digital?["Temukan","Optimalkan","Publikasikan","Evaluasi"]:["Pemetaan isu","Analisis risiko","Strategi respons","Evaluasi reputasi"];
- const title=media?"Siklus Media Relations":digital?"Kerangka Digital Visibility":"Kerangka Strategic PR";
- const sub=media?"Membangun hubungan media yang kredibel dan berkelanjutan":digital?"Membuat brand mudah ditemukan, dipahami, dan dipercaya": "Menghubungkan insight, keputusan, dan komunikasi yang konsisten";
- return <figure className="insight-infographic">
-  <div className="insight-infographic-head"><span>BRANDCORE / VISUAL BRIEF</span><b>INSIGHT FRAMEWORK</b></div>
-  <figcaption><strong>{title}</strong><span>{sub}</span></figcaption>
-  <div className="insight-infographic-flow">{steps.map((step,i)=><div className="insight-info-step" key={step}><i>{String(i+1).padStart(2,"0")}</i><b>{step}</b>{i<steps.length-1&&<em>→</em>}</div>)}</div>
-  <div className="insight-info-bottom"><span>{media?"TRUST · RELEVANCE · CONSISTENCY":digital?"DISCOVERABILITY · RELEVANCE · TRUST":"CONTEXT · CLARITY · READINESS"}</span><b>BRANDCORE</b></div>
+ const title=media?"Dari brief hingga publikasi yang relevan":digital?"Bagaimana brand ditemukan di ruang digital":"Peta kesiapan komunikasi saat isu berkembang";
+ const intro=media?"Alur kerja media relations yang menghubungkan kebutuhan organisasi dengan kebutuhan redaksi.":digital?"Perjalanan audiens dari kebutuhan informasi hingga menemukan dan mempercayai brand.":"Kerangka pengelolaan isu: mengenali sinyal, memverifikasi fakta, lalu merespons secara terukur.";
+ const stages=media?[
+  ["01","Pahami cerita","Brief, tujuan komunikasi, dan fakta terverifikasi"],
+  ["02","Petakan media","Beat redaksi, audiens, dan relevansi topik"],
+  ["03","Bangun pendekatan","Angle berita, materi, dan narasumber"],
+  ["04","Tindak lanjuti","Distribusi, follow-up, dan hubungan jangka panjang"]
+ ]:digital?[
+  ["01","Search intent","Pahami pertanyaan dan kebutuhan audiens"],
+  ["02","Fondasi teknis","Pastikan halaman mudah dirayapi dan diakses"],
+  ["03","Konten tepercaya","Jawab kebutuhan dengan informasi yang jelas"],
+  ["04","Ukur & perbaiki","Pantau impresi, klik, dan kualitas kunjungan"]
+ ]:[
+  ["01","Deteksi sinyal","Pantau isu, percakapan, dan perubahan sentimen"],
+  ["02","Verifikasi fakta","Pisahkan fakta, asumsi, dan informasi yang belum pasti"],
+  ["03","Tentukan respons","Selaraskan pemilik isu, pesan, dan juru bicara"],
+  ["04","Evaluasi dampak","Pantau perkembangan dan perbarui informasi"]
+ ];
+ const metrics=media?["Relevansi angle","Kualitas media","Respons redaksi"]:digital?["Impresi pencarian","CTR organik","Engagement konten"]:["Kecepatan verifikasi","Konsistensi pesan","Perkembangan isu"];
+ return <figure className="insight-topic-visual" style={{margin:"34px 0",padding:"26px",border:"1px solid #eadde0",borderRadius:16,background:"#fbf7f7"}}>
+  <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap",fontSize:10,fontWeight:800,letterSpacing:1.4,color:"#922c40"}}><span>BRANDCORE · {media?"MEDIA RELATIONS":digital?"DIGITAL VISIBILITY":"STRATEGIC PR"}</span><span>ALUR KERJA</span></div>
+  <figcaption style={{margin:"18px 0 7px",fontSize:23,lineHeight:1.25,fontWeight:800,color:"#2b2528"}}>{title}</figcaption>
+  <p style={{margin:"0 0 22px",fontSize:13,lineHeight:1.7,color:"#756970"}}>{intro}</p>
+  <div className="insight-topic-flow" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:9}}>
+   {stages.map(([n,t,d],i)=><div key={n} style={{position:"relative",minHeight:145,padding:"14px 12px",border:"1px solid #eadde0",borderRadius:11,background:"#fff",display:"flex",flexDirection:"column",gap:10}}>
+    <span style={{fontSize:11,fontWeight:900,color:"#b46c7b"}}>{n}</span><b style={{fontSize:13,lineHeight:1.35,color:"#482e37"}}>{t}</b><span style={{fontSize:11,lineHeight:1.55,color:"#756970"}}>{d}</span>
+    {i<3&&<span className="insight-topic-arrow" style={{position:"absolute",right:-10,top:55,zIndex:1,color:"#922c40",fontSize:18,fontWeight:900}}>›</span>}
+   </div>)}
+  </div>
+  <div style={{marginTop:18,paddingTop:15,borderTop:"1px solid #eadde0"}}>
+   <b style={{display:"block",fontSize:10,letterSpacing:1,color:"#922c40",marginBottom:10}}>INDIKATOR YANG DAPAT DIEVALUASI</b>
+   <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{metrics.map(m=><span key={m} style={{padding:"7px 10px",borderRadius:30,background:"#f2e6e9",color:"#633846",fontSize:11,fontWeight:700}}>{m}</span>)}</div>
+  </div>
+  <div style={{marginTop:14,fontSize:10,color:"#897b80"}}>Kerangka ilustratif untuk membantu memahami proses; bukan data hasil proyek atau jaminan capaian.</div>
  </figure>;
 }
 function escapeHtml(value:string){return value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -52,7 +78,14 @@ function safeArticleHtml(content:string){
   return "<"+t+">";
  }).replace(/<\/([a-z][a-z0-9]*)\s*>/gi,(all,tag)=>{const t=tag.toLowerCase();return ["p","h2","h3","h4","ul","ol","li","strong","b","em","i","u","blockquote","a"].includes(t)?"</"+t+">":t==="a"?"</span>":"";});
 }
-function renderBlocks(content:string){return <div className="insight-rich-content" dangerouslySetInnerHTML={{__html:safeArticleHtml(content)}}/>;}
+function renderBlocks(content:string,article:Article){
+ const html=safeArticleHtml(content);
+ const blocks=html.split(/(?<=<\\/p>)/i);
+ const insertAt=Math.min(2,Math.max(1,blocks.length-1));
+ const before=blocks.slice(0,insertAt).join("");
+ const after=blocks.slice(insertAt).join("");
+ return <div className="insight-rich-content"><div dangerouslySetInnerHTML={{__html:before}}/><ArticleInfographic article={article}/><div dangerouslySetInnerHTML={{__html:after}}/></div>;
+}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=await getArticle(slug);if(!a)return {};
  return {title:a.seo_title||a.title,description:a.seo_description||a.excerpt,alternates:{canonical:"/insights/"+a.slug},openGraph:{type:"article",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:a.cover_image_url?[a.cover_image_url]:[]},twitter:{card:"summary_large_image",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:a.cover_image_url?[a.cover_image_url]:[]}};
@@ -62,7 +95,7 @@ export default async function InsightArticlePage({params}:{params:Promise<{slug:
  return <main>
   <section className="pagehero insight-hero"><div className="shell insight-hero-inner"><div className="eyebrow"><Link href="/insights" style={{color:"inherit",textDecoration:"none"}}>Insights</Link> / {a.category}</div><h1>{a.title}</h1><p>{a.excerpt}</p><div className="insight-byline">{a.author_name} · {a.published_at?new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""}</div><img className="insight-hero-image" src={editorialPhoto(a)} alt={a.title+" — fotografi editorial profesional untuk komunikasi strategis dan media"} /></div></section>
   <section className="content"><div className="shell insight-article-shell" style={{maxWidth:820,margin:"0 auto"}}>
-   <article>{renderBlocks(a.content)}<ArticleInfographic article={a}/></article>
+   <article>{renderBlocks(a.content,a)}</article>
    <section aria-label="CTA BrandCore" style={{marginTop:54,padding:"34px 36px",borderRadius:16,background:"linear-gradient(120deg,#241f22 0%,#49232d 58%,#8f293f 100%)",color:"#fff",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:24}}>
     <div style={{maxWidth:560}}>
      <div style={{fontSize:10,fontWeight:800,letterSpacing:2,color:"#edc5cc",marginBottom:10}}>LANGKAH BERIKUTNYA · BRANDCORE</div>
