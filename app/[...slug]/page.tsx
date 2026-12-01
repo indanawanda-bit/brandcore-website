@@ -169,18 +169,6 @@ function ReputationDetailSections(){
  </div>;
 }
 
-export async function generateMetadata({params}:{params:Promise<{slug:string[]}>}):Promise<Metadata>{
- const {slug}=await params;
- if(slug.join("/")!=="portfolio") return {};
- return {
-  title:"Portfolio BrandCore | Strategic Communication, PR & Digital Intelligence",
-  description:"Kenali kapabilitas dan pendekatan BrandCore dalam public relations, media intelligence, reputation management, press release distribution, SEO, dan digital campaign.",
-  alternates:{canonical:"https://www.brandcore.id/portfolio"},
-  openGraph:{title:"Portfolio BrandCore | Strategic Communication & Digital Intelligence",description:"Strategi komunikasi, media intelligence, reputasi, dan digital visibility yang dirancang berdasarkan tujuan organisasi.",url:"https://www.brandcore.id/portfolio",type:"website"},
-  twitter:{card:"summary_large_image",title:"Portfolio BrandCore | Strategic Communication & Digital Intelligence",description:"Jelajahi kapabilitas BrandCore dalam PR, media intelligence, reputation management, dan digital visibility."}
- };
-}
-
 function PortfolioExperience(){
  const capabilities=[
   {n:"01",title:"Strategic Communication",tag:"STRATEGY & NARRATIVE",desc:"Merancang pesan, memetakan stakeholder, dan menyelaraskan komunikasi dengan tujuan organisasi.",chips:["Communication strategy","Key messages","Stakeholder mapping"],tone:"strategy"},
