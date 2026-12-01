@@ -21,7 +21,7 @@ export default function MobileMenu(){
      <Link href="/services/reputation-management" onClick={close}>Reputation Management</Link>
      <Link href="/services/digital-intelligence" onClick={close}>Digital Intelligence & Technology</Link>
     </div></details>
-    <Link href="/products/corepr" onClick={close}>CorePR</Link><Link href="/portfolio" onClick={close}>Portfolio</Link><Link href="/insights" onClick={close}>Insights</Link>
+    <Link href="/products/corepr" className="mobile-corepr-cta" onClick={close}>Ke Dashboard CorePR ↗</Link><Link href="/portfolio" onClick={close}>Portfolio</Link><Link href="/insights" onClick={close}>Insights</Link>
     <Link className="mobile-menu-contact" href="/contact" onClick={close}>Let's Talk ↗</Link>
    </nav>
   </div>}
