@@ -847,17 +847,30 @@ a.btn.outline{background:linear-gradient(135deg,#a43b50,#681b2a)!important;borde
 .promo-carousel .corepr-sub-cta:focus-visible{outline-color:#25D366!important}
 
 
-/* Hero CTAs: WhatsApp green, limited to the two requested buttons */
+/* Hero CTAs: flat WhatsApp green, without gloss or effects */
 .hero-copy .actions a.whatsapp-green-cta{
-  background:linear-gradient(135deg,#35e477 0%,#25D366 58%,#1da851 100%)!important;
-  border:1px solid rgba(255,255,255,.35)!important;
-  color:#073b20!important;
-  box-shadow:0 5px 0 rgba(15,105,52,.18),0 8px 18px rgba(37,211,102,.25),inset 0 1px 0 rgba(255,255,255,.35)!important;
+  background:#25D366!important;
+  border:1px solid #25D366!important;
+  color:#fff!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none!important;
+  animation:none!important;
+}
+.hero-copy .actions a.whatsapp-green-cta:before,
+.hero-copy .actions a.whatsapp-green-cta:after{
+  content:none!important;
+  display:none!important;
 }
 .hero-copy .actions a.whatsapp-green-cta:hover{
-  background:linear-gradient(135deg,#4bea87 0%,#20c961 58%,#189b49 100%)!important;
-  color:#073b20!important;
-  box-shadow:0 7px 0 rgba(15,105,52,.15),0 12px 24px rgba(37,211,102,.32),inset 0 1px 0 rgba(255,255,255,.4)!important;
+  background:#20bd5a!important;
+  border-color:#20bd5a!important;
+  color:#fff!important;
+  box-shadow:none!important;
+  transform:none!important;
+  filter:none!important;
 }
-.hero-copy .actions a.whatsapp-green-cta:after{border-color:rgba(37,211,102,.45)!important}
-.hero-copy .actions a.whatsapp-green-cta:focus-visible{outline-color:#25D366!important}
+.hero-copy .actions a.whatsapp-green-cta:focus-visible{
+  outline:2px solid #25D366!important;
+  outline-offset:3px;
+}
