@@ -709,3 +709,34 @@
 .corepr-yearly{padding:8px 10px;text-align:center;border-radius:99px;background:#ffe7a2;color:#66351c;font-size:10px;font-weight:900}
 @media(max-width:900px){.corepr-subscription-banner{grid-template-columns:1fr;padding:28px 24px}.corepr-sub-copy{max-width:none}.corepr-sub-visual{min-height:300px}.corepr-dashboard-frame{width:54%;left:0}.corepr-plan-stack{width:54%}}
 @media(max-width:560px){.corepr-subscription-banner{padding:24px 18px}.corepr-sub-copy h2{font-size:29px}.corepr-sub-visual{min-height:350px;align-items:flex-end}.corepr-dashboard-frame{top:0;left:0;width:78%;height:190px}.corepr-sub-person{left:12%;bottom:0;transform:scale(.82);transform-origin:bottom left}.corepr-plan-stack{width:72%;margin-left:auto;z-index:4}.corepr-plan{padding:8px}.corepr-plan b{font-size:11px}.corepr-plan strong{font-size:10px}.corepr-plan small{font-size:7px}}
+
+
+/* Final carousel alignment: both slides share one fixed desktop frame */
+.promo-carousel .promo-slide{height:312px}
+.promo-carousel .promo-banner,.promo-carousel .corepr-subscription-banner{box-sizing:border-box;height:312px;min-height:312px;max-height:312px}
+.promo-carousel .corepr-subscription-banner{grid-template-columns:.88fr 1.12fr;gap:20px;padding:28px 34px}
+.promo-carousel .corepr-sub-copy h2{font-size:clamp(27px,2.8vw,36px);margin:12px 0 9px}
+.promo-carousel .corepr-sub-copy p{font-size:12px;line-height:1.55;margin-bottom:9px}
+.promo-carousel .corepr-sub-copy ul{gap:6px;margin-bottom:13px}
+.promo-carousel .corepr-sub-copy li{font-size:11px}
+.promo-carousel .corepr-sub-visual{height:240px;min-height:0;max-height:240px}
+.promo-carousel .corepr-dashboard-frame{left:0;top:15px;width:57%;height:205px}
+.promo-carousel .corepr-plan-stack{width:58%;gap:5px}
+.promo-carousel .corepr-plan{padding:8px 10px}
+.promo-carousel .corepr-plan-heading{font-size:8px}
+.promo-carousel .corepr-plan b{font-size:11px}
+.promo-carousel .corepr-plan small{font-size:7px}
+.promo-carousel .corepr-plan strong{font-size:10px}
+.promo-carousel .corepr-yearly{padding:7px;font-size:9px}
+@media(max-width:900px){
+ .promo-carousel .promo-slide{height:auto;min-height:0}
+ .promo-carousel .promo-banner,.promo-carousel .corepr-subscription-banner{height:auto;min-height:312px;max-height:none}
+ .promo-carousel .corepr-subscription-banner{grid-template-columns:1fr;padding:25px 22px}
+ .promo-carousel .corepr-sub-visual{height:250px;min-height:250px}
+}
+@media(max-width:560px){
+ .promo-carousel .promo-banner,.promo-carousel .corepr-subscription-banner{min-height:0;padding:23px 18px}
+ .promo-carousel .corepr-sub-visual{height:310px;min-height:310px}
+ .promo-carousel .corepr-dashboard-frame{height:165px;width:75%;top:0}
+ .promo-carousel .corepr-plan-stack{width:78%;margin-left:auto}
+}
