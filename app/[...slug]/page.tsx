@@ -32,23 +32,29 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const key = slug.join("/");
   const page = pages[key];
   if (!page) return {};
-  const canonicalPath = `/${slug.map(encodeURIComponent).join("/")}`;
-  const title = page.eyebrow === "Legal" ? page.title : `${page.title} | ${page.eyebrow}`;
+  const isPortfolio = key === "portfolio";
+  const canonicalPath = isPortfolio ? "https://www.brandcore.id/portfolio" : `/${slug.map(encodeURIComponent).join("/")}`;
+  const title = isPortfolio
+    ? "Portfolio BrandCore | Strategic Communication, PR & Digital Intelligence"
+    : page.eyebrow === "Legal" ? page.title : `${page.title} | ${page.eyebrow}`;
+  const description = isPortfolio
+    ? "Kenali kapabilitas BrandCore dalam public relations, media intelligence, reputation management, press release distribution, SEO, dan digital campaign."
+    : page.intro;
   return {
     title,
-    description: page.intro,
+    description,
     alternates: { canonical: canonicalPath },
     openGraph: {
       type: "website",
       url: canonicalPath,
-      title: `${title} | BrandCore Indonesia`,
-      description: page.intro,
+      title: isPortfolio ? title : `${title} | BrandCore Indonesia`,
+      description,
       images: [{ url: "https://apps.brandcore.id/brandcore-logo-transparent.png", width: 138, height: 155, alt: "Logo BrandCore Indonesia" }]
     },
     twitter: {
       card: "summary",
-      title: `${title} | BrandCore Indonesia`,
-      description: page.intro,
+      title: isPortfolio ? title : `${title} | BrandCore Indonesia`,
+      description,
       images: ["https://apps.brandcore.id/brandcore-logo-transparent.png"]
     }
   };
