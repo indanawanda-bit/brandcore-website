@@ -58,13 +58,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     : isPressRelease || isLegacyPressRelease
       ? "https://www.brandcore.id/press-release"
       : `/${slug.map(encodeURIComponent).join("/")}`;
-  const title = isPressRelease
-    ? "Jasa Press Release & Publikasi Media Online"
+  const title = isPressRelease || isLegacyPressRelease
+    ? "Jasa Press Release & Publikasi Media Online | BrandCore"
     : isPortfolio
       ? "Portfolio BrandCore | Strategic Communication, PR & Digital Intelligence"
       : page.eyebrow === "Legal" ? page.title : `${page.title} | ${page.eyebrow}`;
-  const description = isPressRelease
-    ? "Jasa press release BrandCore untuk publikasi berita perusahaan dan brand di media online. Pilih media, cek biaya, dan pesan distribusi melalui CorePR."
+  const description = isPressRelease || isLegacyPressRelease
+    ? "Butuh jasa press release untuk perusahaan, brand, atau institusi? BrandCore membantu penulisan, review, dan distribusi berita ke media online. Pilih media sesuai topik, audiens, dan anggaran melalui CorePR."
     : isPortfolio
       ? "Kenali kapabilitas BrandCore dalam public relations, media intelligence, reputation management, press release distribution, SEO, dan digital campaign."
       : page.intro;
