@@ -950,10 +950,10 @@ a.btn.outline{background:linear-gradient(135deg,#a43b50,#681b2a)!important;borde
 .motion-node{position:absolute;z-index:3;display:grid;gap:3px;text-align:center;min-width:75px;padding:9px 11px;border:1px solid #ead4d9;border-radius:8px;background:#fffdfde8;box-shadow:0 7px 20px #612b3710;animation:portfolio-node-float 5s ease-in-out infinite}
 .motion-node b{font:900 9px Manrope,sans-serif;color:#7e2d42;letter-spacing:.09em}
 .motion-node span{font:700 6px Manrope,sans-serif;color:#9b8189;letter-spacing:.13em}
-.node-pr{left:calc(50% - 38px);top:2%;animation-delay:.2s}
-.node-media{right:0;top:43%;animation-delay:1s}
-.node-data{left:calc(50% - 38px);bottom:2%;animation-delay:1.8s}
-.node-digital{left:0;top:43%;animation-delay:2.6s}
+.portfolio-motion-node-pr{left:calc(50% - 38px);top:2%;animation-delay:.2s}
+.portfolio-motion-node-media{right:0;top:43%;animation-delay:1s}
+.portfolio-motion-node-data{left:calc(50% - 38px);bottom:2%;animation-delay:1.8s}
+.portfolio-motion-node-digital{left:0;top:43%;animation-delay:2.6s}
 .motion-caption{position:absolute;z-index:3;bottom:5px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;font:800 7px Manrope,sans-serif;letter-spacing:.15em;color:#9a707b}
 .motion-caption i{width:3px;height:3px;border-radius:50%;background:#a7445c}
 @keyframes portfolio-orbit-spin{to{rotate:360deg}}
