@@ -215,7 +215,23 @@ function PortfolioHeroVisual(){
    <p>Jelajahi pendekatan BrandCore dalam membangun reputasi, memperkuat hubungan media, membaca percakapan publik, dan mengembangkan visibilitas digital. Setiap solusi dirancang berdasarkan tantangan, audiens, dan tujuan organisasi.</p>
    <div className="portfolio-hero-meta"><span>STRATEGIC COMMUNICATION</span><i/><span>MEDIA INTELLIGENCE</span><i/><span>DIGITAL VISIBILITY</span></div>
   </div>
-  <div className="portfolio-hero-brandmark"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="Logo BrandCore Indonesia" width="138" height="155" /></div>
+  <div className="portfolio-hero-motion" aria-hidden="true">
+   <svg className="portfolio-motion-svg" viewBox="0 0 560 380" fill="none">
+    <ellipse className="motion-orbit orbit-a" cx="280" cy="190" rx="225" ry="92"/>
+    <ellipse className="motion-orbit orbit-b" cx="280" cy="190" rx="178" ry="142"/>
+    <ellipse className="motion-orbit orbit-c" cx="280" cy="190" rx="238" ry="150"/>
+    <path className="motion-flow flow-a" d="M36 190 C112 42 426 30 524 190"/>
+    <path className="motion-flow flow-b" d="M36 190 C130 336 438 340 524 190"/>
+    <path className="motion-flow flow-c" d="M280 22 C405 92 422 280 280 358 C138 280 155 92 280 22"/>
+    <circle className="motion-dot dot-a" cx="55" cy="190" r="5"/><circle className="motion-dot dot-b" cx="280" cy="28" r="5"/><circle className="motion-dot dot-c" cx="505" cy="190" r="5"/><circle className="motion-dot dot-d" cx="280" cy="352" r="5"/>
+   </svg>
+   <div className="motion-node node-pr"><b>PR</b><span>STRATEGY</span></div>
+   <div className="motion-node node-media"><b>MEDIA</b><span>RELATIONS</span></div>
+   <div className="motion-node node-data"><b>DATA</b><span>INSIGHT</span></div>
+   <div className="motion-node node-digital"><b>DIGITAL</b><span>VISIBILITY</span></div>
+   <div className="motion-logo"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="Logo resmi BrandCore" width="138" height="155"/><span>BRANDCORE</span></div>
+   <span className="motion-caption">INSIGHT <i/> STRATEGY <i/> IMPACT</span>
+  </div>
  </div>;
 }
 function PortfolioExperience(){
