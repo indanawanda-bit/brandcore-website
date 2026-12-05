@@ -909,3 +909,19 @@ a.btn.outline{background:linear-gradient(135deg,#a43b50,#681b2a)!important;borde
 @media(max-width:900px){.portfolio-hero-layout{grid-template-columns:1fr;gap:28px}.portfolio-hero-visual{max-width:620px;width:100%;margin:0 auto}.portfolio-hero-copy h1{max-width:800px}}
 @media(max-width:560px){.portfolio-hero-layout{gap:24px}.portfolio-hero-visual{height:300px;border-radius:16px}.portfolio-hero-visual:before{width:210px;height:210px}.portfolio-hero-visual:after{width:270px;height:150px}.portfolio-hero-node{min-width:69px;padding:8px 8px}.portfolio-hero-node b{font-size:8px}.hero-node-media{right:3%}.hero-node-digital{left:3%}.hero-node-data{right:13%}.hero-node-trust{left:13%}.portfolio-hero-core{width:88px;height:88px}.portfolio-hero-visual-top{font-size:6px;left:12px;right:12px}.portfolio-hero-visual-foot{font-size:6px;gap:6px}}
 @media(prefers-reduced-motion:reduce){.portfolio-hero-visual:before,.portfolio-hero-visual:after,.hero-link-main,.portfolio-hero-core,.portfolio-hero-node,.portfolio-hero-signal{animation:none!important}}
+
+
+/* Portfolio hero — wide editorial banner with official BrandCore mark */
+.portfolio-pagehero{padding:64px 0 72px;background:linear-gradient(115deg,#f3e9e9 0%,#f8f3f1 58%,#eee2e3 100%)}
+.portfolio-pagehero:after{width:520px;height:520px;right:-180px;top:-240px;opacity:.55}
+.portfolio-hero-banner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:46px;width:100%;min-height:390px;padding:58px 68px;border:1px solid #eadadd;border-radius:22px;background:linear-gradient(110deg,#fffdfd 0%,#fbf6f5 70%,#f5e9eb 100%);box-shadow:0 24px 70px #5a27300d;overflow:hidden}
+.portfolio-hero-banner:before{content:"";position:absolute;width:430px;height:430px;right:-115px;top:-175px;border:1px solid #b77b871c;border-radius:50%;box-shadow:0 0 0 34px #b77b8708,0 0 0 68px #b77b8706;pointer-events:none}
+.portfolio-hero-banner-copy{position:relative;z-index:1;max-width:930px}
+.portfolio-hero-banner-copy>.eyebrow{margin-bottom:20px}
+.portfolio-hero-banner-copy h1{max-width:900px;margin:0 0 18px;color:#211f21;font-size:clamp(38px,4.2vw,58px);line-height:1.08;letter-spacing:-.052em}
+.portfolio-hero-banner-copy p{max-width:850px;margin:0;color:#716970;font-size:16px;line-height:1.85}
+.portfolio-hero-banner .portfolio-hero-meta{margin-top:28px;gap:14px}
+.portfolio-hero-brandmark{position:relative;z-index:1;flex:0 0 160px;width:160px;height:160px;display:grid;place-items:center}
+.portfolio-hero-brandmark img{display:block;width:138px;height:155px;object-fit:contain;filter:drop-shadow(0 12px 18px #5a273018)}
+@media(max-width:900px){.portfolio-hero-banner{min-height:0;padding:42px 38px;gap:20px}.portfolio-hero-banner-copy h1{font-size:clamp(34px,5vw,48px)}.portfolio-hero-brandmark{flex-basis:120px;width:120px;height:130px}.portfolio-hero-brandmark img{width:110px;height:124px}}
+@media(max-width:620px){.portfolio-pagehero{padding:34px 0 46px}.portfolio-hero-banner{display:block;padding:30px 24px 28px;border-radius:16px}.portfolio-hero-banner-copy h1{font-size:clamp(32px,9vw,42px)}.portfolio-hero-banner-copy p{font-size:14px;line-height:1.75}.portfolio-hero-brandmark{position:absolute;right:16px;top:10px;width:54px;height:58px;opacity:.13}.portfolio-hero-brandmark img{width:54px;height:58px}.portfolio-hero-banner .portfolio-hero-meta{gap:8px;font-size:7px;margin-top:22px}}
