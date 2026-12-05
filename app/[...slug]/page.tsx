@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       ? "https://www.brandcore.id/press-release"
       : `/${slug.map(encodeURIComponent).join("/")}`;
   const title = isPressRelease
-    ? "Jasa Press Release & Publikasi Media Online | BrandCore"
+    ? "Jasa Press Release & Publikasi Media Online"
     : isPortfolio
       ? "Portfolio BrandCore | Strategic Communication, PR & Digital Intelligence"
       : page.eyebrow === "Legal" ? page.title : `${page.title} | ${page.eyebrow}`;
