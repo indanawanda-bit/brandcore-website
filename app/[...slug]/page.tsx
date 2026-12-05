@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       type: "website",
       url: canonicalPath,
-      title: isPortfolio ? title : `${title} | BrandCore Indonesia`,
+      title: isPortfolio || isPressRelease || isLegacyPressRelease ? title : `${title} | BrandCore Indonesia`,
       description,
       images: [{ url: "https://apps.brandcore.id/brandcore-logo-transparent.png", width: 138, height: 155, alt: "Logo BrandCore Indonesia" }]
     },
