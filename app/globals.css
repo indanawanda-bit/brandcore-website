@@ -991,3 +991,30 @@ a.btn.outline{background:linear-gradient(135deg,#a43b50,#681b2a)!important;borde
 @media(max-width:900px){.portfolio-planet-orbit{width:340px;height:220px;margin-left:-170px;margin-top:-110px}.portfolio-planet{min-width:68px;padding:8px 9px}}
 @media(max-width:650px){.portfolio-hero-motion{overflow:visible}.portfolio-planet-orbit{width:270px;height:170px;margin-left:-135px;margin-top:-85px}.portfolio-planet{min-width:62px;padding:7px 7px}.motion-logo{width:98px;height:108px}.motion-logo img{width:54px;height:61px}}
 @media(prefers-reduced-motion:reduce){.portfolio-planet-orbit{animation:none!important}}
+
+
+/* Solar-system orbit: circular planets, readable labels, tilted 3D plane */
+.portfolio-hero-motion{perspective:1050px;transform-style:preserve-3d;overflow:visible}
+.portfolio-motion-svg{opacity:.72}
+.motion-logo{z-index:8;width:104px;height:112px}
+.motion-logo:before{inset:8px;background:#fff;box-shadow:0 0 0 8px #a33c5408,0 0 0 17px #a33c5405}
+.motion-logo img{width:56px;height:63px}
+.motion-logo span{font-size:7px;letter-spacing:.17em}
+.portfolio-planet-orbit{position:absolute;z-index:4;left:50%;top:50%;width:420px;height:250px;margin:0;border:1px solid #bb899533;border-radius:50%;pointer-events:none;transform-origin:center;transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-18deg);animation:portfolio-solar-spin 8s linear infinite;transform-style:preserve-3d}
+.portfolio-planet-orbit:after{content:"";position:absolute;inset:0;border-radius:50%;border:1px dashed #b77d8c55;transform:translateZ(-1px)}
+.portfolio-planet{position:absolute;right:-1px;top:50%;width:76px;height:76px;min-width:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #e5cbd2;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff 0%,#fff 38%,#f7edf0 100%);box-shadow:inset -5px -6px 12px #9b53621a,0 7px 20px #612b371c,0 0 0 4px #ffffffb5;transform:translate(50%,-50%) rotateZ(18deg) rotateX(-62deg);animation:portfolio-planet-counter 8s linear infinite;backface-visibility:visible}
+.portfolio-planet b{font:900 9px Manrope,sans-serif;color:#7e2d42;letter-spacing:.08em}
+.portfolio-planet span{font:700 6px Manrope,sans-serif;color:#9b8189;letter-spacing:.1em}
+.planet-orbit-one{animation-duration:7s;animation-delay:0s}
+.planet-orbit-two{animation-duration:8.2s;animation-delay:-2s}
+.planet-orbit-three{animation-duration:9.4s;animation-delay:-4.7s}
+.planet-orbit-four{animation-duration:10.6s;animation-delay:-7.9s}
+.planet-orbit-one .portfolio-planet{animation-duration:7s}
+.planet-orbit-two .portfolio-planet{animation-duration:8.2s}
+.planet-orbit-three .portfolio-planet{animation-duration:9.4s}
+.planet-orbit-four .portfolio-planet{animation-duration:10.6s}
+@keyframes portfolio-solar-spin{from{transform:translate(-50%,-50%) rotateX(62deg) rotateZ(-18deg)}to{transform:translate(-50%,-50%) rotateX(62deg) rotateZ(342deg)}}
+@keyframes portfolio-planet-counter{from{transform:translate(50%,-50%) rotateZ(18deg) rotateX(-62deg) rotateZ(0deg)}to{transform:translate(50%,-50%) rotateZ(18deg) rotateX(-62deg) rotateZ(-360deg)}}
+@media(max-width:900px){.portfolio-planet-orbit{width:340px;height:210px}.portfolio-planet{width:66px;height:66px}}
+@media(max-width:650px){.portfolio-planet-orbit{width:270px;height:170px}.portfolio-planet{width:58px;height:58px}.motion-logo{width:92px;height:100px}.motion-logo img{width:49px;height:56px}}
+@media(prefers-reduced-motion:reduce){.portfolio-planet-orbit,.portfolio-planet{animation:none!important}}
