@@ -197,7 +197,7 @@ function ReputationDetailSections(){
  </div>;
 }
 
-function AboutHeroVisual({page}){
+function AboutHeroVisual({page}:{page:any}){
  return <section className="about-pagehero"><div className="shell about-hero-layout">
   <div className="about-hero-copy"><div className="eyebrow">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p><div className="about-hero-tags"><span>STRATEGY</span><i/><span>INTELLIGENCE</span><i/><span>REPUTATION</span></div></div>
   <div className="about-signal-stage" aria-hidden="true">
