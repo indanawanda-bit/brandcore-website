@@ -225,10 +225,10 @@ function PortfolioHeroVisual(){
     <path className="motion-flow flow-c" d="M280 22 C405 92 422 280 280 358 C138 280 155 92 280 22"/>
     <circle className="motion-dot dot-a" cx="55" cy="190" r="5"/><circle className="motion-dot dot-b" cx="280" cy="28" r="5"/><circle className="motion-dot dot-c" cx="505" cy="190" r="5"/><circle className="motion-dot dot-d" cx="280" cy="352" r="5"/>
    </svg>
-   <div className="motion-node portfolio-motion-node-pr"><b>PR</b><span>STRATEGY</span></div>
-   <div className="motion-node portfolio-motion-node-media"><b>MEDIA</b><span>RELATIONS</span></div>
-   <div className="motion-node portfolio-motion-node-data"><b>DATA</b><span>INSIGHT</span></div>
-   <div className="motion-node portfolio-motion-node-digital"><b>DIGITAL</b><span>VISIBILITY</span></div>
+   <div className="portfolio-planet-orbit planet-orbit-one"><div className="portfolio-planet"><b>PR</b><span>STRATEGY</span></div></div>
+   <div className="portfolio-planet-orbit planet-orbit-two"><div className="portfolio-planet"><b>MEDIA</b><span>RELATIONS</span></div></div>
+   <div className="portfolio-planet-orbit planet-orbit-three"><div className="portfolio-planet"><b>DATA</b><span>INSIGHT</span></div></div>
+   <div className="portfolio-planet-orbit planet-orbit-four"><div className="portfolio-planet"><b>DIGITAL</b><span>VISIBILITY</span></div></div>
    <div className="motion-logo"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="Logo resmi BrandCore" width="138" height="155"/><span>BRANDCORE</span></div>
    <span className="motion-caption">INSIGHT <i/> STRATEGY <i/> IMPACT</span>
   </div>
