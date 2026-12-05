@@ -925,3 +925,43 @@ a.btn.outline{background:linear-gradient(135deg,#a43b50,#681b2a)!important;borde
 .portfolio-hero-brandmark img{display:block;width:138px;height:155px;object-fit:contain;filter:drop-shadow(0 12px 18px #5a273018)}
 @media(max-width:900px){.portfolio-hero-banner{min-height:0;padding:42px 38px;gap:20px}.portfolio-hero-banner-copy h1{font-size:clamp(34px,5vw,48px)}.portfolio-hero-brandmark{flex-basis:120px;width:120px;height:130px}.portfolio-hero-brandmark img{width:110px;height:124px}}
 @media(max-width:620px){.portfolio-pagehero{padding:34px 0 46px}.portfolio-hero-banner{display:block;padding:30px 24px 28px;border-radius:16px}.portfolio-hero-banner-copy h1{font-size:clamp(32px,9vw,42px)}.portfolio-hero-banner-copy p{font-size:14px;line-height:1.75}.portfolio-hero-brandmark{position:absolute;right:16px;top:10px;width:54px;height:58px;opacity:.13}.portfolio-hero-brandmark img{width:54px;height:58px}.portfolio-hero-banner .portfolio-hero-meta{gap:8px;font-size:7px;margin-top:22px}}
+
+
+/* Animated portfolio hero — full-width communication ecosystem */
+.portfolio-hero-banner{min-height:440px;padding:54px 56px;gap:20px;background:linear-gradient(108deg,#fffdfd 0%,#fbf5f5 56%,#f3e6e9 100%)}
+.portfolio-hero-banner-copy{flex:1 1 62%;max-width:790px}
+.portfolio-hero-banner-copy h1{max-width:780px}
+.portfolio-hero-banner-copy p{max-width:760px}
+.portfolio-hero-motion{position:relative;flex:0 1 44%;min-width:390px;height:370px;overflow:hidden}
+.portfolio-motion-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.motion-orbit{stroke:#b87c8b;stroke-width:1;opacity:.28;transform-origin:280px 190px}
+.orbit-a{stroke-dasharray:3 8;animation:portfolio-orbit-spin 32s linear infinite}
+.orbit-b{stroke-dasharray:1 7;animation:portfolio-orbit-spin 42s linear infinite reverse}
+.orbit-c{stroke:#c99ba5;opacity:.2;animation:portfolio-orbit-breathe 7s ease-in-out infinite}
+.motion-flow{stroke:#a7445c;stroke-width:1.5;stroke-dasharray:5 11;opacity:.6;animation:portfolio-flow-dash 13s linear infinite}
+.flow-b{animation-duration:17s;animation-direction:reverse;opacity:.42}
+.flow-c{stroke:#c18a98;stroke-dasharray:2 9;animation-duration:22s;opacity:.45}
+.motion-dot{fill:#a33c54;filter:drop-shadow(0 0 5px #a33c5480);transform-box:fill-box;transform-origin:center;animation:portfolio-dot-pulse 2.8s ease-in-out infinite}
+.dot-b{animation-delay:.7s}.dot-c{animation-delay:1.4s}.dot-d{animation-delay:2.1s}
+.motion-logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:150px;height:160px;z-index:2}
+.motion-logo:before{content:"";position:absolute;inset:3px;border-radius:50%;background:#fff9;box-shadow:0 0 0 13px #a33c5408,0 0 0 28px #a33c5405;animation:portfolio-logo-pulse 4s ease-in-out infinite}
+.motion-logo img{position:relative;z-index:1;width:94px;height:105px;object-fit:contain;filter:drop-shadow(0 8px 12px #4b20251c)}
+.motion-logo span{position:relative;z-index:1;font:900 9px Manrope,sans-serif;letter-spacing:.2em;color:#7d2b40}
+.motion-node{position:absolute;z-index:3;display:grid;gap:3px;text-align:center;min-width:75px;padding:9px 11px;border:1px solid #ead4d9;border-radius:8px;background:#fffdfde8;box-shadow:0 7px 20px #612b3710;animation:portfolio-node-float 5s ease-in-out infinite}
+.motion-node b{font:900 9px Manrope,sans-serif;color:#7e2d42;letter-spacing:.09em}
+.motion-node span{font:700 6px Manrope,sans-serif;color:#9b8189;letter-spacing:.13em}
+.node-pr{left:calc(50% - 38px);top:2%;animation-delay:.2s}
+.node-media{right:0;top:43%;animation-delay:1s}
+.node-data{left:calc(50% - 38px);bottom:2%;animation-delay:1.8s}
+.node-digital{left:0;top:43%;animation-delay:2.6s}
+.motion-caption{position:absolute;z-index:3;bottom:5px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;white-space:nowrap;font:800 7px Manrope,sans-serif;letter-spacing:.15em;color:#9a707b}
+.motion-caption i{width:3px;height:3px;border-radius:50%;background:#a7445c}
+@keyframes portfolio-orbit-spin{to{rotate:360deg}}
+@keyframes portfolio-orbit-breathe{0%,100%{scale:.97;opacity:.18}50%{scale:1.04;opacity:.38}}
+@keyframes portfolio-flow-dash{to{stroke-dashoffset:-180}}
+@keyframes portfolio-dot-pulse{0%,100%{scale:.8;opacity:.55}50%{scale:1.45;opacity:1}}
+@keyframes portfolio-logo-pulse{0%,100%{scale:.96;opacity:.65}50%{scale:1.08;opacity:1}}
+@keyframes portfolio-node-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@media(max-width:900px){.portfolio-hero-banner{gap:8px;padding:40px 36px}.portfolio-hero-banner-copy{flex-basis:58%}.portfolio-hero-motion{flex-basis:42%;min-width:310px;height:330px}.motion-node{min-width:65px;padding:8px 8px}}
+@media(max-width:650px){.portfolio-hero-banner{display:flex;flex-direction:column;align-items:stretch;padding:30px 22px 22px;gap:16px}.portfolio-hero-banner-copy{max-width:none}.portfolio-hero-banner-copy h1{font-size:clamp(32px,9vw,42px)}.portfolio-hero-banner-copy p{font-size:14px}.portfolio-hero-motion{flex:0 0 270px;width:100%;min-width:0;height:270px;margin:0 auto}.motion-logo{scale:.8}.motion-node{min-width:62px;padding:7px 7px}.motion-caption{font-size:6px;bottom:0}.portfolio-hero-banner .portfolio-hero-meta{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.motion-orbit,.motion-flow,.motion-dot,.motion-logo:before,.motion-node{animation:none!important}}
