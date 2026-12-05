@@ -965,3 +965,29 @@ a.btn.outline{background:linear-gradient(135deg,#a43b50,#681b2a)!important;borde
 @media(max-width:900px){.portfolio-hero-banner{gap:8px;padding:40px 36px}.portfolio-hero-banner-copy{flex-basis:58%}.portfolio-hero-motion{flex-basis:42%;min-width:310px;height:330px}.motion-node{min-width:65px;padding:8px 8px}}
 @media(max-width:650px){.portfolio-hero-banner{display:flex;flex-direction:column;align-items:stretch;padding:30px 22px 22px;gap:16px}.portfolio-hero-banner-copy{max-width:none}.portfolio-hero-banner-copy h1{font-size:clamp(32px,9vw,42px)}.portfolio-hero-banner-copy p{font-size:14px}.portfolio-hero-motion{flex:0 0 270px;width:100%;min-width:0;height:270px;margin:0 auto}.motion-logo{scale:.8}.motion-node{min-width:62px;padding:7px 7px}.motion-caption{font-size:6px;bottom:0}.portfolio-hero-banner .portfolio-hero-meta{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.motion-orbit,.motion-flow,.motion-dot,.motion-logo:before,.motion-node{animation:none!important}}
+
+
+/* Planet motion refinement: smaller official mark, faster orbital movement */
+.portfolio-hero-motion{overflow:visible}
+.orbit-a{animation-duration:9s!important}
+.orbit-b{animation-duration:13s!important}
+.orbit-c{animation-duration:17s!important}
+.flow-a{animation-duration:5.5s!important}
+.flow-b{animation-duration:7s!important}
+.flow-c{animation-duration:9s!important}
+.motion-logo{width:112px;height:122px}
+.motion-logo:before{inset:8px;background:#fff;box-shadow:0 0 0 9px #a33c5408,0 0 0 19px #a33c5405}
+.motion-logo img{width:62px;height:70px;filter:drop-shadow(0 5px 8px #4b20251c)}
+.motion-logo span{font-size:8px;margin-top:1px}
+.portfolio-planet-orbit{position:absolute;z-index:4;left:50%;top:50%;width:420px;height:260px;margin-left:-210px;margin-top:-130px;border-radius:50%;pointer-events:none;animation:portfolio-planet-revolution 8s linear infinite}
+.portfolio-planet{position:absolute;right:-1px;top:50%;transform:translate(50%,-50%);min-width:78px;padding:10px 12px;display:grid;gap:3px;text-align:center;border:1px solid #e8d0d7;border-radius:11px;background:linear-gradient(145deg,#fff 0%,#fbf4f6 100%);box-shadow:0 8px 22px #612b371c,0 0 0 5px #fff8;backface-visibility:hidden}
+.portfolio-planet b{font:900 9px Manrope,sans-serif;color:#7e2d42;letter-spacing:.09em}
+.portfolio-planet span{font:700 6px Manrope,sans-serif;color:#9b8189;letter-spacing:.13em}
+.planet-orbit-one{animation-duration:7s;animation-delay:0s}
+.planet-orbit-two{animation-duration:7s;animation-delay:-1.75s}
+.planet-orbit-three{animation-duration:7s;animation-delay:-3.5s}
+.planet-orbit-four{animation-duration:7s;animation-delay:-5.25s}
+@keyframes portfolio-planet-revolution{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:900px){.portfolio-planet-orbit{width:340px;height:220px;margin-left:-170px;margin-top:-110px}.portfolio-planet{min-width:68px;padding:8px 9px}}
+@media(max-width:650px){.portfolio-hero-motion{overflow:visible}.portfolio-planet-orbit{width:270px;height:170px;margin-left:-135px;margin-top:-85px}.portfolio-planet{min-width:62px;padding:7px 7px}.motion-logo{width:98px;height:108px}.motion-logo img{width:54px;height:61px}}
+@media(prefers-reduced-motion:reduce){.portfolio-planet-orbit{animation:none!important}}
