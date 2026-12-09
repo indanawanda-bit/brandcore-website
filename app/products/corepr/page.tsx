@@ -1,37 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { pageMetadata, pageLd, SITE_URL as SITE } from "../../lib/seo";
+import JsonLd from "../../components/JsonLd";
+import Breadcrumbs from "../../components/Breadcrumbs";
 
-const siteUrl = "https://www.brandcore.id";
 
-export const metadata: Metadata = {
-  title: "CorePR | Tools Manajemen PR untuk Kerja PR Lebih Efisien",
-  description: "CorePR adalah Tools Manajemen PR dan Platform Manajemen PR untuk mengurangi pekerjaan PR manual. Otomatiskan input publikasi dari URL, kelola media, tinjau sentimen, dan siapkan laporan dalam satu workspace.",
-  alternates: { canonical: "/products/corepr" },
-  keywords: [
-    "Tools Manajemen PR",
-    "Platform Manajemen PR",
-    "software manajemen PR",
-    "PR monitoring tools",
-    "media monitoring Indonesia",
-    "otomatisasi laporan PR",
-    "manajemen publikasi media"
-  ],
-  openGraph: {
-    type: "website",
-    locale: "id_ID",
-    siteName: "BrandCore Indonesia",
-    url: siteUrl + "/products/corepr",
-    title: "CorePR — Tools Manajemen PR untuk Kerja PR Lebih Efisien",
-    description: "Kurangi pekerjaan PR yang repetitif dengan ekstraksi data artikel dari URL, pengelolaan publikasi, analisis sentimen berbantuan AI, dan pelaporan terpusat.",
-    images: [{ url: "https://apps.brandcore.id/brandcore-logo-transparent.png", width: 138, height: 155, alt: "CorePR by BrandCore Indonesia" }]
-  },
-  twitter: {
-    card: "summary",
-    title: "CorePR — Platform Manajemen PR",
-    description: "Platform Manajemen PR untuk publikasi media, monitoring, analisis sentimen, dan laporan.",
-    images: ["https://apps.brandcore.id/brandcore-logo-transparent.png"]
-  }
-};
+export const metadata: Metadata = pageMetadata("products/corepr");
 
 const features = [
   ["01","URL-to-Publication Automation","Tempel URL artikel untuk mengekstrak judul, tanggal publikasi, dan identitas media secara otomatis. Hasilnya dapat ditinjau sebelum disimpan."],
@@ -55,11 +29,13 @@ const steps = [
 export default function CorePRPage() {
   return (
     <main className="corepr-page">
+      <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"1190000",highPrice:"4890000"}}]}} />
+      <Breadcrumbs path="products/corepr" />
       <section className="corepr-hero">
         <div className="corepr-shell corepr-hero-grid">
           <div className="corepr-hero-copy">
             <div className="corepr-eyebrow"><span></span> PR INTELLIGENCE PLATFORM BY BRANDCORE</div>
-            <h1>Kurangi pekerjaan PR manual. <em>Fokus pada strategi dan hasil.</em></h1>
+            <h1>Aplikasi manajemen PR: kurangi pekerjaan manual. <em>Fokus pada strategi dan hasil.</em></h1>
             <p className="corepr-lead">CorePR adalah Tools Manajemen PR yang membantu tim dan agensi mengubah pekerjaan operasional yang repetitif menjadi alur kerja yang lebih efisien. Tempel URL artikel untuk mengambil data publikasi secara otomatis, kelola coverage, tinjau sentimen, dan rapikan pelaporan dalam satu workspace.</p>
             <div className="corepr-actions">
               <a className="corepr-btn primary" href="https://apps.brandcore.id/register">Mulai Gunakan CorePR ↗</a>

@@ -1,15 +1,15 @@
 import {notFound} from "next/navigation";
 import Link from "next/link";
-export const dynamic="force-dynamic";
+export const revalidate=600;
 type Article={id:string;slug:string;title:string;excerpt:string;content:string;category:string;cover_image_url:string|null;author_name:string;seo_title:string|null;seo_description:string|null;published_at:string};
 async function getArticle(slug:string):Promise<Article|null>{
- try{const r=await fetch("https://apps.brandcore.id/api/public/insights?slug="+encodeURIComponent(slug),{cache:"no-store"});if(!r.ok)return null;const j=await r.json();return j.article||null;}catch{return null;}
+ try{const r=await fetch("https://apps.brandcore.id/api/public/insights?slug="+encodeURIComponent(slug),{next:{revalidate:600}});if(!r.ok)return null;const j=await r.json();return j.article||null;}catch{return null;}
 }
 function editorialPhoto(a:Article){
  const text=(a.category+" "+a.title).toLowerCase();
- if(text.includes("media")||text.includes("press")||text.includes("relations")) return "https://img.idxchannel.com/images/idx/2024/07/11/MRT_Jakarta_konpers.jpg";
- if(text.includes("digital")||text.includes("seo")||text.includes("visibility")) return "https://pelindo.co.id/uploads/rI1mLbW9rRoKKjUAIm9MFTQNwvKGGeDRKtJzkBPI.jpg";
- return "https://www.telkom.co.id/minio/show/data/image_upload/news/1575437742794_compress_YLKI%20Dukung%20Telkom%20Prioritaskan%20Pemulihan%20Layanan%20Pelanggan%20Satelit%20Telkom%201.jpeg";
+ if(text.includes("media")||text.includes("press")||text.includes("relations")) return "/images/media-relations-hero.svg";
+ if(text.includes("digital")||text.includes("seo")||text.includes("visibility")) return "/images/digital-visibility-hero.svg";
+ return "/images/strategic-pr-hero.svg";
 }
 function ArticleInfographic({article}:{article:Article}){
  const text=(article.category+" "+article.title).toLowerCase();
@@ -108,7 +108,7 @@ export default async function InsightArticlePage({params}:{params:Promise<{slug:
      <a href="https://www.brandcore.id/contact" style={{display:"inline-block",textAlign:"center",padding:"12px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.55)",color:"#fff",fontWeight:700,fontSize:13,textDecoration:"none"}}>Konsultasi dengan BrandCore ↗</a>
     </div>
     <div style={{width:"100%",borderTop:"1px solid rgba(255,255,255,.2)",paddingTop:14,display:"flex",gap:18,flexWrap:"wrap",fontSize:12}}>
-     <a href="https://www.brandcore.id/services/press-release-distribution" style={{color:"#fff",textDecoration:"underline"}}>Distribusi Press Release</a>
+     <a href="/jasa-distribusi-media" style={{color:"#fff",textDecoration:"underline"}}>Distribusi Press Release</a>
      <a href="https://www.brandcore.id/services/seo" style={{color:"#fff",textDecoration:"underline"}}>SEO Services</a>
      <a href="https://www.brandcore.id/services/media-intelligence" style={{color:"#fff",textDecoration:"underline"}}>Media Intelligence</a>
     </div>
