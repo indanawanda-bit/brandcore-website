@@ -1,8 +1,15 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PAGE_OVERRIDES, REMOVED_PAGES, RELATED, type PageContent } from "../lib/content";
+import { SEO, canonical, pageLd, pageMetadata, WA_URL } from "../lib/seo";
+import { SERVICE_LINKS } from "../lib/nav";
+import Breadcrumbs from "../components/Breadcrumbs";
+import FaqSection from "../components/FaqSection";
+import JsonLd from "../components/JsonLd";
+import ContactForm from "../components/ContactForm";
 
-const pages: Record<string,{title:string;eyebrow:string;intro:string;sections:{heading:string;body:string;items?:string[]}[]}> = {
+const pages: Record<string,PageContent> = {
 "about":{title:"Komunikasi yang kuat dimulai dari pemahaman yang tepat.",eyebrow:"Tentang BrandCore",intro:"BrandCore adalah mitra strategic communication, public relations, dan digital intelligence untuk organisasi yang ingin membangun kepercayaan melalui komunikasi yang terarah. Kami menghubungkan pemahaman isu, strategi pesan, relasi media, reputasi, dan visibilitas digital dalam pendekatan yang kontekstual serta dapat dievaluasi.",sections:[{heading:"Kami melihat lebih dari sekadar publikasi",body:"Komunikasi bukan hanya tentang seberapa sering sebuah brand muncul. Yang lebih penting adalah apakah pesannya relevan, informasinya akurat, kanalnya tepat, dan dampaknya dapat dipahami. Karena itu, kami memulai pekerjaan dengan memahami tujuan organisasi, audiens, konteks industri, serta tantangan yang sedang dihadapi."},{heading:"Strategi sebelum eksekusi",body:"Setiap organisasi memiliki kebutuhan dan tingkat kesiapan yang berbeda. Kami membantu menyusun prioritas berdasarkan konteks, bukan memakai satu formula untuk semua. Rekomendasi, ruang lingkup, timeline, dan indikator evaluasi dibahas sejak awal agar ekspektasi dan tanggung jawab tetap jelas."},{heading:"Dari insight menjadi tindakan",body:"Kami memadukan perspektif public relations, media intelligence, reputation management, dan digital visibility untuk membantu tim melihat situasi secara lebih utuh. Insight diterjemahkan menjadi pesan, rencana kanal, aktivitas, serta bahan evaluasi yang dapat digunakan dalam pengambilan keputusan."},{heading:"Cara kami menjaga kepercayaan",body:"Kami mengutamakan kejelasan ruang lingkup, komunikasi yang terbuka, penggunaan informasi yang dapat dipertanggungjawabkan, dan pelaporan sesuai pekerjaan yang disepakati. Kami tidak menjanjikan keputusan redaksi, viralitas, posisi mesin pencari tertentu, atau hasil yang berada di luar kendali proyek."}]},
 "services":{title:"Layanan BrandCore untuk kebutuhan PR dan digital.",eyebrow:"Services",intro:"Tiga fokus utama BrandCore adalah CorePR, distribusi press release, dan SEO. Di luar itu, kami menyediakan layanan komunikasi strategis, media intelligence, kampanye digital, serta pengelolaan reputasi yang dapat disesuaikan dengan kebutuhan organisasi.",sections:[{heading:"Tiga fokus utama BrandCore",body:"Mulai dari mengotomatisasi pekerjaan operasional PR, memperluas jangkauan informasi melalui media, hingga membangun visibilitas organik di mesin pencari.",items:["CorePR — Tools Manajemen PR dan Platform Manajemen PR untuk mengelola publikasi, media, aktivitas, dan laporan dalam satu workspace.","Press Release Distribution — layanan penyiapan dan distribusi materi berita ke media online sesuai kebutuhan komunikasi.","SEO Services — optimasi teknis, konten, dan performa website untuk meningkatkan visibilitas organik."]},{heading:"Layanan komunikasi dan digital lainnya",body:"Layanan berikut tersedia sebagai dukungan tambahan atau proyek tersendiri. Ruang lingkup disusun berdasarkan tujuan, kondisi, dan kebutuhan organisasi.",items:["Public Relations & Strategic Communication","Media Intelligence & Monitoring","Digital Marketing & Campaign","Reputation & Issue Management","Digital Intelligence & Technology"]}]},
 "services/press-release-distribution":{title:"Jasa Press Release & Sebar Press Release ke Media Online Indonesia",eyebrow:"Jasa Press Release / Distribusi Media Online",intro:"Butuh jasa press release untuk perusahaan, brand, atau institusi? BrandCore menyediakan layanan penulisan, review, dan sebar press release ke jaringan media online Indonesia. Pilih media berdasarkan topik, target audiens, cakupan, dan anggaran—dengan daftar media, biaya, serta ruang lingkup distribusi yang disepakati sebelum publikasi.",sections:[{heading:"Jasa sebar press release ke media online",body:"Layanan distribusi press release membantu informasi perusahaan menjangkau pembaca melalui media online yang relevan. BrandCore mengoordinasikan materi dan distribusi ke media dalam jaringan kerja sama sesuai kebutuhan kampanye. Ketersediaan media, kategori publikasi, jadwal, dan biaya dikonfirmasi terlebih dahulu untuk setiap proyek."},{heading:"Pilihan media untuk publikasi press release Indonesia",body:"Jaringan distribusi mencakup berbagai kategori media nasional dan digital, mulai dari portal berita umum, bisnis dan ekonomi, teknologi, gaya hidup, hingga media penyiaran yang memiliki kanal digital. Rekomendasi media disesuaikan dengan relevansi topik dan audiens, bukan sekadar jumlah tautan.",items:["Media berita nasional dan portal berita online untuk jangkauan pembaca yang luas.","Media bisnis dan ekonomi untuk pengumuman korporat, investasi, dan pencapaian perusahaan.","Media teknologi, industri, gaya hidup, dan komunitas sesuai karakter berita.","Permintaan media tertentu, termasuk media seperti Kompas, dapat dibahas saat konsultasi; penempatan tidak dijamin dan mengikuti ketersediaan serta ketentuan publikasi media."]},{heading:"Jasa press release dengan biaya yang jelas dan terjangkau",body:"Jika Anda mencari jasa press release murah, BrandCore membantu menyesuaikan pilihan media dan cakupan distribusi dengan anggaran. Penawaran disusun secara transparan berdasarkan jumlah dan jenis media, kebutuhan penulisan atau editing, serta layanan pelaporan. Tidak ada biaya atau jumlah tayang yang diasumsikan sebelum disepakati."},{heading:"Apa saja yang termasuk dalam layanan?",body:"Layanan dapat disesuaikan dari penyiapan materi hingga laporan hasil publikasi.",items:["Penulisan atau review press release: struktur berita, judul, kutipan, data, dan kelengkapan informasi.","Penyuntingan bahasa dan penyelarasan sudut pandang berita dengan kebutuhan komunikasi.","Rekomendasi daftar media online berdasarkan topik, audiens, wilayah, dan anggaran.","Koordinasi sebar press release kepada media yang termasuk dalam paket atau kesepakatan proyek.","Pemantauan tautan artikel yang berhasil tayang dan rekap tanggal publikasi."]},{heading:"Apakah tersedia jasa press release gratis?",body:"Konsultasi awal dan pembahasan kebutuhan dapat dilakukan sebelum penawaran dibuat. Namun, distribusi berbayar ke media bukan layanan gratis secara otomatis. Biaya publikasi bergantung pada media, jenis penempatan, dan ruang lingkup pekerjaan; rincian akan disampaikan sebelum Anda menyetujui proyek."},{heading:"Cara memesan jasa press release di BrandCore",body:"Sampaikan topik berita, target audiens, media pilihan bila ada, tenggat publikasi, dan kisaran anggaran melalui halaman kontak. Tim akan membantu menilai kebutuhan, merekomendasikan media, menyampaikan penawaran, lalu menjalankan distribusi setelah materi dan daftar media disetujui."},{heading:"Pertanyaan umum tentang jasa press release",body:"Bagaimana memilih jasa sebar press release? Pilih penyedia yang menjelaskan daftar media, biaya, ruang lingkup, dan bukti tautan publikasi sejak awal. Apakah publikasi di Kompas pasti? Tidak; permintaan media tertentu dapat diajukan, tetapi keputusan dan ketersediaan tayang mengikuti kebijakan media. Apakah ada paket murah? Pilihan distribusi dapat disesuaikan dengan anggaran dan daftar media yang disepakati. Apakah semua press release pasti tayang? Tidak, karena setiap media memiliki proses dan ketentuan publikasi masing-masing."},{heading:"Catatan publikasi",body:"BrandCore tidak mengendalikan keputusan redaksi, waktu tayang, perubahan judul, atau keberlangsungan artikel di website media. Daftar media, jumlah publikasi, biaya, dan ketentuan layanan harus tercantum dalam penawaran atau kesepakatan proyek."}]},
@@ -26,67 +33,30 @@ const pages: Record<string,{title:string;eyebrow:string;intro:string;sections:{h
 "legal/cookies":{title:"Cookie Policy",eyebrow:"Legal",intro:"Kebijakan ini menjelaskan penggunaan cookies dan teknologi serupa pada website BrandCore Indonesia.",sections:[{heading:"What are cookies",body:"Cookies adalah file kecil yang disimpan pada perangkat untuk membantu fungsi website, preferensi, keamanan, dan pengukuran penggunaan."},{heading:"Categories",body:"Website dapat menggunakan cookies yang diperlukan untuk fungsi inti serta cookies analitik atau preferensi apabila fitur tersebut diaktifkan."},{heading:"Managing preferences",body:"Pengunjung dapat mengelola cookies melalui pengaturan browser. Jika kelak digunakan, kontrol preferensi cookies akan disediakan sesuai kebutuhan dan ketentuan yang berlaku."},{heading:"Cookie controls",body:"Pengunjung dapat mengatur atau menghapus cookies melalui pengaturan browser. Menonaktifkan cookies tertentu dapat memengaruhi fungsi website. Cookies non-esensial hanya akan digunakan apabila fitur terkait diaktifkan dan persetujuan yang diwajibkan telah diperoleh."}]}
 };
 
-// SEO landing page: dedicated short URL requested for the press-release service.
-pages["press-release"] = {
-  title: "Jasa Press Release untuk Publikasi Berita di Media Online",
-  eyebrow: "Jasa Press Release BrandCore",
-  intro: "Publikasikan berita perusahaan, brand, produk, dan kegiatan organisasi melalui layanan jasa press release BrandCore. Siapkan materi, pilih media online yang relevan, tinjau biaya dan ruang lingkup, lalu lanjutkan pemesanan melalui CorePR.",
-  sections: [
-    { heading: "Jasa distribusi press release ke media online", body: "BrandCore membantu menyiapkan dan mendistribusikan press release agar informasi organisasi dapat menjangkau audiens melalui media online yang sesuai. Layanan dapat mencakup penulisan atau review materi, rekomendasi media, koordinasi distribusi, serta rekap tautan artikel yang berhasil terbit. Daftar media, jumlah publikasi, jadwal, dan biaya dikonfirmasi sebelum pekerjaan berjalan." },
-    { heading: "Pilih media publikasi sesuai topik dan target audiens", body: "Pemilihan media sebaiknya mempertimbangkan relevansi topik, karakter pembaca, cakupan wilayah, kategori pemberitaan, dan anggaran. Melalui CorePR, pengguna dapat melihat pilihan media dan menentukan media yang ingin diajukan untuk publikasi. Ketersediaan serta persetujuan akhir tetap mengikuti ketentuan masing-masing media.", items: ["Media berita umum untuk informasi perusahaan dan pengumuman organisasi.", "Media bisnis dan ekonomi untuk perkembangan usaha, investasi, industri, dan pencapaian korporat.", "Media teknologi, gaya hidup, dan sektor khusus sesuai topik berita.", "Media nasional maupun regional berdasarkan target jangkauan publikasi."] },
-    { heading: "Apa yang termasuk dalam jasa press release BrandCore?", body: "Ruang lingkup layanan disesuaikan dengan kebutuhan dan penawaran yang disetujui. Kebutuhan dapat dimulai dari materi yang sudah siap hingga pendampingan penyiapan naskah.", items: ["Penulisan atau review naskah press release.", "Penyuntingan judul, struktur berita, kutipan, data, dan kelengkapan informasi.", "Rekomendasi media berdasarkan topik, audiens, cakupan, dan anggaran.", "Koordinasi distribusi ke media yang tercantum dalam kesepakatan.", "Rekap tautan artikel yang berhasil tayang dan tanggal publikasi."] },
-    { heading: "Harga jasa press release dan biaya publikasi", body: "Harga press release bergantung pada pilihan media, jumlah media, jenis penempatan, kebutuhan penulisan atau editing, dan ruang lingkup pelaporan. BrandCore membantu menyesuaikan pilihan publikasi dengan anggaran. Rincian biaya dan media yang diajukan dapat ditinjau sebelum pesanan disetujui, sehingga tidak ada asumsi biaya atau jumlah tayang di luar kesepakatan." },
-    { heading: "Cara memesan jasa sebar press release", body: "Proses pemesanan dimulai dengan menyiapkan informasi berita, menentukan tujuan dan target audiens, lalu memilih media yang relevan. Pengguna dapat masuk ke dashboard CorePR untuk melihat pilihan media dan melanjutkan proses pemesanan. Untuk kebutuhan penulisan, review, atau rekomendasi media, sampaikan kebutuhan kepada tim BrandCore sebelum distribusi dilakukan.", items: ["Siapkan naskah atau ringkasan informasi yang ingin dipublikasikan.", "Tentukan target pembaca, topik, tenggat, dan anggaran.", "Pilih media yang relevan melalui CorePR atau diskusikan rekomendasi dengan tim.", "Tinjau daftar media, biaya, dan ruang lingkup sebelum menyetujui pesanan.", "Pantau hasil dan simpan tautan artikel yang berhasil diterbitkan."] },
-    { heading: "Apakah publikasi press release pasti tayang?", body: "Tidak semua press release otomatis diterbitkan. Setiap media memiliki kebijakan editorial, proses seleksi, ketersediaan, dan jadwal masing-masing. BrandCore membantu koordinasi distribusi sesuai ruang lingkup yang disepakati, tetapi tidak mengendalikan keputusan redaksi, waktu tayang, perubahan judul, atau keberlangsungan artikel di website media." },
-    { heading: "Apakah BrandCore menyediakan jasa press release murah?", body: "Pilihan distribusi dapat disesuaikan dengan anggaran melalui pemilihan media dan jumlah publikasi yang sesuai kebutuhan. Bandingkan penawaran berdasarkan daftar media, jenis penempatan, ruang lingkup layanan, dan bukti publikasi—bukan hanya jumlah tautan atau harga terendah." },
-    { heading: "Bisakah meminta publikasi di media tertentu seperti Kompas?", body: "Pengguna dapat menyampaikan media pilihan saat konsultasi atau pemesanan. Namun, permintaan media tertentu bukan jaminan artikel akan diterbitkan. Ketersediaan, proses editorial, dan keputusan publikasi sepenuhnya mengikuti kebijakan media terkait." },
-    { heading: "Untuk siapa layanan press release ini?", body: "Layanan dapat dipertimbangkan oleh perusahaan, brand, startup, UMKM, institusi, penyelenggara kegiatan, maupun organisasi yang memiliki informasi faktual dan relevan untuk disampaikan kepada publik. Materi tetap perlu memenuhi ketentuan dan standar editorial media tujuan." }
-  ]
+
+for (const key of REMOVED_PAGES) delete pages[key];
+Object.assign(pages, PAGE_OVERRIDES);
+const H1: Record<string,string> = {
+ "services/seo":"Jasa SEO untuk Menaikkan Trafik Organik Website",
+ "services/pr-consulting":"Konsultan PR & Strategi Komunikasi Perusahaan",
+ "services/media-intelligence":"Jasa Media Monitoring & Analisis Pemberitaan",
+ "services/digital-campaign":"Jasa Kampanye Digital yang Terukur",
+ "services/reputation-management":"Jasa Manajemen Reputasi & Penanganan Isu",
+ "services/digital-intelligence":"Dashboard Data & Otomasi Laporan Komunikasi",
+ "about":"Tentang BrandCore, agency PR Indonesia yang bekerja dari inti persoalan."
 };
- 
- 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<import("next").Metadata> {
+for (const [k,v] of Object.entries(H1)) if (pages[k]) pages[k].title = v;
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
   const { slug } = await params;
   const key = slug.join("/");
   const page = pages[key];
   if (!page) return {};
-  const isPortfolio = key === "portfolio";
-  const isPressRelease = key === "press-release";
-  const isLegacyPressRelease = key === "services/press-release-distribution";
-  const canonicalPath = isPortfolio
-    ? "https://www.brandcore.id/portfolio"
-    : isPressRelease || isLegacyPressRelease
-      ? "https://www.brandcore.id/press-release"
-      : `/${slug.map(encodeURIComponent).join("/")}`;
-  const title = isPressRelease || isLegacyPressRelease
-    ? "Jasa Press Release & Publikasi Media Online | BrandCore"
-    : isPortfolio
-      ? "Portfolio BrandCore | Strategic Communication, PR & Digital Intelligence"
-      : page.eyebrow === "Legal" ? page.title : `${page.title} | ${page.eyebrow}`;
-  const description = isPressRelease || isLegacyPressRelease
-    ? "Butuh jasa press release untuk perusahaan, brand, atau institusi? BrandCore membantu penulisan, review, dan distribusi berita ke media online. Pilih media sesuai topik, audiens, dan anggaran melalui CorePR."
-    : isPortfolio
-      ? "Kenali kapabilitas BrandCore dalam public relations, media intelligence, reputation management, press release distribution, SEO, dan digital campaign."
-      : page.intro;
-  return {
-    title,
-    description,
-    alternates: { canonical: canonicalPath },
-    openGraph: {
-      type: "website",
-      url: canonicalPath,
-      title: isPortfolio || isPressRelease || isLegacyPressRelease ? title : `${title} | BrandCore Indonesia`,
-      description,
-      images: [{ url: "https://apps.brandcore.id/brandcore-logo-transparent.png", width: 138, height: 155, alt: "Logo BrandCore Indonesia" }]
-    },
-    twitter: {
-      card: "summary",
-      title: isPortfolio ? title : `${title} | BrandCore Indonesia`,
-      description,
-      images: ["https://apps.brandcore.id/brandcore-logo-transparent.png"]
-    }
-  };
+  if (SEO[key]) return pageMetadata(key);
+  // Halaman legal: judul apa adanya, tidak perlu diprioritaskan di pencarian.
+  return { title: page.title, description: page.intro, alternates: { canonical: canonical(key) }, robots: { index: true, follow: true } };
 }
+
 
 
 const clientAssets = [{"name":"PLN","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Logo%20PLN.svg"},{"name":"BRI Insurance","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/BRI%20Insurance%202025.svg"},{"name":"Mandiri Taspen","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Mandiri%20Taspen.svg"},{"name":"Pertamina","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Pertamina%20Logo.svg"},{"name":"Kementerian Pariwisata","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Lambang%20Kementerian%20Pariwisata%20Republik%20Indonesia%20%282024%29.svg"},{"name":"GoTo","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/GoTo%20logo.svg"},{"name":"Indosat","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Indosat%20Ooredoo%20Hutchison.svg"},{"name":"Fastron","src":"https://vectorseek.com/wp-content/uploads/2023/08/Fastron-Oil-Logo-Vector.svg-.png"}];
@@ -142,7 +112,7 @@ function DistributionMediaPartners(){
    <div className="distribution-hero-grid">
     <div className="distribution-hero-copy">
      <div className="eyebrow">COREPR BY BRANDCORE · MEDIA DISTRIBUTION PLATFORM</div>
-     <h2>Distribusikan Press Release ke <em>Media Nasional</em></h2>
+     <h2>Pilih media sendiri di <em>CorePR</em></h2>
      <p>Pilih media sesuai target audiens, cek kategori publikasi, lalu lanjutkan pemesanan melalui dashboard CorePR.</p>
      <a className="btn" href="https://apps.brandcore.id/login" target="_blank" rel="noopener noreferrer">Pilih Media & Pesan Sekarang <span aria-hidden="true">↗</span></a>
      <small>Login atau daftar untuk mulai memilih media dan melakukan pembayaran.</small>
@@ -278,8 +248,65 @@ function PortfolioExperience(){
   </div>
  </section>;
 }
+function SectionBlock({s}:{s:PageContent["sections"][number]}){
+ return <section><h2>{s.heading}</h2><p>{s.body}</p>{s.items&&<ul>{s.items.map(x=><li key={x}>{x}</li>)}</ul>}{s.steps&&<ol className="step-list">{s.steps.map(x=><li key={x}>{x}</li>)}</ol>}</section>;
+}
+
+function RelatedLinks({keys}:{keys:string[]}){
+ return <div className="related-links"><h2>Layanan terkait</h2><div className="related-grid">{keys.filter(k=>SEO[k]).map(k=><Link key={k} href={"/"+k}><b>{SEO[k].name}</b><span>{SEO[k].description.slice(0,110)}…</span></Link>)}</div></div>;
+}
+
+function ServicesHub(){
+ const main=["/jasa-press-release","/jasa-distribusi-media","/products/corepr"];
+ const corepr={href:"/products/corepr",label:"Aplikasi CorePR",desc:"Pesan distribusi media, pantau berita, dan buat laporan PR sendiri dalam satu dasbor."};
+ const all=[...SERVICE_LINKS.slice(0,2),corepr,...SERVICE_LINKS.slice(2)];
+ return <>
+  <h2>Layanan utama</h2>
+  <div className="service-hub">{all.filter(x=>main.includes(x.href)).map(x=><Link className="main" key={x.href} href={x.href}><small>Layanan utama</small><b>{x.label}</b><span>{x.href==="/products/corepr"?corepr.desc:SEO[x.href.slice(1)]?.description}</span><i>Lihat detail →</i></Link>)}</div>
+  <h2>Layanan pendukung</h2>
+  <div className="service-hub">{all.filter(x=>!main.includes(x.href)).map(x=><Link key={x.href} href={x.href}><small>{SEO[x.href.slice(1)]?.keyword}</small><b>{x.label}</b><span>{SEO[x.href.slice(1)]?.description}</span><i>Lihat detail →</i></Link>)}</div>
+  <h2>Layanan per sektor</h2>
+  <div className="service-hub"><Link href="/industries/corporate"><small>Perusahaan</small><b>Perusahaan, Brand & BUMN</b><span>{SEO["industries/corporate"].description}</span><i>Lihat detail →</i></Link><Link href="/industries/government"><small>Pemerintah</small><b>Instansi Pemerintah</b><span>{SEO["industries/government"].description}</span><i>Lihat detail →</i></Link></div>
+ </>;
+}
+
+function ContactBlock(){
+ return <div className="contact-grid">
+  <div className="contact-cards">
+   <a href={WA_URL} target="_blank" rel="noopener noreferrer"><small>WhatsApp (paling cepat)</small><b>+62 812-8689-7880</b></a>
+   <a href="mailto:business@brandcore.id"><small>Kerja sama & penawaran</small><b>business@brandcore.id</b></a>
+   <a href="mailto:info@brandcore.id"><small>Informasi umum</small><b>info@brandcore.id</b></a>
+   <a href="https://apps.brandcore.id/login"><small>Sudah punya akun CorePR?</small><b>Masuk ke CorePR ↗</b></a>
+  </div>
+  <ContactForm />
+ </div>;
+}
+
 export function generateStaticParams(){return Object.keys(pages).map(key=>({slug:key.split("/")}));}
+
 export default async function ContentPage({params}:{params:Promise<{slug:string[]}>}){
  const {slug}=await params; const key=slug.join("/"); const page=pages[key]; if(!page) notFound();
- return <><main>{key==="press-release"?<><section className="pagehero"><div className="shell"><div className="eyebrow">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p><a className="btn" href="https://apps.brandcore.id/login" target="_blank" rel="noopener noreferrer">Pilih Media & Pesan Sekarang ↗</a></div></section><DistributionMediaPartners /></>:key==="services/press-release-distribution"?<DistributionMediaPartners />:key.startsWith("services/")?<ServiceExperienceHero serviceKey={key} page={page} />:key==="portfolio"?<section className="pagehero portfolio-pagehero"><div className="shell"><PortfolioHeroVisual/></div></section>:key==="about"?<AboutHeroVisual page={page}/>:<section className="pagehero"><div className="shell"><div className="eyebrow">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p></div></section>}<section className="content"><div className="shell">{key==="about"?<><div className="about-intro-copy"><h2>Partner komunikasi untuk organisasi yang ingin bergerak dengan lebih terarah.</h2><p>Kami membantu menjembatani strategi komunikasi, hubungan media, pengelolaan reputasi, dan kecerdasan digital—agar setiap langkah memiliki alasan dan arah yang jelas.</p></div>{page.sections.map((s,i)=><section key={i}><h2>{s.heading}</h2><p>{s.body}</p></section>)}<AboutExperience/></>:key==="services/reputation-management"?<ReputationDetailSections/>:page.sections.map((s,i)=><section key={i}><h2>{s.heading}</h2><p>{s.body}</p>{s.items&&<ul>{s.items.map(x=><li key={x}>{x}</li>)}</ul>}</section>)}{key==="services"&&<div className="service-detail-links"><h2>Detail setiap layanan</h2><div className="service-detail-grid">{[{href:"/press-release",title:"Jasa Press Release",desc:"Penyiapan materi, distribusi media, dan rekap publikasi."},{href:"/services/seo",title:"SEO Services",desc:"Audit teknis, keyword research, optimasi konten, dan pengukuran."},{href:"/services/pr-consulting",title:"PR & Strategic Communication",desc:"Strategi komunikasi, media relations, dan stakeholder engagement."},{href:"/services/media-intelligence",title:"Media Intelligence & Monitoring",desc:"Monitoring pemberitaan, sentimen, isu, dan laporan intelijen."},{href:"/services/digital-campaign",title:"Digital Marketing & Campaign",desc:"Strategi kampanye, konten, social media, KOL, dan iklan."},{href:"/services/reputation-management",title:"Reputation & Issue Management",desc:"Pemetaan risiko, pemantauan isu, dan perencanaan respons."},{href:"/services/digital-intelligence",title:"Digital Intelligence & Technology",desc:"Dashboard, otomasi pelaporan, integrasi data, dan tools."}].map(item=><Link className="service-detail-link" href={item.href} key={item.href}><b>{item.title}</b><span>{item.desc}</span><i>Pelajari layanan ↗</i></Link>)}</div></div>}{key==="contact"&&<div className="contactbox" style={{marginTop:40}}><h2 style={{marginTop:0}}>Get in touch</h2><p className="copy">Email: <a href="mailto:info@brandcore.id">info@brandcore.id</a><br/>Business enquiries: <a href="mailto:business@brandcore.id">business@brandcore.id</a></p><p className="copy">WhatsApp: <a href="https://wa.me/6281286897880" target="_blank" rel="noopener noreferrer">+62 812-8689-7880</a></p><h2 style={{marginTop:0}}>Project enquiry</h2><p className="copy">Sampaikan kebutuhan Anda melalui kanal resmi BrandCore. Informasi yang dikirim hanya digunakan untuk menanggapi dan menindaklanjuti permintaan.</p><form><label>Nama</label><input placeholder="Nama Anda"/><label>Organisasi</label><input placeholder="Nama perusahaan / institusi"/><label>Email</label><input type="email" placeholder="nama@perusahaan.com"/><label>Kategori kebutuhan</label><select><option>Corporate</option><option>Government</option><option>Media Intelligence</option><option>Digital Visibility</option><option>Career</option><option>Other</option></select><label>Pesan</label><textarea placeholder="Ceritakan kebutuhan Anda"/><p className="copy">Dengan mengirimkan informasi, Anda menyatakan telah membaca Privacy Policy BrandCore. Jangan mengirimkan data sensitif yang tidak diperlukan.</p><button className="btn" type="button" disabled style={{opacity:.65}}>Kirim pertanyaan melalui kanal kontak resmi BrandCore</button></form></div>}</div></section>{key==="portfolio"&&<><PortfolioExperience /><ClientShowcase /></>}<section className="section"><div className="shell cta"><div><div className="eyebrow">BrandCore Indonesia</div><h2>Let's talk about what matters.</h2></div><Link className="btn" href="/contact">Contact us ↗</Link></div></section></main></>;
+ const seo=SEO[key];
+ const isLanding=key==="jasa-press-release"||key==="jasa-distribusi-media";
+ const hero = key.startsWith("services/") ? <ServiceExperienceHero serviceKey={key} page={page} />
+  : key==="portfolio" ? <section className="pagehero portfolio-pagehero"><div className="shell"><PortfolioHeroVisual/></div></section>
+  : key==="about" ? <AboutHeroVisual page={page}/>
+  : <section className="pagehero"><div className="shell"><div className="eyebrow">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p>{isLanding&&<div className="actions"><a className="btn" href="https://apps.brandcore.id/register">{key==="jasa-distribusi-media"?"Pilih Media di CorePR ↗":"Pesan Lewat CorePR ↗"}</a><a className="btn outline" href={WA_URL+"?text="+encodeURIComponent("Halo BrandCore, saya ingin konsultasi "+(seo?.name||"").toLowerCase()+".")} target="_blank" rel="noopener noreferrer">Konsultasi via WhatsApp</a></div>}</div></section>;
+ return <main>
+  {seo&&<JsonLd data={pageLd(key)} />}
+  {key!==""&&seo&&<Breadcrumbs path={key} />}
+  {hero}
+  {key==="jasa-distribusi-media"&&<DistributionMediaPartners />}
+  <section className="content"><div className="shell">
+   {key==="about"?<><div className="about-intro-copy"><h2>Partner komunikasi untuk organisasi yang ingin bergerak dengan lebih terarah.</h2><p>Kami membantu menjembatani strategi komunikasi, hubungan media, pengelolaan reputasi, dan kecerdasan digital, agar setiap langkah memiliki alasan dan arah yang jelas.</p></div>{page.sections.map((s,i)=><SectionBlock key={i} s={s}/>)}<AboutExperience/></>
+    :key==="services/reputation-management"?<ReputationDetailSections/>
+    :key==="services"?<ServicesHub/>
+    :key==="contact"?<ContactBlock/>
+    :page.sections.map((s,i)=><SectionBlock key={i} s={s}/>)}
+   {seo?.faq&&<FaqSection faq={seo.faq} />}
+   {RELATED[key]&&<RelatedLinks keys={RELATED[key]} />}
+  </div></section>
+  {key==="portfolio"&&<><PortfolioExperience /><ClientShowcase /></>}
+  {key!=="contact"&&<section className="section"><div className="shell cta"><div><div className="eyebrow">Konsultasi gratis</div><h2>Siap menerbitkan kabar Anda di media?</h2><p className="copy">Ceritakan kebutuhan Anda, kami kirim rekomendasi dan penawaran.</p></div><Link className="btn" href="/contact">Hubungi BrandCore ↗</Link></div></section>}
+ </main>;
 }

@@ -3,11 +3,14 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      {
-        source: "/services/press-release-distribution",
-        destination: "/press-release",
-        permanent: true
-      }
+      // Halaman press release dobel digabung jadi satu halaman.
+      { source: "/press-release", destination: "/jasa-press-release", permanent: true },
+      { source: "/services/press-release-distribution", destination: "/jasa-press-release", permanent: true },
+      // Halaman tipis / duplikat diarahkan ke halaman yang lebih lengkap.
+      { source: "/products", destination: "/products/corepr", permanent: true },
+      { source: "/industries", destination: "/services", permanent: true },
+      { source: "/team", destination: "/about", permanent: true },
+      { source: "/careers", destination: "/contact", permanent: true }
     ];
   }
 };
