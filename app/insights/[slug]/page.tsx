@@ -1,15 +1,10 @@
 import {notFound} from "next/navigation";
 import Link from "next/link";
+import { insightPhoto } from "../../lib/insight-photos";
 export const revalidate=600;
 type Article={id:string;slug:string;title:string;excerpt:string;content:string;category:string;cover_image_url:string|null;author_name:string;seo_title:string|null;seo_description:string|null;published_at:string};
 async function getArticle(slug:string):Promise<Article|null>{
  try{const r=await fetch("https://apps.brandcore.id/api/public/insights?slug="+encodeURIComponent(slug),{next:{revalidate:600}});if(!r.ok)return null;const j=await r.json();return j.article||null;}catch{return null;}
-}
-function editorialPhoto(a:Article){
- const text=(a.category+" "+a.title).toLowerCase();
- if(text.includes("media")||text.includes("press")||text.includes("relations")) return "/images/media-relations-hero.svg";
- if(text.includes("digital")||text.includes("seo")||text.includes("visibility")) return "/images/digital-visibility-hero.svg";
- return "/images/strategic-pr-hero.svg";
 }
 function ArticleInfographic({article}:{article:Article}){
  const text=(article.category+" "+article.title).toLowerCase();
@@ -89,12 +84,12 @@ function renderBlocks(content:string,article:Article){
 }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=await getArticle(slug);if(!a)return {};
- return {title:a.seo_title||a.title,description:a.seo_description||a.excerpt,alternates:{canonical:"/insights/"+a.slug},openGraph:{type:"article",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:a.cover_image_url?[a.cover_image_url]:[]},twitter:{card:"summary_large_image",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:a.cover_image_url?[a.cover_image_url]:[]}};
+ return {title:a.seo_title||a.title,description:a.seo_description||a.excerpt,alternates:{canonical:"/insights/"+a.slug},openGraph:{type:"article",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]},twitter:{card:"summary_large_image",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]}};
 }
 export default async function InsightArticlePage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=await getArticle(slug);if(!a)notFound();
  return <main>
-  <section className="pagehero insight-hero"><div className="shell insight-hero-inner"><div className="eyebrow"><Link href="/insights" style={{color:"inherit",textDecoration:"none"}}>Insights</Link> / {a.category}</div><h1>{a.title}</h1><p>{a.excerpt}</p><div className="insight-byline">{a.author_name} · {a.published_at?new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""}</div><img className="insight-hero-image" src={editorialPhoto(a)} alt={a.title+" — fotografi editorial profesional untuk komunikasi strategis dan media"} /></div></section>
+  <section className="pagehero insight-hero"><div className="shell insight-hero-inner"><div className="eyebrow"><Link href="/insights" style={{color:"inherit",textDecoration:"none"}}>Insights</Link> / {a.category}</div><h1>{a.title}</h1><p>{a.excerpt}</p><div className="insight-byline">{a.author_name} · {a.published_at?new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""}</div><img className="insight-hero-image" src={insightPhoto(a).src} alt={insightPhoto(a).alt} width={1600} height={900} fetchPriority="high" style={{aspectRatio:"16/9",background:"#efe4e6"}} /></div></section>
   <section className="content"><div className="shell insight-article-shell" style={{maxWidth:820,margin:"0 auto"}}>
    <article>{renderBlocks(a.content,a)}</article>
    <section aria-label="CTA BrandCore" style={{marginTop:54,padding:"34px 36px",borderRadius:16,background:"linear-gradient(120deg,#241f22 0%,#49232d 58%,#8f293f 100%)",color:"#fff",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:24}}>
