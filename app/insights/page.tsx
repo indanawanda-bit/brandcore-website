@@ -1,15 +1,10 @@
 import Link from "next/link";
+import { insightPhoto } from "../lib/insight-photos";
 import { pageMetadata } from "../lib/seo";
 export const revalidate=600;
 type Article={id:string;slug:string;title:string;excerpt:string;category:string;cover_image_url:string|null;author_name:string;published_at:string};
 async function getArticles():Promise<Article[]>{
  try{const r=await fetch("https://apps.brandcore.id/api/public/insights",{next:{revalidate:600}});if(!r.ok)return [];const j=await r.json();return j.articles||[];}catch{return [];}
-}
-function editorialPhoto(a:Article){
- const text=(a.category+" "+a.title).toLowerCase();
- if(text.includes("media")||text.includes("press")||text.includes("relations")) return "/images/media-relations-hero.svg";
- if(text.includes("digital")||text.includes("seo")||text.includes("visibility")) return "/images/digital-visibility-hero.svg";
- return "/images/strategic-pr-hero.svg";
 }
 export const metadata=pageMetadata("insights");
 export default async function InsightsPage(){
@@ -20,7 +15,7 @@ export default async function InsightsPage(){
    {articles.length===0?<div className="contactbox"><h2>Insight terbaru sedang disiapkan.</h2><p className="copy">Tim editorial BrandCore sedang menyiapkan artikel dan perspektif terbaru. Silakan kunjungi kembali dalam waktu dekat.</p></div>:
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:22}}>
      {articles.map(a=><article key={a.id} style={{border:"1px solid #e8eaf0",borderRadius:14,overflow:"hidden",background:"#fff",display:"flex",flexDirection:"column"}}>
-      <img src={editorialPhoto(a)} alt={"Ilustrasi artikel: "+a.title} loading="lazy" style={{width:"100%",height:220,objectFit:"cover"}}/>
+      <img src={insightPhoto(a).src} alt={insightPhoto(a).alt} loading="lazy" decoding="async" width={800} height={450} style={{width:"100%",height:220,objectFit:"cover",background:"#efe4e6"}}/>
       <div style={{padding:20,display:"flex",flexDirection:"column",flex:1}}><div style={{fontSize:10,fontWeight:800,letterSpacing:1,color:"#9a3042",textTransform:"uppercase"}}>{a.category}</div><h2 style={{fontSize:20,lineHeight:1.3,margin:"10px 0"}}>{a.title}</h2><p style={{fontSize:13,lineHeight:1.7,color:"#687386",margin:"0 0 16px"}}>{a.excerpt}</p><div style={{fontSize:10,color:"#9299a5",marginTop:"auto"}}>{a.author_name} · {new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</div><Link href={"/insights/"+a.slug} style={{marginTop:16,color:"#8d293b",fontSize:12,fontWeight:800,textDecoration:"none"}}>Baca selengkapnya ↗</Link></div>
      </article>)}
     </div>}
