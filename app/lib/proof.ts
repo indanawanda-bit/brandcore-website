@@ -52,7 +52,13 @@ export const CASE_STUDIES: CaseStudy[] = [];
  *           url: "https://www.kompas.com/...", date: "2026-11-20" }
  */
 export type Coverage = { media: string; domain: string; title: string; url: string; date: string };
-export const COVERAGE: Coverage[] = [];
+export const COVERAGE: Coverage[] = [
+  { media: "The Jakarta Post", domain: "thejakartapost.com", title: "Dentons Global CEO Visits Indonesia, Strengthens Legal Support for Energy Transition", url: "https://www.thejakartapost.com/adv/2025/05/16/dentons-global-ceo-visits-indonesia-strengthens-legal-support-for-energy-transition", date: "2025-05-16" },
+  { media: "Detik.com", domain: "detik.com", title: "FLOQ Raih Investasi US$ 11,3 Juta, Siap Perkuat Industri Aset Digital RI", url: "https://finance.detik.com/fintech/d-8523213/floq-raih-investasi-us-11-3-juta-siap-perkuat-industri-aset-digital-ri", date: "2026-06-08" },
+  { media: "IDN Times", domain: "idntimes.com", title: "FLOQ Raih Investasi Strategis Senilai USD 11,3 Juta", url: "https://www.idntimes.com/business/economy/floq-raih-investasi-strategis-senilai-usd-11-3-juta-02-4rhw2-h1761j", date: "2026-06-08" },
+  { media: "Metro TV News", domain: "metrotvnews.com", title: "Transformasi ERP, Solusi Digital Percepat Produksi dan Distribusi Industri Susu Olahan", url: "https://www.metrotvnews.com/read/N4ECow15-transformasi-erp-solusi-digital-percepat-produksi-dan-distribusi-industri-susu-olahan", date: "2026-06-24" },
+  { media: "VIVA", domain: "viva.co.id", title: "Perkuat Kontrol Operasional dan Costing, ABC Kogen Dairy & TMS Consulting Transformasi Sistem ERP", url: "https://www.viva.co.id/bisnis/1907912-perkuat-kontrol-operasional-dan-costing-abc-kogen-dairy-tms-consulting-transformasi-sistem-erp", date: "2026-06-22" }
+];
 
 /** Tim inti. Ideal 3–4 orang. Foto opsional (taruh di /public/team/...).
  * Contoh: { name: "Nama Lengkap", role: "Founder & Managing Director", bio: "15 tahun di media relations...", photo: "/team/nama.jpg" }
