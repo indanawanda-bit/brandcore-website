@@ -11,14 +11,30 @@
  *         { value: 2019, suffix: "", label: "Berdiri sejak", plain: true }   // plain: tanpa animasi hitung
  */
 export type Stat = { value: number; suffix?: string; label: string; plain?: boolean };
-export const STATS: Stat[] = [];
+export const STATS: Stat[] = [
+  { value: 200, label: "Klien dilayani" },
+  { value: 5000, suffix: "+", label: "Media dalam jaringan distribusi" }
+];
+
+/** Sebaran klien per sektor (sebagian), tampil di bawah pita angka. */
+export const CLIENT_SECTORS: { label: string; value: number }[] = [
+  { label: "UMKM", value: 23 },
+  { label: "Lembaga negara", value: 8 },
+  { label: "Bank & asuransi", value: 6 },
+  { label: "Startup", value: 6 },
+  { label: "Energi", value: 4 }
+];
 
 /** Testimoni klien. Ideal 2–3. Logo opsional (URL atau file di /public).
  * Contoh: { quote: "Rilis kami tayang di 40 media nasional dalam dua hari...", name: "Nama Lengkap",
  *           role: "Head of Corporate Communication", organization: "PT Contoh", logo: "/clients/contoh.png" }
  */
-export type Testimonial = { quote: string; name: string; role: string; organization: string; logo?: string; photo?: string };
-export const TESTIMONIALS: Testimonial[] = [];
+export type Testimonial = { quote: string; name: string; role?: string; organization?: string; logo?: string; photo?: string };
+export const TESTIMONIALS: Testimonial[] = [
+  { quote: "Harganya terjangkau dan transparan sejak awal. Kami juga bisa memilih sendiri media yang kami inginkan.", name: "Ferry Jo", role: "Klien BrandCore" },
+  { quote: "Pekerjaan administrasi PR jadi jauh lebih mudah. Semuanya diurus CorePR, kami cukup menempelkan URL publikasi.", name: "Annika Sedya", role: "Pengguna CorePR" },
+  { quote: "Untuk agency yang mengelola banyak publikasi klien, aplikasi manajemen PR CorePR by BrandCore sangat memudahkan pekerjaan. Bagi kami, ini solusi terbaik.", name: "Keanu R. Suhardja", role: "Agency, pengguna CorePR" }
+];
 
 /** Studi kasus singkat. Ideal 2–3.
  * Contoh: { client: "PT Contoh", sector: "BUMN Energi", title: "Publikasi program transisi energi",
@@ -42,4 +58,8 @@ export const COVERAGE: Coverage[] = [];
  * Contoh: { name: "Nama Lengkap", role: "Founder & Managing Director", bio: "15 tahun di media relations...", photo: "/team/nama.jpg" }
  */
 export type Member = { name: string; role: string; bio: string; photo?: string; linkedin?: string };
-export const TEAM: Member[] = [];
+export const TEAM: Member[] = [
+  { name: "Ahmad Munjin", role: "Chief Executive Officer", bio: "Memimpin arah dan strategi BrandCore serta pengembangan layanan untuk klien." },
+  { name: "Ramanda", role: "Chief Operating Officer", bio: "Mengelola operasional layanan, tim, dan kualitas eksekusi setiap proyek." },
+  { name: "Rodhi A.", role: "Chief Marketing Officer", bio: "Memimpin pemasaran dan pengembangan bisnis BrandCore dan CorePR." }
+];

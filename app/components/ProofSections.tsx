@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 import { Quote } from "lucide-react";
-import { CASE_STUDIES, COVERAGE, STATS, TEAM, TESTIMONIALS } from "../lib/proof";
+import { CASE_STUDIES, CLIENT_SECTORS, COVERAGE, STATS, TEAM, TESTIMONIALS } from "../lib/proof";
 import { insightPhoto } from "../lib/insight-photos";
 import { mediaFavicon } from "../lib/media";
 
@@ -16,6 +16,7 @@ export function StatsBand() {
       <dt>{s.label}</dt>
       <dd>{s.plain ? <span>{s.value}{s.suffix}</span> : <span data-count={s.value} data-suffix={s.suffix || ""}>{s.value.toLocaleString("id-ID")}{s.suffix}</span>}</dd>
     </div>)}</dl>
+    {CLIENT_SECTORS.length > 0 && <div className="sectors-line" data-reveal><span className="muted">Di antaranya:</span>{CLIENT_SECTORS.map(x => <span className="sector-chip" key={x.label}><b>{x.value}</b> {x.label}</span>)}<span className="muted">dan sektor lainnya</span></div>}
   </div></section>;
 }
 
@@ -29,7 +30,7 @@ export function ProofSection() {
       <blockquote>{t.quote}</blockquote>
       <figcaption>
         {t.photo ? <img className="avatar" src={t.photo} alt="" /> : <span className="avatar">{initials(t.name)}</span>}
-        <span><b>{t.name}</b><small>{t.role}, {t.organization}</small></span>
+        <span><b>{t.name}</b>{(t.role || t.organization) && <small>{[t.role, t.organization].filter(Boolean).join(", ")}</small>}</span>
         {t.logo && <img className="testimonial-logo" src={t.logo} alt={"Logo " + t.organization} />}
       </figcaption>
     </figure>)}</div>}
@@ -60,7 +61,7 @@ export function CoverageSection() {
 export function TeamSection() {
   if (!TEAM.length) return null;
   return <section className="section" aria-labelledby="tim-title"><div className="shell">
-    <div className="section-head center" data-reveal><h2 id="tim-title" className="section-title">Orang-orang di balik BrandCore</h2></div>
+    <div className="section-head center" data-reveal><h2 id="tim-title" className="section-title">Orang-orang di balik BrandCore</h2><p>Tim pimpinan yang memastikan setiap pekerjaan berjalan sesuai kesepakatan.</p></div>
     <ul className="team stagger" data-reveal>{TEAM.map(m => <li key={m.name} className="card">
       {m.photo ? <img className="team-photo" src={m.photo} alt={"Foto " + m.name} /> : <span className="team-photo team-initials">{initials(m.name)}</span>}
       <b>{m.name}</b><small>{m.role}</small><p>{m.bio}</p>

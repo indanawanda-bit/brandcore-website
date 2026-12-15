@@ -718,3 +718,7 @@ a.card:hover .icon-badge{background:var(--brand);color:#fff}
   .coverage{grid-template-columns:1fr}
   .testimonial{padding:22px}
 }
+.sectors-line{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;margin-top:28px;font-size:15px}
+.sector-chip{display:inline-flex;align-items:baseline;gap:6px;padding:7px 14px;border-radius:999px;background:var(--brand-soft);color:var(--ink-2)}
+.sector-chip b{color:var(--brand);font-weight:600}
+.team{grid-template-columns:repeat(auto-fit,minmax(240px,320px));justify-content:center}
