@@ -1,5 +1,24 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp } from "../components/Icons";
+import AppDemo from "../components/demo/AppDemo";
+import type { ScriptName } from "../components/demo/scripts";
+
+const DEMOS: Record<string, [ScriptName, string]> = {
+ "jasa-press-release": ["pressRelease", "Ilustrasi CorePR dengan data contoh: tulis naskah, review, lalu distribusikan ke media."],
+ "jasa-distribusi-media": ["distribution", "Ilustrasi CorePR dengan data contoh: pilih media, bayar, pantau status tayang."],
+ "services/pr-consulting": ["calendar", "Ilustrasi CorePR: menyusun rencana komunikasi di PR Calendar."],
+ "services/media-intelligence": ["monitoring", "Ilustrasi CorePR dengan data contoh: pantau kata kunci dan sentimen pemberitaan."],
+ "services/seo": ["seo", "Ilustrasi: posisi website naik di hasil pencarian Google. Data contoh."],
+ "services/reputation-management": ["reputation", "Ilustrasi CorePR dengan data contoh: deteksi isu dan langkah respons."],
+ "services/digital-campaign": ["social", "Ilustrasi dengan data contoh: jadwalkan konten dan pantau kinerja kampanye."],
+ "services/digital-intelligence": ["overview", "Ilustrasi dasbor CorePR dengan data contoh."],
+ "industries/corporate": ["overview", "Ilustrasi dasbor CorePR dengan data contoh."],
+ "industries/government": ["monitoring", "Ilustrasi CorePR dengan data contoh: pantau isu dan pemberitaan program."],
+ "services": ["distribution", "Ilustrasi CorePR dengan data contoh."],
+ "about": ["calendar", "Ilustrasi CorePR: rencana kerja komunikasi yang tersusun."],
+ "portfolio": ["overview", "Ilustrasi dasbor laporan CorePR dengan data contoh."],
+ "contact": ["chat", "Ilustrasi percakapan konsultasi lewat WhatsApp."]
+};
 import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "../lib/media";
 import { CASE_STUDIES, TESTIMONIALS } from "../lib/proof";
 import type { Metadata } from "next";
@@ -73,10 +92,14 @@ const SERVICE_SCOPE: Record<string,{items:string[];cta:string}> = {
 const waText = (t: string) => WA_URL + "?text=" + encodeURIComponent(t);
 
 function PageHero({ page, path, icon, children }: { page: PageContent; path: string; icon?: string; children?: React.ReactNode }) {
- return <section className="page-hero"><div className="shell">
+ const demo = DEMOS[path];
+ return <section className={"page-hero" + (demo ? " has-demo" : "")}><div className="shell">
   {SEO[path] && <Breadcrumbs path={path} />}
-  {icon && <span className="icon-badge icon-badge-lg"><ServiceIcon href={icon} size={26} /></span>}
-  <h1>{page.title}</h1><p className="lead">{page.intro}</p>{children}
+  <div className="page-hero-copy">
+   {icon && <span className="icon-badge icon-badge-lg"><ServiceIcon href={icon} size={26} /></span>}
+   <h1>{page.title}</h1><p className="lead">{page.intro}</p>{children}
+  </div>
+  {demo && <AppDemo script={demo[0]} caption={demo[1]} />}
  </div></section>;
 }
 

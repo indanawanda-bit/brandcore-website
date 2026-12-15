@@ -1,7 +1,7 @@
 import Link from "next/link";
 import FaqSection from "./components/FaqSection";
 import JsonLd from "./components/JsonLd";
-import ProductPreview from "./components/ProductPreview";
+import AppDemo from "./components/demo/AppDemo";
 import HowItWorks from "./components/HowItWorks";
 import FareBoard, { type Banner } from "./components/FareBoard";
 import { ArrowRight, ArrowUpRight, Check, Eye, FileText, Receipt, ServiceIcon, Target, WhatsApp } from "./components/Icons";
@@ -59,7 +59,7 @@ export default async function Home() {
             <li><Check size={16} aria-hidden="true" /> Laporan tautan tayang</li>
           </ul>
         </div>
-        <ProductPreview />
+        <AppDemo script="distribution" caption="Ilustrasi CorePR dengan data contoh: pilih media, bayar, pantau status tayang, lalu unduh laporan." />
       </div>
     </section>
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata, pageLd, SITE_URL as SITE, WA_URL } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
 import Breadcrumbs from "../../components/Breadcrumbs";
-import ProductPreview from "../../components/ProductPreview";
+import AppDemo from "../../components/demo/AppDemo";
 import FareBoard from "../../components/FareBoard";
 import { ArrowUpRight, Plus, WhatsApp } from "../../components/Icons";
 import { Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays } from "lucide-react";
@@ -58,7 +58,7 @@ export default function CorePRPage() {
             <a className="btn btn-secondary btn-lg" href="#harga-corepr">Lihat harga</a>
           </div>
         </div>
-        <ProductPreview />
+        <AppDemo script="distribution" caption="Ilustrasi CorePR dengan data contoh: pilih media, bayar, pantau status tayang, lalu unduh laporan." />
       </div></section>
 
       <section className="section section-tint" aria-labelledby="otomatis-title">
