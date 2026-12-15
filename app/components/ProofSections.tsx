@@ -1,0 +1,88 @@
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "./Icons";
+import { Quote } from "lucide-react";
+import { CASE_STUDIES, COVERAGE, STATS, TEAM, TESTIMONIALS } from "../lib/proof";
+import { insightPhoto } from "../lib/insight-photos";
+import { mediaFavicon } from "../lib/media";
+
+const initials = (n: string) => n.split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase();
+const tanggal = (d: string) => { const t = new Date(d); return isNaN(+t) ? d : t.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }); };
+
+/** Pita angka kredibilitas (tampil bila STATS diisi). */
+export function StatsBand() {
+  if (!STATS.length) return null;
+  return <section className="stats" aria-label="BrandCore dalam angka"><div className="shell">
+    <dl className="stats-grid" data-reveal>{STATS.map(s => <div key={s.label}>
+      <dt>{s.label}</dt>
+      <dd>{s.plain ? <span>{s.value}{s.suffix}</span> : <span data-count={s.value} data-suffix={s.suffix || ""}>{s.value.toLocaleString("id-ID")}{s.suffix}</span>}</dd>
+    </div>)}</dl>
+  </div></section>;
+}
+
+/** Testimoni dan studi kasus (tampil bila salah satunya diisi). */
+export function ProofSection() {
+  if (!TESTIMONIALS.length && !CASE_STUDIES.length) return null;
+  return <section className="section" aria-labelledby="bukti-title"><div className="shell">
+    <div className="section-head center" data-reveal><h2 id="bukti-title" className="section-title">Apa kata klien kami</h2><p>Hasil kerja bersama organisasi yang mengizinkan namanya ditampilkan.</p></div>
+    {TESTIMONIALS.length > 0 && <div className="testimonials stagger" data-reveal>{TESTIMONIALS.map(t => <figure className="testimonial" key={t.name}>
+      <Quote className="testimonial-mark" size={28} aria-hidden="true" />
+      <blockquote>{t.quote}</blockquote>
+      <figcaption>
+        {t.photo ? <img className="avatar" src={t.photo} alt="" /> : <span className="avatar">{initials(t.name)}</span>}
+        <span><b>{t.name}</b><small>{t.role}, {t.organization}</small></span>
+        {t.logo && <img className="testimonial-logo" src={t.logo} alt={"Logo " + t.organization} />}
+      </figcaption>
+    </figure>)}</div>}
+    {CASE_STUDIES.length > 0 && <div className="cases stagger" data-reveal>{CASE_STUDIES.map(c => <article className="case card" key={c.title}>
+      <span className="pill pill-brand">{c.sector}</span>
+      <h3>{c.title}</h3><p className="muted">{c.client}</p>
+      <p><b>Tantangan.</b> {c.challenge}</p><p><b>Hasil.</b> {c.result}</p>
+      {c.figures && <dl className="figures">{c.figures.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
+      {c.href && <a className="textlink" href={c.href} target="_blank" rel="noopener noreferrer">Lihat bukti <ArrowUpRight size={15} aria-hidden="true" /></a>}
+    </article>)}</div>}
+  </div></section>;
+}
+
+/** Contoh liputan klien yang sudah tayang (tampil bila COVERAGE diisi). */
+export function CoverageSection() {
+  if (!COVERAGE.length) return null;
+  return <section className="section section-tint" aria-labelledby="liputan-title"><div className="shell">
+    <div className="section-head center" data-reveal><h2 id="liputan-title" className="section-title">Liputan klien yang sudah tayang</h2><p>Setiap tautan bisa Anda buka dan periksa sendiri.</p></div>
+    <ul className="coverage stagger" data-reveal>{COVERAGE.map(c => <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer" className="card">
+      <span className="coverage-media"><img src={mediaFavicon(c.domain)} alt="" width="20" height="20" />{c.media}<small>{tanggal(c.date)}</small></span>
+      <b>{c.title}</b>
+      <span className="card-link">Baca di {c.domain} <ArrowUpRight size={15} aria-hidden="true" /></span>
+    </a></li>)}</ul>
+  </div></section>;
+}
+
+/** Tim inti (tampil bila TEAM diisi). */
+export function TeamSection() {
+  if (!TEAM.length) return null;
+  return <section className="section" aria-labelledby="tim-title"><div className="shell">
+    <div className="section-head center" data-reveal><h2 id="tim-title" className="section-title">Orang-orang di balik BrandCore</h2></div>
+    <ul className="team stagger" data-reveal>{TEAM.map(m => <li key={m.name} className="card">
+      {m.photo ? <img className="team-photo" src={m.photo} alt={"Foto " + m.name} /> : <span className="team-photo team-initials">{initials(m.name)}</span>}
+      <b>{m.name}</b><small>{m.role}</small><p>{m.bio}</p>
+      {m.linkedin && <a className="textlink" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>}
+    </li>)}</ul>
+  </div></section>;
+}
+
+type Article = { id: string; slug: string; title: string; excerpt: string; category: string; cover_image_url: string | null; published_at: string };
+/** Tiga artikel Insights terbaru dari CMS CorePR. */
+export async function LatestInsights() {
+  let articles: Article[] = [];
+  try { const r = await fetch("https://apps.brandcore.id/api/public/insights", { next: { revalidate: 600 } }); if (r.ok) articles = ((await r.json()).articles || []).slice(0, 3); } catch { /* sembunyikan bila gagal */ }
+  if (!articles.length) return null;
+  return <section className="section" aria-labelledby="insights-title"><div className="shell">
+    <div className="section-head split-head" data-reveal>
+      <div><h2 id="insights-title" className="section-title">Insight terbaru</h2><p>Catatan tim BrandCore tentang PR, media, reputasi, dan SEO.</p></div>
+      <Link className="btn btn-secondary" href="/insights">Semua artikel <ArrowRight size={16} aria-hidden="true" /></Link>
+    </div>
+    <ul className="articles stagger" data-reveal>{articles.map(a => { const ph = insightPhoto(a); return <li key={a.id}><Link href={"/insights/" + a.slug}>
+      <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" width={800} height={450} />
+      <div><h3>{a.title}</h3><p>{a.excerpt}</p><div className="article-meta"><span>{a.category}</span><span>{tanggal(a.published_at)}</span></div></div>
+    </Link></li>; })}</ul>
+  </div></section>;
+}

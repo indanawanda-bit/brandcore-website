@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp } from "../components/Icons";
 import AppDemo from "../components/demo/AppDemo";
+import { CoverageSection, TeamSection } from "../components/ProofSections";
 import type { ScriptName } from "../components/demo/scripts";
 
 const DEMOS: Record<string, [ScriptName, string]> = {
@@ -217,6 +218,8 @@ export default async function ContentPage({params}:{params:Promise<{slug:string[
    {seo?.faq&&<div className="doc-faq"><FaqSection faq={seo.faq} /></div>}
    {RELATED[key]&&<RelatedLinks keys={RELATED[key]} />}
   </div></div>
+  {key==="about"&&<TeamSection />}
+  {key==="portfolio"&&<CoverageSection />}
   {key!=="contact"&&!isLegal&&<section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel rise" data-reveal>
    <div><h2 id="final-title">Siap menerbitkan kabar Anda di media?</h2><p>Ceritakan kebutuhan Anda, kami kirim rekomendasi media dan penawaran.</p></div>
    <div className="actions"><a className="btn btn-light btn-lg" href={consult} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a><a className="btn btn-outline-light btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR</a></div>

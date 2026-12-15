@@ -8,7 +8,8 @@ import { ArrowRight, ArrowUpRight, Check, Eye, FileText, Receipt, ServiceIcon, T
 import { HOME_FAQ, SEO, SITE_URL, WA_URL, faqLd, pageMetadata } from "./lib/seo";
 import { SERVICE_LINKS } from "./lib/nav";
 import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "./lib/media";
-import { CASE_STUDIES, TESTIMONIALS } from "./lib/proof";
+import { StatsBand, ProofSection, CoverageSection, TeamSection, LatestInsights } from "./components/ProofSections";
+import FreeCheck from "./components/FreeCheck";
 
 export const revalidate = 600;
 export const metadata = { ...pageMetadata(""), title: { absolute: SEO[""].title + " | BrandCore" } };
@@ -69,6 +70,8 @@ export default async function Home() {
         <div className="marquee"><ul className="marquee-track">{[...CLIENTS, ...CLIENTS].map((c, i) => <li key={c.name + i} aria-hidden={i >= CLIENTS.length || undefined}><img src={c.src} alt={i < CLIENTS.length ? "Logo " + c.name : ""} loading="lazy" /></li>)}</ul></div>
       </div>
     </section>
+
+    <StatsBand />
 
     <section className="section" aria-labelledby="layanan-title">
       <div className="shell">
@@ -132,17 +135,8 @@ export default async function Home() {
       </div>
     </section>
 
-    {(CASE_STUDIES.length > 0 || TESTIMONIALS.length > 0) && <section className="section" aria-labelledby="bukti-title">
-      <div className="shell">
-        <div className="section-head center" data-reveal><h2 id="bukti-title" className="section-title">Hasil kerja bersama klien</h2></div>
-        {CASE_STUDIES.length > 0 && <div className="cards cards-3">{CASE_STUDIES.map(c => <article className="card" key={c.title}>
-          <small className="muted">{c.client} · {c.sector}</small><h3>{c.title}</h3><p>{c.challenge}</p><p><b>Hasil:</b> {c.result}</p>
-          {c.figures && <dl className="figures">{c.figures.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
-          {c.href && <a className="textlink" href={c.href} target="_blank" rel="noopener noreferrer">Lihat bukti</a>}
-        </article>)}</div>}
-        {TESTIMONIALS.length > 0 && <div className="quotes">{TESTIMONIALS.map(t => <figure className="card" key={t.name}><blockquote>{t.quote}</blockquote><figcaption><b>{t.name}</b>{t.role}, {t.organization}</figcaption></figure>)}</div>}
-      </div>
-    </section>}
+    <ProofSection />
+    <CoverageSection />
 
     <section className="section section-tint" aria-labelledby="sektor-title">
       <div className="shell">
@@ -157,7 +151,11 @@ export default async function Home() {
       </div>
     </section>
 
-    <section className="section"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" /></div></section>
+    <TeamSection />
+    <FreeCheck />
+    <LatestInsights />
+
+    <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" /></div></section>
 
     <section className="section" aria-labelledby="final-title">
       <div className="shell">
