@@ -53,6 +53,7 @@ export const CASE_STUDIES: CaseStudy[] = [];
  */
 export type Coverage = { media: string; domain: string; title: string; url: string; date: string };
 export const COVERAGE: Coverage[] = [
+  { media: "Kompas.com", domain: "kompas.com", title: "Peneliti ITS Kembangkan Model Perhitungan Premi Asuransi Kapal Penumpang", url: "https://www.kompas.com/edu/read/2026/11/24/153900871/peneliti-its-kembangkan-model-perhitungan-premi-asuransi-kapal-penumpang", date: "2026-11-24" },
   { media: "The Jakarta Post", domain: "thejakartapost.com", title: "Dentons Global CEO Visits Indonesia, Strengthens Legal Support for Energy Transition", url: "https://www.thejakartapost.com/adv/2025/05/16/dentons-global-ceo-visits-indonesia-strengthens-legal-support-for-energy-transition", date: "2025-05-16" },
   { media: "Detik.com", domain: "detik.com", title: "FLOQ Raih Investasi US$ 11,3 Juta, Siap Perkuat Industri Aset Digital RI", url: "https://finance.detik.com/fintech/d-8523213/floq-raih-investasi-us-11-3-juta-siap-perkuat-industri-aset-digital-ri", date: "2026-06-08" },
   { media: "IDN Times", domain: "idntimes.com", title: "FLOQ Raih Investasi Strategis Senilai USD 11,3 Juta", url: "https://www.idntimes.com/business/economy/floq-raih-investasi-strategis-senilai-usd-11-3-juta-02-4rhw2-h1761j", date: "2026-06-08" },
