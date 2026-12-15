@@ -85,7 +85,7 @@ function Scope({ items }: { items: string[] }) {
 }
 
 function SectionBlock({ s }: { s: PageContent["sections"][number] }) {
- return <section className="doc-section"><h2>{s.heading}</h2><div className="doc-body">
+ return <section className="doc-section" data-reveal><h2>{s.heading}</h2><div className="doc-body">
   <p>{s.body}</p>
   {s.items && <ul className="checklist">{s.items.map(x => <li key={x}><Check size={18} aria-hidden="true" />{x}</li>)}</ul>}
   {s.steps && <ol className="steps">{s.steps.map(x => <li key={x}>{x}</li>)}</ol>}
@@ -94,7 +94,7 @@ function SectionBlock({ s }: { s: PageContent["sections"][number] }) {
 
 type Item = { href: string; label: string; desc: string };
 function ServiceCards({ items }: { items: Item[] }) {
- return <div className="cards cards-3">{items.map(x => <Link className="card card-feature" key={x.href} href={x.href}>
+ return <div className="cards cards-3 stagger" data-reveal>{items.map(x => <Link className="card card-feature" key={x.href} href={x.href}>
   <span className="icon-badge"><ServiceIcon href={x.href} /></span><h3>{x.label}</h3><p>{x.desc}</p>
   <span className="card-link">Lihat detail <ArrowRight size={16} aria-hidden="true" /></span>
  </Link>)}</div>;
@@ -120,8 +120,8 @@ function ServicesHub() {
 
 function DistributionNetwork() {
  return <section className="section section-tint" aria-labelledby="network-title"><div className="shell">
-  <div className="section-head center"><h2 className="section-title" id="network-title">Pilih media sendiri di CorePR</h2><p>Sebagian media dalam jaringan CorePR. Harga tiap media terlihat sebelum Anda membayar, dan tautan tayang tercatat di dasbor.</p></div>
-  <ul className="media-grid">{MEDIA_NETWORK.map(([name, domain]) => <li key={domain}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul>
+  <div className="section-head center" data-reveal><h2 className="section-title" id="network-title">Pilih media sendiri di CorePR</h2><p>Sebagian media dalam jaringan CorePR. Harga tiap media terlihat sebelum Anda membayar, dan tautan tayang tercatat di dasbor.</p></div>
+  <ul className="media-grid stagger" data-reveal>{MEDIA_NETWORK.map(([name, domain]) => <li key={domain}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul>
   <div className="actions center"><a className="btn btn-primary btn-lg" href="https://apps.brandcore.id/register">Pilih media di CorePR <ArrowUpRight size={18} aria-hidden="true" /></a><a className="btn btn-secondary btn-lg" href={waText("Halo BrandCore, saya butuh rekomendasi media untuk distribusi rilis.")} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Minta rekomendasi media</a></div>
  </div></section>;
 }
@@ -130,20 +130,20 @@ const ABOUT_STEPS = [["Memahami", "Mendengarkan kebutuhan, memahami audiens, isu
 const ABOUT_EXPECT = [["Ruang lingkup transparan", "Deliverables, jadwal, kanal, biaya, dan tanggung jawab dibahas sebelum pekerjaan berjalan."], ["Rekomendasi kontekstual", "Strategi disusun dengan mempertimbangkan tujuan, audiens, kondisi, dan prioritas organisasi."], ["Informasi dapat ditelusuri", "Temuan dan laporan mengacu pada data, sumber, serta aktivitas yang relevan dengan proyek."], ["Ekspektasi realistis", "Kami menjelaskan faktor yang dapat dikendalikan dan hal yang bergantung pada pihak ketiga."]];
 function AboutExtra() {
  return <>
-  <section className="doc-section"><h2>Reputasi tumbuh dari konsistensi, bukan satu publikasi.</h2><div className="doc-body"><p>Kepercayaan terbentuk ketika organisasi memahami apa yang perlu disampaikan, menyampaikannya dengan cara yang tepat, dan menjaga konsistensi antara pesan dengan tindakan.</p><p>Peran kami adalah membantu proses itu menjadi lebih terarah, dengan strategi, koordinasi, dan evaluasi yang jelas.</p></div></section>
-  <section className="doc-section"><h2>Cara kami bekerja</h2><div className="doc-body"><p>Kami menjaga proses tetap transparan dari pembahasan awal hingga evaluasi.</p><ol className="steps">{ABOUT_STEPS.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol></div></section>
-  <section className="doc-section"><h2>Yang bisa Anda harapkan</h2><div className="doc-body"><ul className="mini-cards">{ABOUT_EXPECT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
+  <section className="doc-section" data-reveal><h2>Reputasi tumbuh dari konsistensi, bukan satu publikasi.</h2><div className="doc-body"><p>Kepercayaan terbentuk ketika organisasi memahami apa yang perlu disampaikan, menyampaikannya dengan cara yang tepat, dan menjaga konsistensi antara pesan dengan tindakan.</p><p>Peran kami adalah membantu proses itu menjadi lebih terarah, dengan strategi, koordinasi, dan evaluasi yang jelas.</p></div></section>
+  <section className="doc-section" data-reveal><h2>Cara kami bekerja</h2><div className="doc-body"><p>Kami menjaga proses tetap transparan dari pembahasan awal hingga evaluasi.</p><ol className="steps">{ABOUT_STEPS.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol></div></section>
+  <section className="doc-section" data-reveal><h2>Yang bisa Anda harapkan</h2><div className="doc-body"><ul className="mini-cards">{ABOUT_EXPECT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
  </>;
 }
 
 const CAPABILITIES = [["Strategi komunikasi", "Merancang pesan, memetakan pemangku kepentingan, dan menyelaraskan komunikasi dengan tujuan organisasi."], ["Intelijen media & reputasi", "Membaca eksposur media, memahami sentimen, mendeteksi isu, dan menyiapkan respons berbasis fakta."], ["Visibilitas digital & kampanye", "Memperluas jangkauan melalui distribusi media, SEO, konten, dan kampanye digital yang terukur."]];
 function PortfolioExtra() {
  return <>
-  <section className="doc-section"><h2>Yang kami kerjakan</h2><div className="doc-body"><ul className="mini-cards">{CAPABILITIES.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
-  <section className="doc-section"><h2>Klien</h2><div className="doc-body"><p>Sebagian organisasi dan brand dalam portofolio BrandCore.</p><ul className="logo-grid">{CLIENTS.map(c => <li key={c.name}><img src={c.src} alt={"Logo " + c.name} loading="lazy" /></li>)}</ul></div></section>
-  {CASE_STUDIES.length === 0 && TESTIMONIALS.length === 0 && <section className="doc-section"><h2>Studi kasus</h2><div className="doc-body"><div className="note"><p>Studi kasus dan testimoni klien sedang kami siapkan bersama klien yang bersangkutan.</p><p>Ingin melihat contoh pekerjaan yang mirip dengan kebutuhan Anda? <Link className="textlink" href="/contact">Hubungi kami</Link> dan kami kirimkan contoh yang relevan.</p></div></div></section>}
-  {CASE_STUDIES.length > 0 && <section className="doc-section"><h2>Studi kasus</h2><div className="doc-body">{CASE_STUDIES.map(c => <article className="card" key={c.title}><small className="muted">{c.client} · {c.sector}</small><h3>{c.title}</h3><p>{c.challenge}</p><p><b>Hasil:</b> {c.result}</p>{c.figures && <dl className="figures">{c.figures.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}{c.href && <a className="textlink" href={c.href} target="_blank" rel="noopener noreferrer">Lihat bukti</a>}</article>)}</div></section>}
-  {TESTIMONIALS.length > 0 && <section className="doc-section"><h2>Kata klien</h2><div className="doc-body">{TESTIMONIALS.map(t => <figure className="card quote" key={t.name}><blockquote>{t.quote}</blockquote><figcaption><b>{t.name}</b>{t.role}, {t.organization}</figcaption></figure>)}</div></section>}
+  <section className="doc-section" data-reveal><h2>Yang kami kerjakan</h2><div className="doc-body"><ul className="mini-cards">{CAPABILITIES.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
+  <section className="doc-section" data-reveal><h2>Klien</h2><div className="doc-body"><p>Sebagian organisasi dan brand dalam portofolio BrandCore.</p><ul className="logo-grid">{CLIENTS.map(c => <li key={c.name}><img src={c.src} alt={"Logo " + c.name} loading="lazy" /></li>)}</ul></div></section>
+  {CASE_STUDIES.length === 0 && TESTIMONIALS.length === 0 && <section className="doc-section" data-reveal><h2>Studi kasus</h2><div className="doc-body"><div className="note"><p>Studi kasus dan testimoni klien sedang kami siapkan bersama klien yang bersangkutan.</p><p>Ingin melihat contoh pekerjaan yang mirip dengan kebutuhan Anda? <Link className="textlink" href="/contact">Hubungi kami</Link> dan kami kirimkan contoh yang relevan.</p></div></div></section>}
+  {CASE_STUDIES.length > 0 && <section className="doc-section" data-reveal><h2>Studi kasus</h2><div className="doc-body">{CASE_STUDIES.map(c => <article className="card" key={c.title}><small className="muted">{c.client} · {c.sector}</small><h3>{c.title}</h3><p>{c.challenge}</p><p><b>Hasil:</b> {c.result}</p>{c.figures && <dl className="figures">{c.figures.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}{c.href && <a className="textlink" href={c.href} target="_blank" rel="noopener noreferrer">Lihat bukti</a>}</article>)}</div></section>}
+  {TESTIMONIALS.length > 0 && <section className="doc-section" data-reveal><h2>Kata klien</h2><div className="doc-body">{TESTIMONIALS.map(t => <figure className="card quote" key={t.name}><blockquote>{t.quote}</blockquote><figcaption><b>{t.name}</b>{t.role}, {t.organization}</figcaption></figure>)}</div></section>}
  </>;
 }
 
@@ -194,7 +194,7 @@ export default async function ContentPage({params}:{params:Promise<{slug:string[
    {seo?.faq&&<div className="doc-faq"><FaqSection faq={seo.faq} /></div>}
    {RELATED[key]&&<RelatedLinks keys={RELATED[key]} />}
   </div></div>
-  {key!=="contact"&&!isLegal&&<section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel">
+  {key!=="contact"&&!isLegal&&<section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel rise" data-reveal>
    <div><h2 id="final-title">Siap menerbitkan kabar Anda di media?</h2><p>Ceritakan kebutuhan Anda, kami kirim rekomendasi media dan penawaran.</p></div>
    <div className="actions"><a className="btn btn-light btn-lg" href={consult} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a><a className="btn btn-outline-light btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR</a></div>
   </div></div></section>}

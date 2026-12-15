@@ -36,11 +36,11 @@ export const PAGE_OVERRIDES: Record<string, PageContent> = {
   },
   "jasa-distribusi-media": {
     eyebrow: "Jasa Distribusi Media",
-    title: "Jasa Distribusi Media Online ke 300+ Portal Berita",
+    title: "Jasa Distribusi Media Online ke 5000+ Portal Berita",
     intro: "Sebarkan rilis dan artikel Anda ke media online nasional maupun daerah. Lewat CorePR, Anda bisa memilih media sendiri, melihat harganya, membayar, dan memantau bukti tayang dalam satu dasbor. Butuh rekomendasi? Tim BrandCore siap membantu.",
     sections: [
       { heading: "Kenapa distribusi media penting?", body: "Satu berita yang hanya tayang di website sendiri jarang dibaca orang di luar pelanggan Anda. Saat kabar yang sama muncul di banyak media tepercaya, jangkauannya lebih luas, nama merek lebih mudah ditemukan di Google, dan calon klien lebih yakin karena melihat bukti dari pihak ketiga." },
-      { heading: "Pilihan jaringan media", body: "Lebih dari 300 media dalam jaringan CorePR, dikelompokkan supaya mudah dipilih sesuai target:", items: [
+      { heading: "Pilihan jaringan media", body: "Lebih dari 5000 media dalam jaringan CorePR, dikelompokkan supaya mudah dipilih sesuai target:", items: [
         "Portal berita nasional untuk jangkauan pembaca yang luas.",
         "Media bisnis dan ekonomi untuk kabar korporat, investasi, dan kinerja.",
         "Media teknologi, otomotif, gaya hidup, kesehatan, dan topik khusus lainnya.",

@@ -66,9 +66,9 @@ export default function CorePRPage() {
           <div>
             <h2 className="section-title" id="otomatis-title">Tempel URL, CorePR mengisi datanya</h2>
             <p className="section-lead">Tim tetap memeriksa hasil ekstraksi sebelum disimpan atau dilaporkan.</p>
-            <ol className="steps">{steps.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol>
+            <ol className="steps stagger" data-reveal>{steps.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol>
           </div>
-          <figure className="extract card" aria-label="Ilustrasi alur ekstraksi URL di CorePR">
+          <figure data-reveal className="extract card" aria-label="Ilustrasi alur ekstraksi URL di CorePR">
             <div className="extract-urls"><small>URL artikel</small>https://news-example.id/brand-update…<br />https://media-example.id/company-news…<br />https://portal-example.id/industry…</div>
             <dl>
               <div><dt>Media</dt><dd>Outlet cocok dengan database</dd></div>
@@ -84,15 +84,15 @@ export default function CorePRPage() {
 
       <section className="section" id="fitur" aria-labelledby="fitur-title">
         <div className="shell">
-          <div className="section-head center"><h2 className="section-title" id="fitur-title">Semua kebutuhan kerja PR dalam satu workspace</h2><p>Dari input publikasi sampai laporan, supaya waktu tim lebih banyak untuk analisis dan strategi.</p></div>
-          <ul className="features features-4">{features.map(([t, d], i) => { const I = FEATURE_ICONS[i]; return <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>; })}</ul>
+          <div className="section-head center" data-reveal><h2 className="section-title" id="fitur-title">Semua kebutuhan kerja PR dalam satu workspace</h2><p>Dari input publikasi sampai laporan, supaya waktu tim lebih banyak untuk analisis dan strategi.</p></div>
+          <ul className="features features-4 stagger" data-reveal>{features.map(([t, d], i) => { const I = FEATURE_ICONS[i]; return <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>; })}</ul>
         </div>
       </section>
 
       <section className="section section-tint" id="harga-corepr" aria-labelledby="harga-title">
         <div className="shell">
-          <div className="section-head center"><h2 className="section-title" id="harga-title">Harga CorePR</h2><p>Harga langganan per bulan. Pembayaran tahunan hemat 15%.</p></div>
-          <FareBoard showPromo={false} />
+          <div className="section-head center" data-reveal><h2 className="section-title" id="harga-title">Harga CorePR</h2><p>Harga langganan per bulan. Pembayaran tahunan hemat 15%.</p></div>
+          <div data-reveal><FareBoard showPromo={false} /></div>
         </div>
       </section>
 
@@ -110,7 +110,7 @@ export default function CorePRPage() {
         </section>
       </div></section>
 
-      <section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel">
+      <section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel rise" data-reveal>
         <div><h2 id="final-title">Beri tim PR lebih banyak ruang untuk berpikir.</h2><p>Daftar dan coba alurnya, atau bicarakan dulu kebutuhan tim Anda.</p></div>
         <div className="actions">
           <a className="btn btn-light btn-lg" href="https://apps.brandcore.id/register">Mulai gunakan CorePR</a>

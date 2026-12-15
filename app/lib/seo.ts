@@ -43,14 +43,14 @@ export const SEO: Record<string, PageSeo> = {
     ]
   },
   "jasa-distribusi-media": {
-    title: "Jasa Distribusi Media Online ke 300+ Portal Berita",
-    description: "Jasa distribusi media BrandCore: sebar rilis dan artikel ke 300+ media online nasional dan daerah. Pilih media sendiri lewat CorePR, bayar sesuai pilihan, pantau bukti tayang.",
+    title: "Jasa Distribusi Media Online ke 5000+ Portal Berita",
+    description: "Jasa distribusi media BrandCore: sebar rilis dan artikel ke 5000+ media online nasional dan daerah. Pilih media sendiri lewat CorePR, bayar sesuai pilihan, pantau bukti tayang.",
     keyword: "jasa distribusi media",
     name: "Jasa Distribusi Media",
     service: "Jasa Distribusi Media Online",
     faq: [
       { q: "Apa beda jasa distribusi media dengan jasa press release?", a: "Jasa press release berfokus pada isi berita: menulis dan merapikan naskah. Jasa distribusi media berfokus pada penyebaran: memilih media, mengirim materi, dan mengumpulkan bukti tayang. Keduanya bisa dipesan terpisah atau sekaligus." },
-      { q: "Berapa banyak media yang tersedia?", a: "Lebih dari 300 media online, mulai dari portal berita nasional, media bisnis, teknologi, gaya hidup, hingga media daerah. Daftar lengkap dan harganya bisa dilihat di CorePR." },
+      { q: "Berapa banyak media yang tersedia?", a: "Lebih dari 5000 media online, mulai dari portal berita nasional, media bisnis, teknologi, gaya hidup, hingga media daerah. Daftar lengkap dan harganya bisa dilihat di CorePR." },
       { q: "Bisakah saya memilih media sendiri?", a: "Bisa. Di CorePR Anda dapat menyaring media berdasarkan kategori, wilayah, dan harga, lalu memesan langsung. Jika ragu, tim BrandCore bisa memberi rekomendasi." },
       { q: "Bagaimana saya tahu artikel sudah tayang?", a: "Setiap tautan artikel yang terbit dicatat di dasbor CorePR dan bisa diunduh sebagai laporan." },
       { q: "Apakah ada paket hemat?", a: "Ada. Paket promo publikasi di 100+ media saat ini Rp2.000.000. Ketentuan promo dikonfirmasi saat pemesanan." }

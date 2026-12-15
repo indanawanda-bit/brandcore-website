@@ -2,6 +2,7 @@ import Link from "next/link";
 import FaqSection from "./components/FaqSection";
 import JsonLd from "./components/JsonLd";
 import ProductPreview from "./components/ProductPreview";
+import HowItWorks from "./components/HowItWorks";
 import FareBoard, { type Banner } from "./components/FareBoard";
 import { ArrowRight, ArrowUpRight, Check, Eye, FileText, Receipt, ServiceIcon, Target, WhatsApp } from "./components/Icons";
 import { HOME_FAQ, SEO, SITE_URL, WA_URL, faqLd, pageMetadata } from "./lib/seo";
@@ -43,16 +44,17 @@ export default async function Home() {
     <JsonLd data={homeLd} />
 
     <section className="hero" aria-labelledby="hero-title">
+      <div className="hero-bg" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /></div>
       <div className="shell hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title">Digital PR Agency untuk membangun <span className="accent">reputasi dan visibilitas brand.</span></h1>
-          <p className="lead">BrandCore membantu perusahaan, brand, dan instansi tampil di media, dipercaya publik, dan mudah ditemukan di Google. Dari press release dan distribusi ke 300+ media sampai media monitoring dan SEO, semuanya terukur.</p>
+          <p className="lead">BrandCore membantu perusahaan, brand, dan instansi tampil di media, dipercaya publik, dan mudah ditemukan di Google. Dari press release dan distribusi ke 5000+ media sampai media monitoring dan SEO, semuanya terukur.</p>
           <div className="actions">
             <a className="btn btn-primary btn-lg" href={WA_CONSULT} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
             <a className="btn btn-secondary btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
           <ul className="hero-points">
-            <li><Check size={16} aria-hidden="true" /> 300+ media online</li>
+            <li><Check size={16} aria-hidden="true" /> 5000+ media online</li>
             <li><Check size={16} aria-hidden="true" /> Harga disepakati di depan</li>
             <li><Check size={16} aria-hidden="true" /> Laporan tautan tayang</li>
           </ul>
@@ -64,22 +66,22 @@ export default async function Home() {
     <section className="logos" aria-labelledby="clients-title">
       <div className="shell">
         <h2 id="clients-title">Dipercaya berbagai organisasi dan brand</h2>
-        <ul>{CLIENTS.map(c => <li key={c.name}><img src={c.src} alt={"Logo " + c.name} loading="lazy" /></li>)}</ul>
+        <div className="marquee"><ul className="marquee-track">{[...CLIENTS, ...CLIENTS].map((c, i) => <li key={c.name + i} aria-hidden={i >= CLIENTS.length || undefined}><img src={c.src} alt={i < CLIENTS.length ? "Logo " + c.name : ""} loading="lazy" /></li>)}</ul></div>
       </div>
     </section>
 
     <section className="section" aria-labelledby="layanan-title">
       <div className="shell">
-        <div className="section-head center">
+        <div className="section-head center" data-reveal>
           <h2 id="layanan-title" className="section-title">Satu tim untuk publikasi, reputasi, dan visibilitas</h2>
           <p>Pilih layanan yang Anda butuhkan sekarang. Semuanya saling terhubung, jadi mudah dikembangkan menjadi program PR yang utuh.</p>
         </div>
-        <div className="cards cards-3">{main.map(s => <Link className="card card-feature" key={s.href} href={s.href}>
+        <div className="cards cards-3 stagger" data-reveal>{main.map(s => <Link className="card card-feature" key={s.href} href={s.href}>
           <span className="icon-badge"><ServiceIcon href={s.href} /></span>
           <h3>{s.label}</h3><p>{SEO[s.href.slice(1)]?.description || s.desc}</p>
           <span className="card-link">Lihat detail <ArrowRight size={16} aria-hidden="true" /></span>
         </Link>)}</div>
-        <div className="cards cards-3 cards-compact">{support.map(s => <Link className="card card-row" key={s.href} href={s.href}>
+        <div className="cards cards-3 cards-compact stagger" data-reveal>{support.map(s => <Link className="card card-row" key={s.href} href={s.href}>
           <span className="icon-badge icon-badge-sm"><ServiceIcon href={s.href} size={19} /></span>
           <span><b>{s.label}</b><small>{s.desc}</small></span>
           <ArrowRight className="card-row-arrow" size={16} aria-hidden="true" />
@@ -87,40 +89,52 @@ export default async function Home() {
       </div>
     </section>
 
-    <section className="section section-tint" aria-labelledby="prinsip-title">
+    <section className="section section-tint" aria-labelledby="alur-title">
       <div className="shell">
-        <div className="section-head center">
+        <div className="section-head center" data-reveal>
+          <h2 id="alur-title" className="section-title">Dari naskah sampai laporan, dalam satu alur</h2>
+          <p>Anda tahu posisi setiap rilis: sedang ditulis, sudah dikirim, atau sudah tayang.</p>
+        </div>
+        <HowItWorks />
+      </div>
+    </section>
+
+    <section className="section" aria-labelledby="prinsip-title">
+      <div className="shell">
+        <div className="section-head center" data-reveal>
           <h2 id="prinsip-title" className="section-title">Agency PR yang kerjanya jelas dan terukur</h2>
           <p>Kami memulai dari inti persoalan Anda, bukan dari paket yang sudah jadi. Prinsip kami: Kami Bekerja dari Core-nya.</p>
         </div>
-        <ul className="features">{PRINCIPLES.map(({ icon: I, t, d }) => <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
+        <ul className="features stagger" data-reveal>{PRINCIPLES.map(({ icon: I, t, d }) => <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
       </div>
     </section>
 
-    <section className="section" aria-labelledby="harga-title" id="harga">
+    <section className="section section-tint" aria-labelledby="harga-title" id="harga">
       <div className="shell">
-        <div className="section-head center">
+        <div className="section-head center" data-reveal>
           <h2 id="harga-title" className="section-title">Harga yang jelas sejak awal</h2>
           <p>Promo publikasi untuk kebutuhan sekali jalan, atau langganan CorePR untuk tim yang rutin mengelola PR. Penawaran resmi tetap dikirim sebelum pekerjaan berjalan.</p>
         </div>
-        <FareBoard banner={banner} />
+        <div data-reveal className="rise"><FareBoard banner={banner} /></div>
       </div>
     </section>
 
-    <section className="section section-tint" aria-labelledby="media-title">
+    <section className="section" aria-labelledby="media-title">
       <div className="shell">
-        <div className="section-head center">
-          <h2 id="media-title" className="section-title">Jaringan 300+ media online</h2>
-          <p>Sebagian media dalam jaringan distribusi BrandCore, dari portal nasional sampai media bisnis dan daerah.</p>
+        <div className="section-head center" data-reveal>
+          <p className="big-stat"><span data-count="5000" data-suffix="+">5000+</span></p>
+          <h2 id="media-title" className="section-title">Media online dalam jaringan distribusi BrandCore</h2>
+          <p>Dari portal berita nasional sampai media bisnis dan daerah. Berikut sebagian di antaranya.</p>
         </div>
-        <ul className="media-grid">{MEDIA_NETWORK.map(([name, domain]) => <li key={domain}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul>
+        <ul className="sr-only">{MEDIA_NETWORK.map(([name]) => <li key={name}>{name}</li>)}</ul>
+        <div className="media-marquee" aria-hidden="true">{[0, 1].map(row => { const list = row ? MEDIA_NETWORK.slice(16) : MEDIA_NETWORK.slice(0, 16); return <div className={"marquee" + (row ? " marquee-reverse" : "")} key={row}><ul className="marquee-track">{[...list, ...list].map(([name, domain], i) => <li className="media-chip" key={domain + i}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul></div>; })}</div>
         <p className="center-link"><Link className="textlink" href="/jasa-distribusi-media">Lihat jasa distribusi media <ArrowRight size={16} aria-hidden="true" /></Link></p>
       </div>
     </section>
 
     {(CASE_STUDIES.length > 0 || TESTIMONIALS.length > 0) && <section className="section" aria-labelledby="bukti-title">
       <div className="shell">
-        <div className="section-head center"><h2 id="bukti-title" className="section-title">Hasil kerja bersama klien</h2></div>
+        <div className="section-head center" data-reveal><h2 id="bukti-title" className="section-title">Hasil kerja bersama klien</h2></div>
         {CASE_STUDIES.length > 0 && <div className="cards cards-3">{CASE_STUDIES.map(c => <article className="card" key={c.title}>
           <small className="muted">{c.client} · {c.sector}</small><h3>{c.title}</h3><p>{c.challenge}</p><p><b>Hasil:</b> {c.result}</p>
           {c.figures && <dl className="figures">{c.figures.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
@@ -130,24 +144,24 @@ export default async function Home() {
       </div>
     </section>}
 
-    <section className="section" aria-labelledby="sektor-title">
+    <section className="section section-tint" aria-labelledby="sektor-title">
       <div className="shell">
-        <div className="section-head center">
+        <div className="section-head center" data-reveal>
           <h2 id="sektor-title" className="section-title">Untuk perusahaan dan instansi pemerintah</h2>
           <p>Pendekatan kami menyesuaikan karakter organisasi, kebutuhan komunikasi, dan tata kelola masing-masing sektor.</p>
         </div>
-        <div className="cards cards-2">
+        <div className="cards cards-2 stagger" data-reveal>
           <Link className="card card-feature" href="/industries/corporate"><span className="icon-badge"><ServiceIcon href="/industries/corporate" /></span><h3>Perusahaan, Brand & BUMN</h3><p>Strategi reputasi, publikasi media, media monitoring, dan SEO untuk perusahaan yang ingin lebih dikenal dan dipercaya.</p><span className="card-link">Jasa PR perusahaan <ArrowRight size={16} aria-hidden="true" /></span></Link>
           <Link className="card card-feature" href="/industries/government"><span className="icon-badge"><ServiceIcon href="/industries/government" /></span><h3>Instansi Pemerintah</h3><p>Komunikasi publik, sosialisasi program, pemantauan isu, dan laporan untuk kementerian, lembaga, dan pemerintah daerah.</p><span className="card-link">Jasa komunikasi publik <ArrowRight size={16} aria-hidden="true" /></span></Link>
         </div>
       </div>
     </section>
 
-    <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" /></div></section>
+    <section className="section"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" /></div></section>
 
     <section className="section" aria-labelledby="final-title">
       <div className="shell">
-        <div className="cta-panel">
+        <div className="cta-panel rise" data-reveal>
           <div>
             <h2 id="final-title">Ada kabar yang ingin diketahui publik?</h2>
             <p>Ceritakan kebutuhan Anda. Konsultasi awal gratis, biasanya kami balas di hari kerja yang sama.</p>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import Motion from "./components/Motion";
 import { Schibsted_Grotesk } from "next/font/google";
 import SiteLayout from "./components/SiteLayout";
 import { LOGO_URL, SEO, SITE_URL, WA_NUMBER } from "./lib/seo";
@@ -77,6 +78,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <link rel="preconnect" href="https://apps.brandcore.id" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
     </head>
-    <body><SiteLayout>{children}</SiteLayout></body>
+    <body><SiteLayout>{children}</SiteLayout><Motion /></body>
   </html>;
 }
