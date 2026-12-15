@@ -12,38 +12,14 @@ function ArticleInfographic({article}:{article:Article}){
  const digital=text.includes("digital")||text.includes("seo")||text.includes("visibility");
  const title=media?"Dari brief hingga publikasi yang relevan":digital?"Bagaimana brand ditemukan di ruang digital":"Peta kesiapan komunikasi saat isu berkembang";
  const intro=media?"Alur kerja media relations yang menghubungkan kebutuhan organisasi dengan kebutuhan redaksi.":digital?"Perjalanan audiens dari kebutuhan informasi hingga menemukan dan mempercayai brand.":"Kerangka pengelolaan isu: mengenali sinyal, memverifikasi fakta, lalu merespons secara terukur.";
- const stages=media?[
-  ["01","Pahami cerita","Brief, tujuan komunikasi, dan fakta terverifikasi"],
-  ["02","Petakan media","Beat redaksi, audiens, dan relevansi topik"],
-  ["03","Bangun pendekatan","Angle berita, materi, dan narasumber"],
-  ["04","Tindak lanjuti","Distribusi, follow-up, dan hubungan jangka panjang"]
- ]:digital?[
-  ["01","Search intent","Pahami pertanyaan dan kebutuhan audiens"],
-  ["02","Fondasi teknis","Pastikan halaman mudah dirayapi dan diakses"],
-  ["03","Konten tepercaya","Jawab kebutuhan dengan informasi yang jelas"],
-  ["04","Ukur & perbaiki","Pantau impresi, klik, dan kualitas kunjungan"]
- ]:[
-  ["01","Deteksi sinyal","Pantau isu, percakapan, dan perubahan sentimen"],
-  ["02","Verifikasi fakta","Pisahkan fakta, asumsi, dan informasi yang belum pasti"],
-  ["03","Tentukan respons","Selaraskan pemilik isu, pesan, dan juru bicara"],
-  ["04","Evaluasi dampak","Pantau perkembangan dan perbarui informasi"]
- ];
- const metrics=media?["Relevansi angle","Kualitas media","Respons redaksi"]:digital?["Impresi pencarian","CTR organik","Engagement konten"]:["Kecepatan verifikasi","Konsistensi pesan","Perkembangan isu"];
- return <figure className="insight-topic-visual" style={{margin:"34px 0",padding:"26px",border:"1px solid #eadde0",borderRadius:16,background:"#fbf7f7"}}>
-  <div style={{display:"flex",justifyContent:"space-between",gap:12,flexWrap:"wrap",fontSize:10,fontWeight:800,letterSpacing:1.4,color:"#922c40"}}><span>BRANDCORE · {media?"MEDIA RELATIONS":digital?"DIGITAL VISIBILITY":"STRATEGIC PR"}</span><span>ALUR KERJA</span></div>
-  <figcaption style={{margin:"18px 0 7px",fontSize:23,lineHeight:1.25,fontWeight:800,color:"#2b2528"}}>{title}</figcaption>
-  <p style={{margin:"0 0 22px",fontSize:13,lineHeight:1.7,color:"#756970"}}>{intro}</p>
-  <div className="insight-topic-flow" style={{display:"grid",gridTemplateColumns:"repeat(4,minmax(0,1fr))",gap:9}}>
-   {stages.map(([n,t,d],i)=><div key={n} style={{position:"relative",minHeight:145,padding:"14px 12px",border:"1px solid #eadde0",borderRadius:11,background:"#fff",display:"flex",flexDirection:"column",gap:10}}>
-    <span style={{fontSize:11,fontWeight:900,color:"#b46c7b"}}>{n}</span><b style={{fontSize:13,lineHeight:1.35,color:"#482e37"}}>{t}</b><span style={{fontSize:11,lineHeight:1.55,color:"#756970"}}>{d}</span>
-    {i<3&&<span className="insight-topic-arrow" style={{position:"absolute",right:-10,top:55,zIndex:1,color:"#922c40",fontSize:18,fontWeight:900}}>›</span>}
-   </div>)}
-  </div>
-  <div style={{marginTop:18,paddingTop:15,borderTop:"1px solid #eadde0"}}>
-   <b style={{display:"block",fontSize:10,letterSpacing:1,color:"#922c40",marginBottom:10}}>INDIKATOR YANG DAPAT DIEVALUASI</b>
-   <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>{metrics.map(m=><span key={m} style={{padding:"7px 10px",borderRadius:30,background:"#f2e6e9",color:"#633846",fontSize:11,fontWeight:700}}>{m}</span>)}</div>
-  </div>
-  <div style={{marginTop:14,fontSize:10,color:"#897b80"}}>Kerangka ilustratif untuk membantu memahami proses; bukan data hasil proyek atau jaminan capaian.</div>
+ const stages=media?[["Pahami cerita","Brief, tujuan komunikasi, dan fakta terverifikasi"],["Petakan media","Beat redaksi, audiens, dan relevansi topik"],["Bangun pendekatan","Angle berita, materi, dan narasumber"],["Tindak lanjuti","Distribusi, follow-up, dan hubungan jangka panjang"]]
+  :digital?[["Search intent","Pahami pertanyaan dan kebutuhan audiens"],["Fondasi teknis","Pastikan halaman mudah dirayapi dan diakses"],["Konten tepercaya","Jawab kebutuhan dengan informasi yang jelas"],["Ukur & perbaiki","Pantau impresi, klik, dan kualitas kunjungan"]]
+  :[["Deteksi sinyal","Pantau isu, percakapan, dan perubahan sentimen"],["Verifikasi fakta","Pisahkan fakta, asumsi, dan informasi yang belum pasti"],["Tentukan respons","Selaraskan pemilik isu, pesan, dan juru bicara"],["Evaluasi dampak","Pantau perkembangan dan perbarui informasi"]];
+ return <figure className="flowchart">
+  <figcaption>{title}</figcaption>
+  <p>{intro}</p>
+  <ol>{stages.map(([t,d],i)=><li key={t}><span>{i+1}</span><b>{t}</b><span>{d}</span></li>)}</ol>
+  <div className="flowchart-foot">Kerangka ilustratif untuk membantu memahami proses; bukan data hasil proyek atau jaminan capaian.</div>
  </figure>;
 }
 function escapeHtml(value:string){return value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
@@ -88,27 +64,24 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 }
 export default async function InsightArticlePage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=await getArticle(slug);if(!a)notFound();
+ const date=a.published_at?new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"";
  return <main>
-  <section className="pagehero insight-hero"><div className="shell insight-hero-inner"><div className="eyebrow"><Link href="/insights" style={{color:"inherit",textDecoration:"none"}}>Insights</Link> / {a.category}</div><h1>{a.title}</h1><p>{a.excerpt}</p><div className="insight-byline">{a.author_name} · {a.published_at?new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):""}</div><img className="insight-hero-image" src={insightPhoto(a).src} alt={insightPhoto(a).alt} width={1600} height={900} fetchPriority="high" style={{aspectRatio:"16/9",background:"#efe4e6"}} /></div></section>
-  <section className="content"><div className="shell insight-article-shell" style={{maxWidth:820,margin:"0 auto"}}>
-   <article>{renderBlocks(a.content,a)}</article>
-   <section aria-label="CTA BrandCore" style={{marginTop:54,padding:"34px 36px",borderRadius:16,background:"linear-gradient(120deg,#241f22 0%,#49232d 58%,#8f293f 100%)",color:"#fff",display:"flex",flexWrap:"wrap",alignItems:"center",justifyContent:"space-between",gap:24}}>
-    <div style={{maxWidth:560}}>
-     <div style={{fontSize:10,fontWeight:800,letterSpacing:2,color:"#edc5cc",marginBottom:10}}>LANGKAH BERIKUTNYA · BRANDCORE</div>
-     <h2 style={{fontSize:27,lineHeight:1.25,margin:"0 0 12px",color:"#fff"}}>Saatnya mengubah insight menjadi aksi komunikasi.</h2>
-     <p style={{fontSize:14,lineHeight:1.7,margin:0,color:"#f1e6e8"}}>Kelola pekerjaan PR dengan CorePR, perluas jangkauan melalui distribusi media, atau perkuat visibilitas organik bersama BrandCore.</p>
-    </div>
-    <div style={{display:"flex",flexDirection:"column",gap:10,minWidth:190}}>
-     <a href="https://apps.brandcore.id/register" style={{display:"inline-block",textAlign:"center",padding:"13px 18px",borderRadius:8,background:"#fff",color:"#82283b",fontWeight:800,fontSize:13,textDecoration:"none"}}>Mulai Gunakan CorePR ↗</a>
-     <a href="https://www.brandcore.id/contact" style={{display:"inline-block",textAlign:"center",padding:"12px 18px",borderRadius:8,border:"1px solid rgba(255,255,255,.55)",color:"#fff",fontWeight:700,fontSize:13,textDecoration:"none"}}>Konsultasi dengan BrandCore ↗</a>
-    </div>
-    <div style={{width:"100%",borderTop:"1px solid rgba(255,255,255,.2)",paddingTop:14,display:"flex",gap:18,flexWrap:"wrap",fontSize:12}}>
-     <a href="/jasa-distribusi-media" style={{color:"#fff",textDecoration:"underline"}}>Distribusi Press Release</a>
-     <a href="https://www.brandcore.id/services/seo" style={{color:"#fff",textDecoration:"underline"}}>SEO Services</a>
-     <a href="https://www.brandcore.id/services/media-intelligence" style={{color:"#fff",textDecoration:"underline"}}>Media Intelligence</a>
-    </div>
-   </section>
-   <div style={{borderTop:"1px solid #e7e9ee",marginTop:48,paddingTop:22}}><Link href="/insights" style={{color:"#8d293b",fontWeight:800,textDecoration:"none",fontSize:13}}>← Kembali ke Insights</Link></div>
+  <section className="page-hero"><div className="shell">
+   <nav className="crumbs" aria-label="Breadcrumb"><ol><li><Link href="/">Beranda</Link></li><li><Link href="/insights">Insights</Link></li><li><span aria-current="page">{a.category}</span></li></ol></nav>
+   <h1>{a.title}</h1>
+   <p className="lead">{a.excerpt}</p>
+   <div className="article-meta"><span>{a.author_name}</span><span>{date}</span></div>
+   <img className="article-hero-img" src={insightPhoto(a).src} alt={insightPhoto(a).alt} width={1600} height={900} fetchPriority="high"/>
+  </div></section>
+  <section className="doc"><div className="shell">
+   <article className="prose">{renderBlocks(a.content,a)}
+    <aside className="next-step" aria-label="Langkah berikutnya">
+     <h2>Ubah insight menjadi aksi komunikasi.</h2>
+     <p>Kelola pekerjaan PR dengan CorePR, perluas jangkauan lewat distribusi media, atau perkuat visibilitas organik bersama BrandCore.</p>
+     <div className="actions"><a className="btn btn-light" href="https://apps.brandcore.id/register">Mulai gunakan CorePR</a><Link className="btn btn-outline-light" href="/contact">Konsultasi dengan BrandCore</Link></div>
+    </aside>
+    <p><Link className="textlink" href="/insights">Kembali ke semua Insights</Link></p>
+   </article>
   </div></section>
  </main>;
 }

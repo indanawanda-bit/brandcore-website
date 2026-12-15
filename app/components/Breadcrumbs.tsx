@@ -9,8 +9,8 @@ export default function Breadcrumbs({ path }: { path: string }) {
     acc = acc ? `${acc}/${p}` : p;
     if (SEO[acc]) crumbs.push({ href: `/${acc}`, name: SEO[acc].name });
   }
-  return <nav className="breadcrumbs" aria-label="Breadcrumb"><div className="shell">
-    <Link href="/">Beranda</Link>
-    {crumbs.map((c, i) => <span key={c.href}><i aria-hidden="true">/</i>{i === crumbs.length - 1 ? <b aria-current="page">{c.name}</b> : <Link href={c.href}>{c.name}</Link>}</span>)}
-  </div></nav>;
+  return <nav className="crumbs" aria-label="Breadcrumb"><ol>
+    <li><Link href="/">Beranda</Link></li>
+    {crumbs.map((c, i) => <li key={c.href}>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <Link href={c.href}>{c.name}</Link>}</li>)}
+  </ol></nav>;
 }

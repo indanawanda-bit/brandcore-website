@@ -1,106 +1,121 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { pageMetadata, pageLd, SITE_URL as SITE } from "../../lib/seo";
+import { pageMetadata, pageLd, SITE_URL as SITE, WA_URL } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
 import Breadcrumbs from "../../components/Breadcrumbs";
+import ProductPreview from "../../components/ProductPreview";
+import FareBoard from "../../components/FareBoard";
+import { ArrowUpRight, Plus, WhatsApp } from "../../components/Icons";
+import { Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays } from "lucide-react";
 
+const FEATURE_ICONS = [Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays];
 
 export const metadata: Metadata = pageMetadata("products/corepr");
 
 const features = [
-  ["01","URL-to-Publication Automation","Tempel URL artikel untuk mengekstrak judul, tanggal publikasi, dan identitas media secara otomatis. Hasilnya dapat ditinjau sebelum disimpan."],
-  ["02","Media Database & Tier Matching","Cocokkan domain artikel dengan database media organisasi untuk mengisi nama media dan tier jika tersedia."],
-  ["03","Sentiment Analysis","Dapatkan klasifikasi sentimen dan penjelasan berbantuan AI ketika konten artikel berhasil dianalisis. Hasil yang belum pasti dapat ditinjau tim."],
-  ["04","Publication Management","Kelola publikasi, kaitkan dengan press release atau campaign, cari data, periksa duplikasi, dan perbarui informasi."],
-  ["05","Client & Workspace Management","Atur klien, organisasi, anggota tim, dan peran akses dalam workspace."],
-  ["06","Reports Center","Konsolidasikan data publikasi dan hasil monitoring untuk mendukung pelaporan PR."],
-  ["07","Keyword Monitoring","Pantau artikel berdasarkan keyword organisasi atau klien dan tinjau hasil pencocokan."],
-  ["08","PR Activities & Calendar","Catat aktivitas PR, rencanakan agenda, dan kelola pekerjaan komunikasi dalam satu alur."]
+  ["Input publikasi dari URL", "Tempel URL artikel untuk mengekstrak judul, tanggal publikasi, dan identitas media secara otomatis. Hasilnya dapat ditinjau sebelum disimpan."],
+  ["Database media & tier", "Cocokkan domain artikel dengan database media organisasi untuk mengisi nama media dan tier jika tersedia."],
+  ["Analisis sentimen", "Klasifikasi sentimen dan penjelasan berbantuan AI ketika konten artikel berhasil dianalisis. Hasil yang belum pasti dapat ditinjau tim."],
+  ["Manajemen publikasi", "Kelola publikasi, kaitkan dengan press release atau campaign, cari data, periksa duplikasi, dan perbarui informasi."],
+  ["Klien & workspace", "Atur klien, organisasi, anggota tim, dan peran akses dalam workspace."],
+  ["Pusat laporan", "Konsolidasikan data publikasi dan hasil monitoring untuk mendukung pelaporan PR."],
+  ["Monitoring keyword", "Pantau artikel berdasarkan keyword organisasi atau klien dan tinjau hasil pencocokan."],
+  ["Aktivitas & kalender PR", "Catat aktivitas PR, rencanakan agenda, dan kelola pekerjaan komunikasi dalam satu alur."]
 ];
 
 const steps = [
-  ["01","Pilih campaign","Hubungkan publikasi dengan press release atau campaign yang relevan."],
-  ["02","Paste URL artikel","Masukkan satu atau beberapa URL, satu URL per baris. Hingga 100 URL per batch."],
-  ["03","Ekstraksi otomatis","CorePR mengambil metadata artikel dan mencocokkan domain media dengan database."],
-  ["04","Review hasil","Periksa judul, tanggal, media, tier, sentimen, dan tandai data yang perlu diperbaiki."],
-  ["05","Simpan & laporkan","Simpan publikasi ke workspace dan gunakan data yang tersedia untuk monitoring serta laporan."]
+  ["Pilih campaign", "Hubungkan publikasi dengan press release atau campaign yang relevan."],
+  ["Tempel URL artikel", "Satu URL per baris, hingga 100 URL per batch."],
+  ["Ekstraksi otomatis", "CorePR mengambil metadata artikel dan mencocokkan domain media dengan database."],
+  ["Tinjau hasil", "Periksa judul, tanggal, media, tier, sentimen, dan tandai data yang perlu diperbaiki."],
+  ["Simpan & laporkan", "Simpan publikasi ke workspace dan gunakan datanya untuk monitoring serta laporan."]
+];
+
+const roles = [["Owner", "Pemilik workspace"], ["Admin", "Administrasi organisasi"], ["Project Admin", "Koordinasi proyek"], ["Editor", "Mengelola konten & publikasi"], ["Viewer", "Akses baca saja"]];
+
+const audiences = [["PR & digital agency", "Kelola banyak klien, campaign, publikasi, dan laporan dalam workspace yang terstruktur."], ["Corporate communication", "Pantau eksposur media, dokumentasikan aktivitas PR, dan susun insight untuk kebutuhan internal."], ["Pemerintah & institusi", "Organisasikan data pemberitaan, monitoring isu, dan pelaporan komunikasi institusi."]];
+
+const faq = [
+  ["Apa itu CorePR?", "CorePR adalah aplikasi manajemen PR yang membantu tim mengurangi pekerjaan operasional PR yang repetitif melalui otomatisasi input publikasi, pengelolaan data media, monitoring, dan pelaporan dalam satu workspace."],
+  ["Bagaimana input publikasi otomatis bekerja?", "Pengguna menempelkan URL artikel, satu URL per baris. CorePR mencoba mengekstrak judul, tanggal, dan identitas media, lalu mencocokkan domain dengan Media Database. Hasilnya dapat diperiksa dan diperbaiki sebelum disimpan."],
+  ["Apakah CorePR dapat memproses banyak URL sekaligus?", "Modul publikasi saat ini mendukung hingga 100 URL dalam satu batch. URL diproses bertahap dan hasil ekstraksi ditampilkan untuk ditinjau."],
+  ["Apakah sentimen artikel otomatis dianalisis?", "CorePR memiliki alur analisis sentimen berbantuan AI untuk artikel yang berhasil diproses. Hasil yang gagal, tidak lengkap, atau perlu verifikasi tetap membutuhkan pemeriksaan pengguna."],
+  ["Siapa yang dapat menggunakan CorePR?", "CorePR dirancang untuk PR agency, tim corporate communication, dan organisasi atau institusi yang mengelola publikasi serta aktivitas komunikasi."],
+  ["Apakah data antarorganisasi terpisah?", "CorePR menggunakan struktur workspace organisasi dan kontrol akses berbasis keanggotaan. Konfigurasi database dan kebijakan keamanan tetap perlu diaktifkan dan diuji sebelum penggunaan produksi."]
 ];
 
 export default function CorePRPage() {
   return (
-    <main className="corepr-page">
+    <main>
       <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"1190000",highPrice:"4890000"}}]}} />
-      <Breadcrumbs path="products/corepr" />
-      <section className="corepr-hero">
-        <div className="corepr-shell corepr-hero-grid">
-          <div className="corepr-hero-copy">
-            <div className="corepr-eyebrow"><span></span> PR INTELLIGENCE PLATFORM BY BRANDCORE</div>
-            <h1>Aplikasi manajemen PR: kurangi pekerjaan manual. <em>Fokus pada strategi dan hasil.</em></h1>
-            <p className="corepr-lead">CorePR adalah Tools Manajemen PR yang membantu tim dan agensi mengubah pekerjaan operasional yang repetitif menjadi alur kerja yang lebih efisien. Tempel URL artikel untuk mengambil data publikasi secara otomatis, kelola coverage, tinjau sentimen, dan rapikan pelaporan dalam satu workspace.</p>
-            <div className="corepr-actions">
-              <a className="corepr-btn primary" href="https://apps.brandcore.id/register">Mulai Gunakan CorePR ↗</a>
-              <a className="corepr-btn secondary" href="#fitur">Jelajahi Fitur</a>
-            </div>
-            <div className="corepr-trustline"><span>BY BRANDCORE INDONESIA</span><i></i><span>BUILT FOR PR TEAMS & AGENCIES</span></div>
+
+      <section className="hero hero-sub"><div className="shell hero-grid">
+        <div className="hero-copy">
+          <Breadcrumbs path="products/corepr" />
+          <h1>Aplikasi manajemen PR: kurangi kerja manual, <span className="accent">fokus pada strategi.</span></h1>
+          <p className="lead">CorePR membantu tim dan agency mengubah pekerjaan operasional yang berulang menjadi alur kerja yang rapi. Tempel URL artikel untuk mengambil data publikasi otomatis, kelola coverage, tinjau sentimen, dan susun laporan dalam satu workspace.</p>
+          <div className="actions">
+            <a className="btn btn-primary btn-lg" href="https://apps.brandcore.id/register">Mulai gunakan CorePR <ArrowUpRight size={18} aria-hidden="true" /></a>
+            <a className="btn btn-secondary btn-lg" href="#harga-corepr">Lihat harga</a>
           </div>
-          <div className="corepr-hero-visual" aria-label="Ilustrasi dashboard CorePR">
-            <div className="corepr-orbit"></div>
-            <div className="corepr-dashboard">
-              <div className="corepr-dash-top"><div><b>CorePR</b><small>PR INTELLIGENCE WORKSPACE</small></div><span><i></i> LIVE WORKSPACE</span></div>
-              <div className="corepr-dash-title">Publication overview</div>
-              <div className="corepr-stat-grid">
-                <div><small>TOTAL PUBLICATIONS</small><b>1,284</b><span>Tracked coverage</span></div>
-                <div><small>UNIQUE MEDIA</small><b>326</b><span>Media outlets</span></div>
-                <div><small>POSITIVE SENTIMENT</small><b>68.4%</b><span>AI-assisted analysis</span></div>
-              </div>
-              <div className="corepr-dash-lower">
-                <div className="corepr-feed"><small>RECENT PUBLICATIONS</small>{["Brand mention detected","New article indexed","Media coverage updated"].map((x,i)=><div className="corepr-feed-row" key={x}><span>{["N","M","P"][i]}</span><div><b>{x}</b><small>{["Online media · Today","Business · Today","National · Yesterday"][i]}</small></div><i></i></div>)}</div>
-                <div className="corepr-chart"><small>MEDIA COVERAGE</small><div>{[34,49,42,66,56,76,61,88,73,96].map((h,i)=><i key={i} style={{height:h+"%"}} />)}</div><span>Coverage trend · Illustration</span></div>
-              </div>
-            </div>
-            <div className="corepr-float-tag tag-extract"><span>↗</span><div><b>URL extraction</b><small>Metadata detected</small></div></div>
-            <div className="corepr-float-tag tag-sentiment"><span className="corepr-pulse"></span><div><b>Sentiment analysis</b><small>Review-ready results</small></div></div>
+        </div>
+        <ProductPreview />
+      </div></section>
+
+      <section className="section section-tint" aria-labelledby="otomatis-title">
+        <div className="shell split">
+          <div>
+            <h2 className="section-title" id="otomatis-title">Tempel URL, CorePR mengisi datanya</h2>
+            <p className="section-lead">Tim tetap memeriksa hasil ekstraksi sebelum disimpan atau dilaporkan.</p>
+            <ol className="steps">{steps.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol>
           </div>
+          <figure className="extract card" aria-label="Ilustrasi alur ekstraksi URL di CorePR">
+            <div className="extract-urls"><small>URL artikel</small>https://news-example.id/brand-update…<br />https://media-example.id/company-news…<br />https://portal-example.id/industry…</div>
+            <dl>
+              <div><dt>Media</dt><dd>Outlet cocok dengan database</dd></div>
+              <div><dt>Judul</dt><dd>Diambil dari artikel</dd></div>
+              <div><dt>Tanggal</dt><dd>Tanggal tayang terdeteksi</dd></div>
+              <div><dt>Sentimen</dt><dd>Berbantuan AI, perlu ditinjau</dd></div>
+              <div><dt>Status</dt><dd><span className="pill pill-ok">Siap ditinjau</span></dd></div>
+            </dl>
+            <figcaption>Contoh alur. Hasil bergantung pada akses dan metadata sumber artikel.</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="corepr-proof">
-        <div className="corepr-shell corepr-proof-grid"><div><b>ONE WORKSPACE</b><span>Data PR terpusat</span></div><div><b>AUTOMATED INPUT</b><span>Ekstraksi URL artikel</span></div><div><b>AI-ASSISTED</b><span>Analisis sentimen</span></div><div><b>REPORT-READY</b><span>Data siap ditinjau</span></div></div>
-      </section>
-
-      <section className="corepr-section corepr-automation">
-        <div className="corepr-shell corepr-two-col">
-          <div><div className="corepr-eyebrow">LESS MANUAL WORK · MORE STRATEGIC PR</div><h2>Tinggalkan input publikasi satu per satu. <em>Biarkan CorePR mengerjakan bagian repetitifnya.</em></h2><p className="corepr-body">Pekerjaan PR sering tersita untuk membuka artikel, menyalin judul, mencatat tanggal, mencari nama media, mengelompokkan coverage, dan menyusun rekap. CorePR menyederhanakan proses tersebut: tempel URL publikasi, jalankan ekstraksi otomatis, lalu tinjau hasilnya sebelum disimpan.</p><ul className="corepr-checks"><li>Ekstraksi judul dan tanggal artikel</li><li>Identifikasi media dari domain dan pencocokan database</li><li>Pengisian tier media jika outlet tersedia di database</li><li>Analisis sentimen berbantuan AI bila konten dapat dianalisis</li><li>Pemeriksaan duplikasi sebelum penyimpanan</li></ul></div>
-          <div className="corepr-workflow-card"><div className="corepr-workflow-head"><span>URL INPUT WORKFLOW</span><b>COREPR AUTOMATION</b></div><div className="corepr-url-box"><small>PASTE ARTICLE URLS</small><p>https://news-example.id/brand-update...</p><p>https://media-example.id/company-news...</p><p>https://portal-example.id/industry...</p></div><div className="corepr-process"><span>↓</span> Extracting article metadata</div><div className="corepr-result"><div><small>MEDIA</small><b>Matched outlet</b></div><div><small>ARTICLE TITLE</small><b>Title extracted from article</b></div><div><small>PUBLISHED DATE</small><b>Detected publication date</b></div><div><small>SENTIMENT</small><b className="corepr-sentiment">AI-assisted · Review</b></div><div><small>STATUS</small><b className="corepr-ready">Ready for review</b></div></div><div className="corepr-workflow-foot">Illustrasi alur ekstraksi — hasil bergantung pada akses dan metadata sumber artikel.</div></div>
+      <section className="section" id="fitur" aria-labelledby="fitur-title">
+        <div className="shell">
+          <div className="section-head center"><h2 className="section-title" id="fitur-title">Semua kebutuhan kerja PR dalam satu workspace</h2><p>Dari input publikasi sampai laporan, supaya waktu tim lebih banyak untuk analisis dan strategi.</p></div>
+          <ul className="features features-4">{features.map(([t, d], i) => { const I = FEATURE_ICONS[i]; return <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>; })}</ul>
         </div>
       </section>
 
-      <section className="corepr-section" id="fitur">
-        <div className="corepr-shell"><div className="corepr-section-heading"><div><div className="corepr-eyebrow">AUTOMATE · ORGANIZE · ANALYZE</div><h2>Kurangi tugas administratif. <em>Satukan alur kerja PR.</em></h2></div><p>Mulai dari input publikasi hingga pengelolaan data dan pelaporan, CorePR membantu tim mengurangi pekerjaan manual agar lebih banyak waktu tersedia untuk analisis, koordinasi, dan strategi komunikasi.</p></div><div className="corepr-feature-grid">{features.map(([n,t,d])=><article className="corepr-feature" key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div>
+      <section className="section section-tint" id="harga-corepr" aria-labelledby="harga-title">
+        <div className="shell">
+          <div className="section-head center"><h2 className="section-title" id="harga-title">Harga CorePR</h2><p>Harga langganan per bulan. Pembayaran tahunan hemat 15%.</p></div>
+          <FareBoard showPromo={false} />
+        </div>
       </section>
 
-      <section className="corepr-section corepr-dark">
-        <div className="corepr-shell"><div className="corepr-section-heading"><div><div className="corepr-eyebrow">HOW IT WORKS</div><h2>Otomatisasi pekerjaan repetitif. <em>Keputusan tetap di tangan tim.</em></h2></div><p>CorePR mengambil alih langkah administratif yang bisa diotomatisasi. Tim tetap memeriksa hasil ekstraksi dan menentukan data yang siap disimpan atau dilaporkan.</p></div><div className="corepr-steps">{steps.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></div>
+      <section className="section" aria-labelledby="untuk-title">
+        <div className="shell split">
+          <div><h2 className="section-title" id="untuk-title">Untuk siapa</h2><ul className="mini-cards">{audiences.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div>
+          <div><h2 className="section-title">Peran akses</h2><p className="section-lead">Setiap organisasi bekerja di workspace masing-masing, dengan peran yang mengatur tanggung jawab anggota.</p><ul className="roles">{roles.map(([r, d]) => <li key={r}><b>{r}</b><span>{d}</span></li>)}</ul></div>
+        </div>
       </section>
 
-      <section className="corepr-section">
-        <div className="corepr-shell"><div className="corepr-section-heading"><div><div className="corepr-eyebrow">WHO IT'S FOR</div><h2>Dibangun untuk tim yang bekerja dengan media dan reputasi.</h2></div><p>Platform Manajemen PR untuk berbagai model organisasi dan kebutuhan komunikasi.</p></div><div className="corepr-audience-grid"><article><span>01 / AGENCY</span><h3>PR & Digital Agency</h3><p>Kelola banyak klien, campaign, publikasi, dan laporan dalam workspace yang terstruktur.</p></article><article><span>02 / CORPORATE</span><h3>Corporate Communication</h3><p>Pantau eksposur media, dokumentasikan aktivitas PR, dan susun insight untuk kebutuhan internal.</p></article><article><span>03 / INSTITUTION</span><h3>Government & Institutions</h3><p>Organisasikan data pemberitaan, monitoring isu, dan pelaporan komunikasi institusi.</p></article></div></div>
-      </section>
+      <section className="section section-tint"><div className="shell">
+        <section className="faq" aria-labelledby="corepr-faq">
+          <div className="faq-intro"><h2 className="section-title" id="corepr-faq">Pertanyaan tentang CorePR</h2><p>Masih ada pertanyaan? Tim kami siap membantu lewat WhatsApp.</p></div>
+          <div className="faq-list">{faq.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}<Plus className="faq-icon" size={18} aria-hidden="true" /></summary><p>{a}</p></details>)}</div>
+        </section>
+      </div></section>
 
-      <section className="corepr-section corepr-security">
-        <div className="corepr-shell corepr-two-col"><div><div className="corepr-eyebrow">WORKSPACE & ACCESS</div><h2>Kolaborasi tim dengan pengaturan akses yang jelas.</h2><p className="corepr-body">Setiap organisasi bekerja dalam workspace masing-masing. CorePR menyediakan peran Owner, Admin, Project Admin, Editor, dan Viewer untuk membantu mengatur tanggung jawab anggota.</p></div><div className="corepr-role-list">{["Owner","Admin","Project Admin","Editor","Viewer"].map((role,i)=><div key={role}><span>0{i+1}</span><b>{role}</b><small>{["Workspace ownership","Organization administration","Project coordination","Content & publication work","Read-only access"][i]}</small></div>)}</div></div>
-      </section>
-
-      <section className="corepr-cta">
-        <div className="corepr-shell"><div className="corepr-eyebrow">START WITH COREPR</div><h2>Kurangi pekerjaan manual. Beri tim PR lebih banyak ruang untuk berpikir strategis.</h2><p>Gunakan CorePR untuk mengotomatisasi input publikasi, merapikan data media, mengelola coverage, dan mendukung pelaporan PR dalam satu workspace.</p><div className="corepr-actions"><a className="corepr-btn light" href="https://apps.brandcore.id/register">Mulai Gunakan CorePR ↗</a><a className="corepr-btn cta-outline" href="https://wa.me/6281286897880?text=Halo%20BrandCore%2C%20saya%20ingin%20konsultasi%20tentang%20CorePR.">Konsultasi dengan Tim</a></div></div>
-      </section>
-      <section className="corepr-faq"><div className="corepr-shell"><div className="corepr-eyebrow">FREQUENTLY ASKED QUESTIONS</div><h2>Pertanyaan tentang CorePR</h2><div className="corepr-faq-grid">
-        <details><summary>Apa itu CorePR?</summary><p>CorePR adalah Tools Manajemen PR dan Platform Manajemen PR yang membantu tim mengurangi pekerjaan operasional PR yang repetitif melalui otomatisasi input publikasi, pengelolaan data media, monitoring, dan pelaporan dalam satu workspace.</p></details>
-        <details><summary>Bagaimana input publikasi otomatis bekerja?</summary><p>Pengguna menempelkan URL artikel, satu URL per baris. CorePR mencoba mengekstrak judul, tanggal, dan identitas media, lalu mencocokkan domain dengan Media Database. Hasilnya dapat diperiksa dan diperbaiki sebelum disimpan.</p></details>
-        <details><summary>Apakah CorePR dapat memproses banyak URL sekaligus?</summary><p>Modul publikasi saat ini mendukung hingga 100 URL dalam satu batch. URL diproses bertahap dan hasil ekstraksi ditampilkan untuk ditinjau.</p></details>
-        <details><summary>Apakah sentimen artikel otomatis dianalisis?</summary><p>CorePR memiliki alur analisis sentimen berbantuan AI untuk artikel yang berhasil diproses. Hasil yang gagal, tidak lengkap, atau perlu verifikasi tetap membutuhkan pemeriksaan pengguna.</p></details>
-        <details><summary>Siapa yang dapat menggunakan CorePR?</summary><p>CorePR dirancang untuk PR agency, tim corporate communication, dan organisasi atau institusi yang mengelola publikasi serta aktivitas komunikasi.</p></details>
-        <details><summary>Apakah data antarorganisasi terpisah?</summary><p>CorePR menggunakan struktur workspace organisasi dan kontrol akses berbasis keanggotaan. Konfigurasi database dan kebijakan keamanan tetap perlu diaktifkan dan diuji sebelum penggunaan produksi.</p></details>
+      <section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel">
+        <div><h2 id="final-title">Beri tim PR lebih banyak ruang untuk berpikir.</h2><p>Daftar dan coba alurnya, atau bicarakan dulu kebutuhan tim Anda.</p></div>
+        <div className="actions">
+          <a className="btn btn-light btn-lg" href="https://apps.brandcore.id/register">Mulai gunakan CorePR</a>
+          <a className="btn btn-outline-light btn-lg" href={WA_URL + "?text=" + encodeURIComponent("Halo BrandCore, saya ingin konsultasi tentang CorePR.")} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi dengan tim</a>
+        </div>
       </div></div></section>
     </main>
   );

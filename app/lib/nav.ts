@@ -12,3 +12,4 @@ export const SECTOR_LINKS = [
   { href: "/industries/corporate", label: "Untuk Perusahaan & Brand" },
   { href: "/industries/government", label: "Untuk Instansi Pemerintah" }
 ];
+

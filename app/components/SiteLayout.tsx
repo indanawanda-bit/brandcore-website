@@ -1,20 +1,21 @@
 import Link from "next/link";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 import MobileMenu from "./MobileMenu";
+import { ArrowRight, ServiceIcon, WhatsApp } from "./Icons";
 import { SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
 import { LOGO_URL, WA_URL } from "../lib/seo";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return <>
-    <div className="topline"><div className="shell"><span>Digital PR Agency · Jasa Press Release · Distribusi Media</span><a href={WA_URL} target="_blank" rel="noopener noreferrer">Konsultasi gratis via WhatsApp: +62 812-8689-7880</a></div></div>
+    <a className="skip" href="#isi">Langsung ke isi</a>
     <header className="nav"><div className="shell navinner">
-      <Link href="/" className="brand brand-logo" aria-label="BrandCore Indonesia, ke beranda"><img src={LOGO_URL} alt="Logo BrandCore Indonesia" width="138" height="155" loading="eager" fetchPriority="high" /></Link>
+      <Link href="/" className="brand-logo" aria-label="BrandCore Indonesia, ke beranda"><img src={LOGO_URL} alt="Logo BrandCore Indonesia" width="138" height="155" loading="eager" fetchPriority="high" /></Link>
       <nav className="navlinks" aria-label="Menu utama">
         <div className="navdrop">
-          <Link href="/services" className="navdrop-trigger">Layanan <span aria-hidden="true">⌄</span></Link>
+          <Link href="/services" className="navdrop-trigger">Layanan <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></Link>
           <div className="navdrop-panel">
-            <div className="navdrop-grid">{SERVICE_LINKS.map(s => <Link key={s.href} href={s.href}><b>{s.label}</b><small>{s.desc}</small></Link>)}</div>
-            <div className="navdrop-foot">{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label} →</Link>)}<Link href="/services">Lihat semua layanan →</Link></div>
+            <ul className="navdrop-list">{SERVICE_LINKS.map(s => <li key={s.href}><Link href={s.href}><span className="icon-badge icon-badge-sm"><ServiceIcon href={s.href} size={18} /></span><span><b>{s.label}</b><small>{s.desc}</small></span></Link></li>)}</ul>
+            <div className="navdrop-foot">{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label} <ArrowRight size={14} aria-hidden="true" /></Link>)}<Link href="/services">Semua layanan <ArrowRight size={14} aria-hidden="true" /></Link></div>
           </div>
         </div>
         <Link href="/products/corepr">CorePR</Link>
@@ -24,17 +25,32 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </nav>
       <div className="navactions">
         <a className="navlogin" href="https://apps.brandcore.id/login">Masuk CorePR</a>
-        <Link className="navcta" href="/contact">Hubungi Kami</Link>
+        <Link className="btn btn-primary btn-sm" href="/contact">Hubungi Kami</Link>
       </div>
       <MobileMenu />
     </div></header>
-    {children}
-    <footer className="footer"><div className="shell"><div className="footergrid">
-      <div className="footer-brand-column"><div className="footer-brandlockup"><img src={LOGO_URL} alt="Logo BrandCore Indonesia" width="138" height="155" loading="lazy" /></div><p className="footer-tagline">Kami Bekerja dari Core-nya.</p><p className="footer-description">BrandCore adalah Digital PR Agency di Indonesia untuk press release, distribusi media, media monitoring, SEO, dan manajemen reputasi.</p><div className="footer-contacts"><a href="mailto:info@brandcore.id">info@brandcore.id</a><a href="mailto:business@brandcore.id">business@brandcore.id</a><a href={WA_URL} target="_blank" rel="noopener noreferrer">WhatsApp +62 812-8689-7880</a></div></div>
-      <div className="footer-nav-column"><h4>Layanan</h4>{SERVICE_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}</div>
-      <div className="footer-nav-column"><h4>BrandCore</h4><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/about">Tentang Kami</Link><Link href="/contact">Kontak</Link></div>
-      <div className="footer-nav-column"><h4>Mulai</h4><p className="footer-contact-note">Punya kebutuhan publikasi, PR, atau SEO? Konsultasi awal gratis.</p><Link className="footer-contact-cta" href="/contact">Hubungi Kami ↗</Link><a href="https://apps.brandcore.id/login">Masuk CorePR ↗</a><div className="footer-legal"><Link href="/legal/terms">Syarat & Ketentuan</Link><Link href="/legal/privacy">Kebijakan Privasi</Link><Link href="/legal/disclaimer">Disclaimer</Link><Link href="/legal/cookies">Kebijakan Cookie</Link></div></div>
-    </div><div className="copyright"><span>© {new Date().getFullYear()} PT Brand Core Indonesia. Hak cipta dilindungi.</span><span>Digital PR Agency · Indonesia</span></div></div></footer>
+    <div id="isi">{children}</div>
+    <footer className="footer"><div className="shell">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <Link href="/" className="brand-logo" aria-label="BrandCore Indonesia, ke beranda"><img src={LOGO_URL} alt="Logo BrandCore Indonesia" width="138" height="155" loading="lazy" /></Link>
+          <p className="footer-tagline">Kami Bekerja dari Core-nya.</p>
+          <p>BrandCore adalah Digital PR Agency di Indonesia untuk press release, distribusi media, media monitoring, SEO, dan manajemen reputasi.</p>
+        </div>
+        <div className="footer-contact">
+          <a className="btn btn-primary" href={WA_URL} target="_blank" rel="noopener noreferrer"><WhatsApp /> +62 812-8689-7880</a>
+          <a href="mailto:info@brandcore.id">info@brandcore.id</a>
+          <a href="mailto:business@brandcore.id">business@brandcore.id</a>
+        </div>
+      </div>
+      <div className="footer-cols">
+        <div><h2>Layanan</h2>{SERVICE_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}</div>
+        <div><h2>BrandCore</h2><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/about">Tentang Kami</Link><Link href="/contact">Kontak</Link></div>
+        <div><h2>CorePR</h2><a href="https://apps.brandcore.id/register">Daftar CorePR</a><a href="https://apps.brandcore.id/login">Masuk CorePR</a><Link href="/products/corepr">Fitur & harga</Link></div>
+        <div><h2>Legal</h2><Link href="/legal/terms">Syarat & Ketentuan</Link><Link href="/legal/privacy">Kebijakan Privasi</Link><Link href="/legal/disclaimer">Disclaimer</Link><Link href="/legal/cookies">Kebijakan Cookie</Link></div>
+      </div>
+      <div className="copyright"><span>© {new Date().getFullYear()} PT Brand Core Indonesia. Hak cipta dilindungi.</span><span>Digital PR Agency · Indonesia</span></div>
+    </div></footer>
     <FloatingWhatsApp />
   </>;
 }

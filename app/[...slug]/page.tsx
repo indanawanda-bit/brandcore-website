@@ -1,9 +1,12 @@
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp } from "../components/Icons";
+import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "../lib/media";
+import { CASE_STUDIES, TESTIMONIALS } from "../lib/proof";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PAGE_OVERRIDES, REMOVED_PAGES, RELATED, type PageContent } from "../lib/content";
 import { SEO, canonical, pageLd, pageMetadata, WA_URL } from "../lib/seo";
-import { SERVICE_LINKS } from "../lib/nav";
+import { SERVICE_LINKS, SECTOR_LINKS } from "../lib/nav";
 import Breadcrumbs from "../components/Breadcrumbs";
 import FaqSection from "../components/FaqSection";
 import JsonLd from "../components/JsonLd";
@@ -59,225 +62,99 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 
 
-const clientAssets = [{"name":"PLN","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Logo%20PLN.svg"},{"name":"BRI Insurance","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/BRI%20Insurance%202025.svg"},{"name":"Mandiri Taspen","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Mandiri%20Taspen.svg"},{"name":"Pertamina","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Pertamina%20Logo.svg"},{"name":"Kementerian Pariwisata","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Lambang%20Kementerian%20Pariwisata%20Republik%20Indonesia%20%282024%29.svg"},{"name":"GoTo","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/GoTo%20logo.svg"},{"name":"Indosat","src":"https://commons.wikimedia.org/wiki/Special:Redirect/file/Indosat%20Ooredoo%20Hutchison.svg"},{"name":"Fastron","src":"https://vectorseek.com/wp-content/uploads/2023/08/Fastron-Oil-Logo-Vector.svg-.png"}];
-function ClientLogo({client}:{client:{name:string;src:string}}) {
- return <img className={"client-logo-image client-image-"+client.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")} src={client.src} alt={"Logo resmi "+client.name} loading="lazy" />;
-}
-function ClientShowcase(){
- const loop=[...clientAssets,...clientAssets];
- return <section className="client-showcase" aria-label="Organisasi yang pernah bekerja sama dengan BrandCore">
-  <div className="shell">
-   <div className="client-showcase-head"><div><div className="eyebrow">TRUSTED COLLABORATIONS</div><h2>Dipercaya berbagai<br/><em>organisasi dan brand.</em></h2></div><p>Beberapa organisasi dan brand yang tercantum dalam portofolio BrandCore.</p></div>
-  </div>
-  <div className="client-marquee" aria-label={clientAssets.map(x=>x.name).join(", ")}>
-   <div className="client-marquee-track">{loop.map((client,i)=><div className="client-logo-tile" key={client.name+"-"+i}><ClientLogo client={client}/></div>)}</div>
-  </div>
-  <div className="shell"><div className="client-grid">{clientAssets.map(client=><div className="client-grid-tile" key={client.name}><ClientLogo client={client}/></div>)}</div><p className="client-note">Daftar ini menampilkan sebagian organisasi dan brand dalam portofolio BrandCore.</p></div>
- </section>;
-}
-
-const distributionMediaPartners = [["Detik.com","detik.com"],["Kompas.com","kompas.com"],["Tribunnews","tribunnews.com"],["CNN Indonesia","cnnindonesia.com"],["CNBC Indonesia","cnbcindonesia.com"],["Liputan6","liputan6.com"],["Tempo","tempo.co"],["ANTARA","antaranews.com"],["Kumparan","kumparan.com"],["IDN Times","idntimes.com"],["Okezone","okezone.com"],["tvOne","tvonenews.com"],["Metro TV","metrotvnews.com"],["Kompas TV","kompas.tv"],["iNews","inews.id"],["Republika","republika.co.id"],["VIVA","viva.co.id"],["SINDOnews","sindonews.com"],["Jawa Pos","jawapos.com"],["Bisnis.com","bisnis.com"],["Kontan","kontan.co.id"],["Investor Daily","investor.id"],["Media Indonesia","mediaindonesia.com"],["BeritaSatu","beritasatu.com"],["The Jakarta Post","thejakartapost.com"],["Katadata","katadata.co.id"],["Suara.com","suara.com"],["JPNN","jpnn.com"],["Tirto","tirto.id"],["Pikiran Rakyat","pikiran-rakyat.com"],["Solopos","solopos.com"],["Fajar","fajar.co.id"]].map(([name,domain])=>({name,domain,href:"https://"+domain,src:"https://www.google.com/s2/favicons?domain="+domain+"&sz=128"}));
-
-const serviceVisuals:Record<string,{tag:string;title:string;subtitle:string;items:string[];metric:string;metricLabel:string;cta:string}> = {
- "services/seo":{tag:"SEARCH VISIBILITY WORKSPACE",title:"Bangun visibilitas organik yang berkelanjutan.",subtitle:"Audit teknis, riset keyword, optimasi halaman, dan strategi konten dalam satu pendekatan SEO yang terukur.",items:["Technical SEO Audit","Keyword & Search Intent","On-page Content Optimization","Performance Tracking"],metric:"SEO",metricLabel:"Organic growth strategy",cta:"Konsultasikan SEO"},
- "services/pr-consulting":{tag:"STRATEGIC COMMUNICATION",title:"Komunikasi yang terarah, konsisten, dan relevan.",subtitle:"Susun strategi pesan, petakan pemangku kepentingan, dan rencanakan media relations sesuai konteks organisasi.",items:["Communication Audit","Key Messages & Message House","Media Relations Planning","Stakeholder Engagement"],metric:"PR",metricLabel:"Communication strategy",cta:"Diskusikan Strategi PR"},
- "services/media-intelligence":{tag:"MEDIA INTELLIGENCE CENTER",title:"Pahami pemberitaan. Temukan insight di balik percakapan.",subtitle:"Pantau eksposur, tema pemberitaan, sentimen, dan perkembangan isu melalui laporan media intelligence.",items:["News & Media Monitoring","Sentiment & Topic Analysis","Competitor Coverage","Issue Alerts & Reporting"],metric:"LIVE",metricLabel:"Monitoring & insights",cta:"Konsultasikan Monitoring"},
- "services/digital-campaign":{tag:"DIGITAL CAMPAIGN STUDIO",title:"Kampanye digital dengan strategi dan pengukuran.",subtitle:"Satukan pesan, konten, kanal, creator, dan evaluasi performa dalam perencanaan kampanye yang terintegrasi.",items:["Campaign Strategy","Content & Social Planning","KOL / Creator Engagement","Performance Evaluation"],metric:"360°",metricLabel:"Integrated campaign",cta:"Rencanakan Kampanye"},
- "services/reputation-management":{tag:"REPUTATION & ISSUE DESK",title:"Kelola isu dengan kesiapan, konteks, dan respons yang tepat.",subtitle:"Kenali risiko reputasi, pantau perkembangan narasi, dan siapkan panduan komunikasi berbasis fakta.",items:["Reputation Baseline","Issue & Risk Mapping","Narrative Monitoring","Response Playbook"],metric:"CARE",metricLabel:"Reputation readiness",cta:"Bicarakan Reputasi"},
- "services/digital-intelligence":{tag:"DIGITAL INTELLIGENCE LAB",title:"Ubah data dan proses menjadi keputusan yang lebih cerdas.",subtitle:"Rancang dashboard, integrasi data, dan otomasi workflow berdasarkan kebutuhan operasional organisasi.",items:["Data & Process Discovery","Dashboard & Reporting","Data Integration","Workflow Automation"],metric:"DATA",metricLabel:"From data to decisions",cta:"Diskusikan Solusi Digital"}
+const SERVICE_SCOPE: Record<string,{items:string[];cta:string}> = {
+ "services/seo":{items:["Technical SEO Audit","Keyword & Search Intent","On-page Content Optimization","Performance Tracking"],cta:"Konsultasikan SEO"},
+ "services/pr-consulting":{items:["Communication Audit","Key Messages & Message House","Media Relations Planning","Stakeholder Engagement"],cta:"Diskusikan Strategi PR"},
+ "services/media-intelligence":{items:["News & Media Monitoring","Sentiment & Topic Analysis","Competitor Coverage","Issue Alerts & Reporting"],cta:"Konsultasikan Monitoring"},
+ "services/digital-campaign":{items:["Campaign Strategy","Content & Social Planning","KOL / Creator Engagement","Performance Evaluation"],cta:"Rencanakan Kampanye"},
+ "services/reputation-management":{items:["Reputation Baseline","Issue & Risk Mapping","Narrative Monitoring","Response Playbook"],cta:"Bicarakan Reputasi"},
+ "services/digital-intelligence":{items:["Data & Process Discovery","Dashboard & Reporting","Data Integration","Workflow Automation"],cta:"Diskusikan Solusi Digital"}
 };
-function ServiceExperienceHero({serviceKey,page}:{serviceKey:string;page:{title:string;intro:string}}){
- const v=serviceVisuals[serviceKey]; if(!v)return null;
- return <section className={"service-experience service-experience-"+serviceKey.split("/")[1]}>
-  <div className="shell"><div className="service-experience-grid">
-   <div className="service-experience-copy"><div className="eyebrow">{v.tag} · BRANDCORE</div><h1>{page.title}</h1><p>{page.intro}</p><a className="btn" href="/contact">{v.cta} <span aria-hidden="true">↗</span></a><small>Diskusikan kebutuhan dan ruang lingkup proyek bersama tim BrandCore.</small></div>
-   <div className={"service-artboard service-artboard-"+serviceKey.split("/")[1]}>
-    <div className="artboard-top"><b>BRANDCORE <i> / {v.tag}</i></b><span>● SYSTEM READY</span></div>
-    {serviceKey==="services/seo"&&<div className="art-seo"><div className="art-seo-search">⌕ &nbsp;strategi pertumbuhan organik <span>Search</span></div><div className="art-seo-body"><div className="art-seo-rank"><small>SEARCH PERFORMANCE</small><strong>Keyword visibility</strong>{["brand strategy","jasa komunikasi","media monitoring","public relations"].map((x,i)=><div className="art-rank-row" key={x}><span>{x}</span><b>#{i+1}</b><i style={{width:(92-i*13)+"%"}}/></div>)}</div><div className="art-seo-chart"><small>ORGANIC TRAFFIC</small><strong>Growth overview</strong><div className="art-bars">{[28,42,35,56,48,70,62,88,76,100,91,115].map((n,i)=><i key={i} style={{height:n+"px"}}/>)}</div><span>12-month trend illustration</span></div></div><div className="art-seo-foot"><b>TECHNICAL SEO</b><b>KEYWORD RESEARCH</b><b>CONTENT OPTIMIZATION</b></div></div>}
-    {serviceKey==="services/pr-consulting"&&<div className="art-pr"><div className="art-pr-title"><small>COMMUNICATION BLUEPRINT</small><strong>One clear message.<br/>Aligned stakeholders.</strong></div><div className="art-pr-house"><div className="art-pr-roof">CORE MESSAGE</div><div className="art-pr-columns"><div><b>01</b><strong>Audience</strong><span>Who we speak to</span></div><div><b>02</b><strong>Narrative</strong><span>What we stand for</span></div><div><b>03</b><strong>Channels</strong><span>Where it matters</span></div></div><div className="art-pr-base">STRATEGY · MESSAGE · ENGAGEMENT</div></div><div className="art-pr-stakeholders"><span>STAKEHOLDER MAP</span>{["Leadership","Employees","Media","Public"].map((x,i)=><i key={x} style={{"--n":i} as React.CSSProperties}>{x}</i>)}</div></div>}
-    {serviceKey==="services/media-intelligence"&&<div className="art-monitor"><div className="art-monitor-side"><b>MONITORING FEED</b>{["Business Daily","National News","Digital Trends","Industry Watch","Public Affairs"].map((x,i)=><div key={x}><i>{["B","N","D","I","P"][i]}</i><span>{x}<small>{["2 min ago","8 min ago","14 min ago","21 min ago","35 min ago"][i]}</small></span></div>)}</div><div className="art-monitor-main"><div className="art-monitor-head"><span>MENTION OVERVIEW</span><b>24H</b></div><strong>Media pulse</strong><div className="art-pulse"><svg viewBox="0 0 420 120" role="img" aria-label="Illustrative media mention trend"><path d="M0 92 L35 80 L70 88 L105 52 L140 68 L175 35 L210 58 L245 24 L280 44 L315 15 L350 34 L385 8 L420 18" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/></svg></div><div className="art-sentiment"><span>Sentiment overview</span><b>Positive 58%</b><i><em/></i><small>Neutral 27% · Needs review 15%</small></div></div></div>}
-    {serviceKey==="services/digital-campaign"&&<div className="art-campaign"><div className="art-campaign-head"><small>CAMPAIGN CREATIVE STUDIO</small><b>Campaign in motion ↗</b></div><div className="art-campaign-grid"><div className="art-social-card art-social-a"><span>01 / SOCIAL</span><strong>Make<br/>it matter.</strong><i>BRAND STORY</i></div><div className="art-social-card art-social-b"><span>02 / CONTENT</span><strong>Ideas into<br/>impact.</strong><i>CONTENT SERIES</i></div><div className="art-social-card art-social-c"><span>03 / CREATOR</span><strong>People<br/>connect.</strong><i>CREATOR NETWORK</i></div></div><div className="art-campaign-timeline"><b>STRATEGY</b><i/><b>CREATE</b><i/><b>AMPLIFY</b><i/><b>MEASURE</b></div></div>}
-    {serviceKey==="services/reputation-management"&&<div className="art-reputation"><div className="art-reputation-head"><small>ISSUE RESPONSE ROOM</small><b>Situation overview <span>● ACTIVE</span></b></div><div className="art-reputation-body"><div className="art-shield"><div>BC</div><span>REPUTATION<br/>GUARD</span></div><div className="art-risk-list"><div><i className="risk-high"/> <span><b>Issue detection</b><small>Early signal identified</small></span><strong>01</strong></div><div><i className="risk-mid"/> <span><b>Narrative assessment</b><small>Context & source review</small></span><strong>02</strong></div><div><i className="risk-low"/> <span><b>Response readiness</b><small>Holding statement prepared</small></span><strong>03</strong></div></div></div><div className="art-reputation-footer">ASSESS <span>→</span> VERIFY <span>→</span> RESPOND <span>→</span> REVIEW</div></div>}
-    {serviceKey==="services/digital-intelligence"&&<div className="art-data"><div className="art-data-heading"><small>DATA & AUTOMATION WORKFLOW</small><b>From scattered data to clear decisions</b></div><div className="art-data-flow"><div className="art-data-node"><i>▤</i><b>Sources</b><small>Apps · Files · APIs</small></div><span>→</span><div className="art-data-node art-data-node-main"><i>⌘</i><b>Integration</b><small>Clean · Connect</small></div><span>→</span><div className="art-data-node"><i>▥</i><b>Insights</b><small>Dashboards · Alerts</small></div></div><div className="art-data-dashboard"><div><small>OPERATIONS OVERVIEW</small><b>Workspace analytics</b></div><div className="art-data-widgets"><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/><i/></div></div><div className="art-data-footer">AUTOMATED WORKFLOW <b>● RUNNING</b></div></div>}
-    <div className="artboard-floating-note"><b>{v.metricLabel}</b><span>BrandCore strategic services</span></div>
-   </div>
-  </div></div>
- </section>;
-}
-function DistributionMediaPartners(){
- const featured=distributionMediaPartners.slice(0,12);
- const loop=[...featured,...featured];
- return <section className="distribution-hero" aria-label="Pilih media publikasi melalui CorePR">
-  <div className="shell">
-   <div className="distribution-hero-grid">
-    <div className="distribution-hero-copy">
-     <div className="eyebrow">COREPR BY BRANDCORE · MEDIA DISTRIBUTION PLATFORM</div>
-     <h2>Pilih media sendiri di <em>CorePR</em></h2>
-     <p>Pilih media sesuai target audiens, cek kategori publikasi, lalu lanjutkan pemesanan melalui dashboard CorePR.</p>
-     <a className="btn" href="https://apps.brandcore.id/login" target="_blank" rel="noopener noreferrer">Pilih Media & Pesan Sekarang <span aria-hidden="true">↗</span></a>
-     <small>Login atau daftar untuk mulai memilih media dan melakukan pembayaran.</small>
-    </div>
-    <div className="distribution-dashboard" aria-label="Ilustrasi daftar pilihan media di dashboard CorePR">
-     <div className="distribution-dashboard-top"><b>CorePR</b><span>Dashboard · Pilih Media</span><span className="distribution-cart">🛒</span></div>
-     <div className="distribution-dashboard-body">
-      <div className="distribution-dashboard-title"><div><strong>Pilih Media Publikasi</strong><small>Temukan media untuk distribusi press release Anda</small></div><span className="distribution-count">300+ Media</span></div>
-      <div className="distribution-searchbar">⌕ &nbsp;Cari nama media atau kategori...</div>
-      <div className="distribution-filter-row"><span>Semua Media</span><span>Nasional</span><span>Bisnis</span><span>Teknologi</span><span>Regional</span></div>
-      <div className="distribution-media-grid">{featured.slice(0,6).map(media=><a className="distribution-media-card" key={media.name} href={media.href} target="_blank" rel="noopener noreferrer" aria-label={"Kunjungi website "+media.name}><img src={media.src} alt={media.name+" logo"} loading="lazy"/><b>{media.name}</b><small>Kunjungi website ↗</small></a>)}</div>
-      <div className="distribution-dashboard-footer"><span>100 media dipilih</span><b>Lanjut ke pemesanan →</b></div>
-     </div>
-     <div className="distribution-promo-card"><div className="distribution-promo-heading"><span>◆</span> Paket Promo CorePR <b>PROMO</b></div><div className="distribution-promo-option"><small>PAKET PUBLIKASI</small><strong>100+ Media</strong><b>Rp 2.000.000</b><span>Harga promo</span></div><p>Paket pilihan untuk distribusi press release ke media online.</p></div>
-     <div className="distribution-order-card"><strong>▤ &nbsp;Ringkasan Pesanan</strong><div><span>Media dipilih</span><b>100 media</b></div><div><span>Total biaya</span><b>Rp 2.000.000</b></div><a href="https://apps.brandcore.id/login" target="_blank" rel="noopener noreferrer">Lanjut ke Pembayaran&nbsp; →</a></div>
-    </div>
-   </div>
-   <div className="distribution-logo-heading"><span>Beberapa Media Partner di CorePR</span><small>+ 300 Media Lainnya</small></div>
-  </div>
-  <div className="media-partners-marquee distribution-real-logos"><div className="media-partners-track">{loop.map((media,i)=><a className="media-partner-item" key={media.name+"-hero-"+i} href={media.href} target="_blank" rel="noopener noreferrer" aria-label={"Kunjungi website "+media.name}><img src={media.src} alt={media.name+" logo"} loading="lazy"/><span>{media.name}</span></a>)}</div></div>
-  <div className="shell"><div className="distribution-corepr-cta"><div><div className="eyebrow">MULAI DISTRIBUSI PRESS RELEASE</div><h2>Pilih media publikasi dan lanjutkan pemesanan di CorePR.</h2><p>Lihat pilihan media, sesuaikan kebutuhan publikasi, lalu lanjutkan proses pemesanan dan pembayaran melalui dashboard CorePR.</p></div><a className="btn" href="https://apps.brandcore.id/login" target="_blank" rel="noopener noreferrer">Pilih Media & Pesan Sekarang <span aria-hidden="true">↗</span></a></div></div>
- </section>;
-}
+const waText = (t: string) => WA_URL + "?text=" + encodeURIComponent(t);
 
-
-function ReputationDetailSections(){
- return <div className="reputation-detail-sections">
-  <section className="reputation-detail-row">
-   <div className="reputation-visual reputation-scope-visual" aria-label="Animasi radar pemantauan reputasi">
-    <div className="rep-visual-top"><span>BRANDCORE / REPUTATION INTELLIGENCE</span><i>● MONITORING</i></div>
-    <div className="rep-radar-stage"><div className="rep-radar"><i/><i/><i/><b/><span className="rep-radar-sweep"/></div><div className="rep-signal rep-signal-one">NEWS <b>+24</b></div><div className="rep-signal rep-signal-two">SOCIAL <b>+18</b></div><div className="rep-signal rep-signal-three">ISSUE <b>03</b></div></div>
-    <div className="rep-visual-foot"><span>MEDIA · SOCIAL · PUBLIC CONVERSATION</span><b>LIVE SIGNALS</b></div>
-   </div>
-   <div className="reputation-detail-copy"><span className="eyebrow">01 / SERVICE SCOPE</span><h2>Ruang lingkup layanan</h2><p>Pendekatan menggabungkan pemantauan, pemetaan risiko, analisis narasi, dan perencanaan respons.</p><ul><li>Reputation baseline dan issue mapping.</li><li>Monitoring percakapan serta pemberitaan terkait isu prioritas.</li><li>Analisis narasi, aktor, kanal, dan perkembangan isu.</li><li>Penyusunan holding statement, Q&A, dan panduan respons.</li><li>Koordinasi komunikasi pemangku kepentingan dan evaluasi pasca-isu.</li></ul></div>
-  </section>
-  <section className="reputation-detail-row reverse">
-   <div className="reputation-visual reputation-workflow-visual" aria-label="Animasi alur kerja penanganan isu">
-    <div className="rep-visual-top"><span>ISSUE RESPONSE WORKFLOW</span><i>● PROCESS</i></div>
-    <div className="rep-workflow"><div className="rep-flow-line"/>{[{n:"01",t:"MONITOR",s:"Early signals"},{n:"02",t:"VERIFY",s:"Fact checking"},{n:"03",t:"ANALYZE",s:"Narrative & risk"},{n:"04",t:"RESPOND",s:"Clear messaging"},{n:"05",t:"REVIEW",s:"Impact evaluation"}].map((x,i)=><div className="rep-flow-step" key={x.n} style={{"--step":i} as React.CSSProperties}><b>{x.n}</b><span>{x.t}<small>{x.s}</small></span><i>✓</i></div>)}</div>
-    <div className="rep-visual-foot"><span>FROM SIGNAL TO STRATEGIC RESPONSE</span><b>5 STEPS</b></div>
-   </div>
-   <div className="reputation-detail-copy"><span className="eyebrow">02 / WORKFLOW</span><h2>Alur kerja</h2><p>Kami menyepakati isu dan protokol eskalasi, mengumpulkan serta memverifikasi informasi, menyusun opsi respons, dan membantu evaluasi dampak komunikasi.</p><p>Setiap respons disusun berdasarkan fakta yang dapat diverifikasi.</p></div>
-  </section>
-  <section className="reputation-detail-row">
-   <div className="reputation-visual reputation-deliverables-visual" aria-label="Animasi dokumen deliverables dan laporan reputasi">
-    <div className="rep-visual-top"><span>REPUTATION MANAGEMENT / OUTPUT</span><i>● REPORT READY</i></div>
-    <div className="rep-report-stack"><div className="rep-report-card rep-report-back"><b>RISK REGISTER</b><i/><i/><i/></div><div className="rep-report-card rep-report-front"><div className="rep-report-brand">BC <span>BRANDCORE</span></div><small>ISSUE RESPONSE</small><strong>Reputation<br/>Intelligence<br/>Report</strong><div className="rep-report-chart"><i/><i/><i/><i/><i/><i/><i/></div><span>STRATEGIC COMMUNICATION</span></div><div className="rep-report-float">✓ VERIFIED</div></div>
-    <div className="rep-output-chips"><span>ISSUE MAP</span><span>RESPONSE PLAYBOOK</span><span>MONITORING ALERT</span></div>
-   </div>
-   <div className="reputation-detail-copy"><span className="eyebrow">03 / DELIVERABLES</span><h2>Deliverables</h2><p>Output yang disiapkan mengikuti kebutuhan dan ruang lingkup proyek.</p><ul><li>Issue map dan risk register komunikasi.</li><li>Monitoring alert dan ringkasan perkembangan isu.</li><li>Response playbook dan key messages.</li><li>Holding statement dan Q&A.</li><li>Laporan evaluasi dampak komunikasi.</li></ul></div>
-  </section>
- </div>;
-}
-
-function AboutHeroVisual({page}:{page:any}){
- return <section className="about-pagehero"><div className="shell about-hero-layout">
-  <div className="about-hero-copy"><div className="eyebrow">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p><div className="about-hero-tags"><span>STRATEGY</span><i/><span>INTELLIGENCE</span><i/><span>REPUTATION</span></div></div>
-  <div className="about-signal-stage" aria-hidden="true">
-   <div className="about-signal-grid"/>
-   <div className="about-signal-ring signal-ring-outer"/><div className="about-signal-ring signal-ring-mid"/><div className="about-signal-ring signal-ring-inner"/>
-   <div className="about-signal-sweep"/>
-   <div className="about-signal-center"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="" width="90" height="100"/><span>BRANDCORE</span></div>
-   <div className="about-signal-card signal-card-a"><b>01 / LISTEN</b><span>Audience & Context</span></div>
-   <div className="about-signal-card signal-card-b"><b>02 / INTERPRET</b><span>Insight & Intelligence</span></div>
-   <div className="about-signal-card signal-card-c"><b>03 / CONNECT</b><span>Message & Media</span></div>
-   <div className="about-signal-card signal-card-d"><b>04 / BUILD</b><span>Trust & Reputation</span></div>
-   <span className="about-signal-pulse pulse-a"/><span className="about-signal-pulse pulse-b"/><span className="about-signal-pulse pulse-c"/>
-   <div className="about-signal-footer"><span>UNDERSTAND</span><i/><span>CONNECT</span><i/><span>CREATE IMPACT</span></div>
-  </div>
+function PageHero({ page, path, icon, children }: { page: PageContent; path: string; icon?: string; children?: React.ReactNode }) {
+ return <section className="page-hero"><div className="shell">
+  {SEO[path] && <Breadcrumbs path={path} />}
+  {icon && <span className="icon-badge icon-badge-lg"><ServiceIcon href={icon} size={26} /></span>}
+  <h1>{page.title}</h1><p className="lead">{page.intro}</p>{children}
  </div></section>;
 }
 
-function AboutExperience(){
- const pillars=[["01","Understand","Mendengarkan kebutuhan, memahami audiens, isu, dan konteks organisasi."],["02","Define","Merumuskan tujuan, pesan utama, prioritas, serta indikator evaluasi."],["03","Activate","Menjalankan strategi melalui kanal, aktivitas, dan koordinasi yang disepakati."],["04","Evaluate","Meninjau hasil, pembelajaran, dan rekomendasi langkah berikutnya."]];
- return <div className="about-experience">
-  <section className="about-belief"><div className="about-copy"><div className="eyebrow">OUR POINT OF VIEW</div><h2>Reputasi tidak dibangun dalam satu publikasi. Ia tumbuh dari konsistensi.</h2><p>Kepercayaan terbentuk ketika organisasi memahami apa yang perlu disampaikan, menyampaikannya dengan cara yang tepat, dan menjaga konsistensi antara pesan dengan tindakan.</p><p>Peran kami adalah membantu proses itu menjadi lebih terarah—dengan strategi, koordinasi, dan evaluasi yang jelas.</p></div><div className="about-visual" aria-label="Animasi ilustrasi ekosistem komunikasi BrandCore"><div className="about-orbit orbit-one"/><div className="about-orbit orbit-two"/><div className="about-core">BC<span>BRAND<br/>CORE</span></div><div className="about-node node-a">PR</div><div className="about-node node-b">MEDIA</div><div className="about-node node-c">DATA</div><div className="about-node node-d">TRUST</div><div className="about-spark spark-a"/><div className="about-spark spark-b"/></div></section>
-  <section className="about-method"><div className="eyebrow">HOW WE WORK</div><h2>Kerangka kerja yang jelas. Fleksibel mengikuti kebutuhan.</h2><p className="about-lead">Kami menjaga proses tetap transparan dari pembahasan awal hingga evaluasi.</p><div className="about-steps">{pillars.map(([n,t,d])=><article key={n}><span>{n}</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
-  <section className="about-principles"><div><div className="eyebrow">WHAT YOU CAN EXPECT</div><h2>Kerja sama yang dibangun dengan kejelasan.</h2></div><div className="about-principle-grid"><article><b>Ruang lingkup transparan</b><p>Deliverables, jadwal, kanal, biaya, dan tanggung jawab dibahas sebelum pekerjaan berjalan.</p></article><article><b>Rekomendasi kontekstual</b><p>Strategi disusun dengan mempertimbangkan tujuan, audiens, kondisi, dan prioritas organisasi.</p></article><article><b>Informasi dapat ditelusuri</b><p>Temuan dan laporan mengacu pada data, sumber, serta aktivitas yang relevan dengan proyek.</p></article><article><b>Ekspektasi realistis</b><p>Kami menjelaskan faktor yang dapat dikendalikan dan hal yang bergantung pada pihak ketiga.</p></article></div></section>
-  
+function Scope({ items }: { items: string[] }) {
+ return <div className="scope"><span className="scope-label">Cakupan layanan</span><ul>{items.map(x => <li key={x}><Check size={16} aria-hidden="true" />{x}</li>)}</ul></div>;
+}
+
+function SectionBlock({ s }: { s: PageContent["sections"][number] }) {
+ return <section className="doc-section"><h2>{s.heading}</h2><div className="doc-body">
+  <p>{s.body}</p>
+  {s.items && <ul className="checklist">{s.items.map(x => <li key={x}><Check size={18} aria-hidden="true" />{x}</li>)}</ul>}
+  {s.steps && <ol className="steps">{s.steps.map(x => <li key={x}>{x}</li>)}</ol>}
+ </div></section>;
+}
+
+type Item = { href: string; label: string; desc: string };
+function ServiceCards({ items }: { items: Item[] }) {
+ return <div className="cards cards-3">{items.map(x => <Link className="card card-feature" key={x.href} href={x.href}>
+  <span className="icon-badge"><ServiceIcon href={x.href} /></span><h3>{x.label}</h3><p>{x.desc}</p>
+  <span className="card-link">Lihat detail <ArrowRight size={16} aria-hidden="true" /></span>
+ </Link>)}</div>;
+}
+
+function RelatedLinks({ keys }: { keys: string[] }) {
+ const items = keys.filter(k => SEO[k]).map(k => ({ href: "/" + k, label: SEO[k].name, desc: SEO[k].description.slice(0, 120) + "…" }));
+ return <section className="related" aria-labelledby="related-title"><h2 id="related-title" className="section-title">Layanan terkait</h2><ServiceCards items={items} /></section>;
+}
+
+function ServicesHub() {
+ const corepr = { href: "/products/corepr", label: "Aplikasi CorePR", desc: "Pesan distribusi media, pantau berita, dan buat laporan PR sendiri dalam satu dasbor." };
+ const desc = (href: string, fallback: string) => SEO[href.slice(1)]?.description || fallback;
+ const main = [SERVICE_LINKS[0], SERVICE_LINKS[1]].map(x => ({ ...x, desc: desc(x.href, x.desc) })).concat(corepr);
+ const support = SERVICE_LINKS.slice(2).map(x => ({ ...x, desc: desc(x.href, x.desc) }));
+ const sectors = SECTOR_LINKS.map(x => ({ ...x, desc: desc(x.href, "") }));
+ return <div className="hub">
+  <section><h2 className="section-title">Layanan utama</h2><ServiceCards items={main} /></section>
+  <section><h2 className="section-title">Layanan pendukung</h2><ServiceCards items={support} /></section>
+  <section><h2 className="section-title">Per sektor</h2><ServiceCards items={sectors} /></section>
  </div>;
 }
 
-function PortfolioHeroVisual(){
- return <div className="portfolio-hero-banner">
-  <div className="portfolio-hero-banner-copy">
-   <div className="eyebrow">PORTFOLIO BRANDCORE / STRATEGIC WORK</div>
-   <h1>Strategi Komunikasi yang Menghasilkan Dampak.</h1>
-   <p>Jelajahi pendekatan BrandCore dalam membangun reputasi, memperkuat hubungan media, membaca percakapan publik, dan mengembangkan visibilitas digital. Setiap solusi dirancang berdasarkan tantangan, audiens, dan tujuan organisasi.</p>
-   <div className="portfolio-hero-meta"><span>STRATEGIC COMMUNICATION</span><i/><span>MEDIA INTELLIGENCE</span><i/><span>DIGITAL VISIBILITY</span></div>
-  </div>
-  <div className="portfolio-hero-motion" aria-hidden="true">
-   <svg className="portfolio-motion-svg" viewBox="0 0 560 380" fill="none">
-    <ellipse className="motion-orbit orbit-a" cx="280" cy="190" rx="225" ry="92"/>
-    <ellipse className="motion-orbit orbit-b" cx="280" cy="190" rx="178" ry="142"/>
-    <ellipse className="motion-orbit orbit-c" cx="280" cy="190" rx="238" ry="150"/>
-    <path className="motion-flow flow-a" d="M36 190 C112 42 426 30 524 190"/>
-    <path className="motion-flow flow-b" d="M36 190 C130 336 438 340 524 190"/>
-    <path className="motion-flow flow-c" d="M280 22 C405 92 422 280 280 358 C138 280 155 92 280 22"/>
-    <circle className="motion-dot dot-a" cx="55" cy="190" r="5"/><circle className="motion-dot dot-b" cx="280" cy="28" r="5"/><circle className="motion-dot dot-c" cx="505" cy="190" r="5"/><circle className="motion-dot dot-d" cx="280" cy="352" r="5"/>
-   </svg>
-   <div className="portfolio-planet-orbit planet-orbit-one"><div className="portfolio-planet"><b>PR</b><span>STRATEGY</span></div></div>
-   <div className="portfolio-planet-orbit planet-orbit-two"><div className="portfolio-planet"><b>MEDIA</b><span>RELATIONS</span></div></div>
-   <div className="portfolio-planet-orbit planet-orbit-three"><div className="portfolio-planet"><b>DATA</b><span>INSIGHT</span></div></div>
-   <div className="portfolio-planet-orbit planet-orbit-four"><div className="portfolio-planet"><b>DIGITAL</b><span>VISIBILITY</span></div></div>
-   <div className="motion-logo"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="Logo resmi BrandCore" width="138" height="155"/><span>BRANDCORE</span></div>
-   <span className="motion-caption">INSIGHT <i/> STRATEGY <i/> IMPACT</span>
-  </div>
- </div>;
-}
-function PortfolioExperience(){
- const capabilities=[
-  {n:"01",title:"Strategic Communication",tag:"STRATEGY & NARRATIVE",desc:"Merancang pesan, memetakan stakeholder, dan menyelaraskan komunikasi dengan tujuan organisasi.",chips:["Communication strategy","Key messages","Stakeholder mapping"],tone:"strategy"},
-  {n:"02",title:"Media & Reputation Intelligence",tag:"LISTEN · ANALYZE · RESPOND",desc:"Membaca eksposur media, memahami sentimen, mendeteksi isu, dan menyiapkan respons berbasis fakta.",chips:["Media monitoring","Issue mapping","Reputation insights"],tone:"intelligence"},
-  {n:"03",title:"Digital Visibility & Campaign",tag:"REACH · ENGAGE · GROW",desc:"Mengembangkan jangkauan melalui distribusi media, SEO, konten, dan kampanye digital yang terukur.",chips:["Press release","SEO & content","Digital campaign"],tone:"visibility"}
- ];
- return <section className="portfolio-experience">
-  <div className="shell">
-   <div className="portfolio-intro"><div><span className="eyebrow">WHAT WE BRING TO THE TABLE</span><h2>Perspektif yang tepat.<br/><em>Eksekusi yang berdampak.</em></h2></div><p>Kami bekerja di persimpangan komunikasi, media, reputasi, dan teknologi—membantu brand serta organisasi bergerak dengan arah yang lebih jelas.</p></div>
-   <div className="portfolio-capability-grid">{capabilities.map((x)=><article className={"portfolio-capability portfolio-"+x.tone} key={x.n}>
-    <div className="portfolio-card-head"><span>{x.n} / BRANDCORE CAPABILITY</span><b>↗</b></div>
-    <div className={"portfolio-art portfolio-art-"+x.tone} aria-hidden="true">
-     {x.tone==="strategy"&&<><div className="portfolio-orbit orbit-one"/><div className="portfolio-orbit orbit-two"/><div className="portfolio-core-node">CORE<br/>MESSAGE</div><i className="portfolio-node node-a">AUDIENCE</i><i className="portfolio-node node-b">NARRATIVE</i><i className="portfolio-node node-c">CHANNEL</i></>}
-     {x.tone==="intelligence"&&<><div className="portfolio-intel-grid"/><div className="portfolio-intel-pulse"/><div className="portfolio-intel-card"><small>MEDIA PULSE</small><strong>Signal detected</strong><div className="portfolio-wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div><span>ANALYZE THE CONTEXT</span></div><b className="portfolio-intel-dot">●</b></>}
-     {x.tone==="visibility"&&<><div className="portfolio-visibility-window"><div className="portfolio-window-bar"><i/><i/><i/></div><div className="portfolio-visibility-content"><b>BRAND<br/>VISIBILITY</b><div className="portfolio-growth-chart"><i/><i/><i/><i/><i/><i/><i/></div><span>REACH / ENGAGE / GROW</span></div></div><div className="portfolio-visibility-bubble">↗</div></>}
-    </div>
-    <div className="portfolio-card-copy"><span>{x.tag}</span><h3>{x.title}</h3><p>{x.desc}</p><div className="portfolio-chips">{x.chips.map(ch=><i key={ch}>{ch}</i>)}</div></div>
-   </article>)}</div>
-   <div className="portfolio-method">
-    <div><span className="eyebrow">OUR WORKING PRINCIPLE</span><h2>Setiap langkah punya alasan. Setiap hasil punya ukuran.</h2><p>Proses kolaborasi disusun agar strategi tetap relevan, eksekusi terarah, dan evaluasi dapat ditindaklanjuti.</p></div>
-    <div className="portfolio-method-steps">{[{n:"01",t:"Understand",d:"Tujuan & konteks"},{n:"02",t:"Design",d:"Strategi & prioritas"},{n:"03",t:"Activate",d:"Eksekusi terkoordinasi"},{n:"04",t:"Measure",d:"Insight & evaluasi"}].map((x,i)=><div className="portfolio-method-step" key={x.n}><b>{x.n}</b><strong>{x.t}</strong><span>{x.d}</span><i>{i===3?"✓":"→"}</i></div>)}</div>
-   </div>
-   <div className="portfolio-cta-band"><div><span className="eyebrow">LET'S BUILD WHAT MATTERS</span><h2>Ada tantangan komunikasi yang ingin Anda pecahkan?</h2><p>Diskusikan kebutuhan organisasi Anda bersama tim BrandCore.</p></div><Link className="btn" href="/contact">Diskusikan Proyek ↗</Link></div>
-  </div>
- </section>;
-}
-function SectionBlock({s}:{s:PageContent["sections"][number]}){
- return <section><h2>{s.heading}</h2><p>{s.body}</p>{s.items&&<ul>{s.items.map(x=><li key={x}>{x}</li>)}</ul>}{s.steps&&<ol className="step-list">{s.steps.map(x=><li key={x}>{x}</li>)}</ol>}</section>;
+function DistributionNetwork() {
+ return <section className="section section-tint" aria-labelledby="network-title"><div className="shell">
+  <div className="section-head center"><h2 className="section-title" id="network-title">Pilih media sendiri di CorePR</h2><p>Sebagian media dalam jaringan CorePR. Harga tiap media terlihat sebelum Anda membayar, dan tautan tayang tercatat di dasbor.</p></div>
+  <ul className="media-grid">{MEDIA_NETWORK.map(([name, domain]) => <li key={domain}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul>
+  <div className="actions center"><a className="btn btn-primary btn-lg" href="https://apps.brandcore.id/register">Pilih media di CorePR <ArrowUpRight size={18} aria-hidden="true" /></a><a className="btn btn-secondary btn-lg" href={waText("Halo BrandCore, saya butuh rekomendasi media untuk distribusi rilis.")} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Minta rekomendasi media</a></div>
+ </div></section>;
 }
 
-function RelatedLinks({keys}:{keys:string[]}){
- return <div className="related-links"><h2>Layanan terkait</h2><div className="related-grid">{keys.filter(k=>SEO[k]).map(k=><Link key={k} href={"/"+k}><b>{SEO[k].name}</b><span>{SEO[k].description.slice(0,110)}…</span></Link>)}</div></div>;
-}
-
-function ServicesHub(){
- const main=["/jasa-press-release","/jasa-distribusi-media","/products/corepr"];
- const corepr={href:"/products/corepr",label:"Aplikasi CorePR",desc:"Pesan distribusi media, pantau berita, dan buat laporan PR sendiri dalam satu dasbor."};
- const all=[...SERVICE_LINKS.slice(0,2),corepr,...SERVICE_LINKS.slice(2)];
+const ABOUT_STEPS = [["Memahami", "Mendengarkan kebutuhan, memahami audiens, isu, dan konteks organisasi."], ["Merumuskan", "Menetapkan tujuan, pesan utama, prioritas, serta indikator evaluasi."], ["Menjalankan", "Menjalankan strategi melalui kanal, aktivitas, dan koordinasi yang disepakati."], ["Mengevaluasi", "Meninjau hasil, pembelajaran, dan rekomendasi langkah berikutnya."]];
+const ABOUT_EXPECT = [["Ruang lingkup transparan", "Deliverables, jadwal, kanal, biaya, dan tanggung jawab dibahas sebelum pekerjaan berjalan."], ["Rekomendasi kontekstual", "Strategi disusun dengan mempertimbangkan tujuan, audiens, kondisi, dan prioritas organisasi."], ["Informasi dapat ditelusuri", "Temuan dan laporan mengacu pada data, sumber, serta aktivitas yang relevan dengan proyek."], ["Ekspektasi realistis", "Kami menjelaskan faktor yang dapat dikendalikan dan hal yang bergantung pada pihak ketiga."]];
+function AboutExtra() {
  return <>
-  <h2>Layanan utama</h2>
-  <div className="service-hub">{all.filter(x=>main.includes(x.href)).map(x=><Link className="main" key={x.href} href={x.href}><small>Layanan utama</small><b>{x.label}</b><span>{x.href==="/products/corepr"?corepr.desc:SEO[x.href.slice(1)]?.description}</span><i>Lihat detail →</i></Link>)}</div>
-  <h2>Layanan pendukung</h2>
-  <div className="service-hub">{all.filter(x=>!main.includes(x.href)).map(x=><Link key={x.href} href={x.href}><small>{SEO[x.href.slice(1)]?.keyword}</small><b>{x.label}</b><span>{SEO[x.href.slice(1)]?.description}</span><i>Lihat detail →</i></Link>)}</div>
-  <h2>Layanan per sektor</h2>
-  <div className="service-hub"><Link href="/industries/corporate"><small>Perusahaan</small><b>Perusahaan, Brand & BUMN</b><span>{SEO["industries/corporate"].description}</span><i>Lihat detail →</i></Link><Link href="/industries/government"><small>Pemerintah</small><b>Instansi Pemerintah</b><span>{SEO["industries/government"].description}</span><i>Lihat detail →</i></Link></div>
+  <section className="doc-section"><h2>Reputasi tumbuh dari konsistensi, bukan satu publikasi.</h2><div className="doc-body"><p>Kepercayaan terbentuk ketika organisasi memahami apa yang perlu disampaikan, menyampaikannya dengan cara yang tepat, dan menjaga konsistensi antara pesan dengan tindakan.</p><p>Peran kami adalah membantu proses itu menjadi lebih terarah, dengan strategi, koordinasi, dan evaluasi yang jelas.</p></div></section>
+  <section className="doc-section"><h2>Cara kami bekerja</h2><div className="doc-body"><p>Kami menjaga proses tetap transparan dari pembahasan awal hingga evaluasi.</p><ol className="steps">{ABOUT_STEPS.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol></div></section>
+  <section className="doc-section"><h2>Yang bisa Anda harapkan</h2><div className="doc-body"><ul className="mini-cards">{ABOUT_EXPECT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
  </>;
 }
 
-function ContactBlock(){
- return <div className="contact-grid">
-  <div className="contact-cards">
-   <a href={WA_URL} target="_blank" rel="noopener noreferrer"><small>WhatsApp (paling cepat)</small><b>+62 812-8689-7880</b></a>
-   <a href="mailto:business@brandcore.id"><small>Kerja sama & penawaran</small><b>business@brandcore.id</b></a>
-   <a href="mailto:info@brandcore.id"><small>Informasi umum</small><b>info@brandcore.id</b></a>
-   <a href="https://apps.brandcore.id/login"><small>Sudah punya akun CorePR?</small><b>Masuk ke CorePR ↗</b></a>
-  </div>
+const CAPABILITIES = [["Strategi komunikasi", "Merancang pesan, memetakan pemangku kepentingan, dan menyelaraskan komunikasi dengan tujuan organisasi."], ["Intelijen media & reputasi", "Membaca eksposur media, memahami sentimen, mendeteksi isu, dan menyiapkan respons berbasis fakta."], ["Visibilitas digital & kampanye", "Memperluas jangkauan melalui distribusi media, SEO, konten, dan kampanye digital yang terukur."]];
+function PortfolioExtra() {
+ return <>
+  <section className="doc-section"><h2>Yang kami kerjakan</h2><div className="doc-body"><ul className="mini-cards">{CAPABILITIES.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
+  <section className="doc-section"><h2>Klien</h2><div className="doc-body"><p>Sebagian organisasi dan brand dalam portofolio BrandCore.</p><ul className="logo-grid">{CLIENTS.map(c => <li key={c.name}><img src={c.src} alt={"Logo " + c.name} loading="lazy" /></li>)}</ul></div></section>
+  {CASE_STUDIES.length === 0 && TESTIMONIALS.length === 0 && <section className="doc-section"><h2>Studi kasus</h2><div className="doc-body"><div className="note"><p>Studi kasus dan testimoni klien sedang kami siapkan bersama klien yang bersangkutan.</p><p>Ingin melihat contoh pekerjaan yang mirip dengan kebutuhan Anda? <Link className="textlink" href="/contact">Hubungi kami</Link> dan kami kirimkan contoh yang relevan.</p></div></div></section>}
+  {CASE_STUDIES.length > 0 && <section className="doc-section"><h2>Studi kasus</h2><div className="doc-body">{CASE_STUDIES.map(c => <article className="card" key={c.title}><small className="muted">{c.client} · {c.sector}</small><h3>{c.title}</h3><p>{c.challenge}</p><p><b>Hasil:</b> {c.result}</p>{c.figures && <dl className="figures">{c.figures.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}{c.href && <a className="textlink" href={c.href} target="_blank" rel="noopener noreferrer">Lihat bukti</a>}</article>)}</div></section>}
+  {TESTIMONIALS.length > 0 && <section className="doc-section"><h2>Kata klien</h2><div className="doc-body">{TESTIMONIALS.map(t => <figure className="card quote" key={t.name}><blockquote>{t.quote}</blockquote><figcaption><b>{t.name}</b>{t.role}, {t.organization}</figcaption></figure>)}</div></section>}
+ </>;
+}
+
+function ContactBlock() {
+ return <div className="contact">
+  <ul className="contact-list">
+   <li><a href={WA_URL} target="_blank" rel="noopener noreferrer"><span className="icon-badge"><WhatsApp size={20} /></span><span><small>WhatsApp, paling cepat</small><b>+62 812-8689-7880</b></span></a></li>
+   <li><a href="mailto:business@brandcore.id"><span className="icon-badge"><ServiceIcon href="/industries/corporate" size={20} /></span><span><small>Kerja sama & penawaran</small><b>business@brandcore.id</b></span></a></li>
+   <li><a href="mailto:info@brandcore.id"><span className="icon-badge"><ServiceIcon href="/jasa-press-release" size={20} /></span><span><small>Informasi umum</small><b>info@brandcore.id</b></span></a></li>
+   <li><a href="https://apps.brandcore.id/login"><span className="icon-badge"><ServiceIcon href="/products/corepr" size={20} /></span><span><small>Sudah punya akun CorePR?</small><b>Masuk ke CorePR</b></span></a></li>
+  </ul>
   <ContactForm />
  </div>;
 }
@@ -288,25 +165,38 @@ export default async function ContentPage({params}:{params:Promise<{slug:string[
  const {slug}=await params; const key=slug.join("/"); const page=pages[key]; if(!page) notFound();
  const seo=SEO[key];
  const isLanding=key==="jasa-press-release"||key==="jasa-distribusi-media";
- const hero = key.startsWith("services/") ? <ServiceExperienceHero serviceKey={key} page={page} />
-  : key==="portfolio" ? <section className="pagehero portfolio-pagehero"><div className="shell"><PortfolioHeroVisual/></div></section>
-  : key==="about" ? <AboutHeroVisual page={page}/>
-  : <section className="pagehero"><div className="shell"><div className="eyebrow">{page.eyebrow}</div><h1>{page.title}</h1><p>{page.intro}</p>{isLanding&&<div className="actions"><a className="btn" href="https://apps.brandcore.id/register">{key==="jasa-distribusi-media"?"Pilih Media di CorePR ↗":"Pesan Lewat CorePR ↗"}</a><a className="btn outline" href={WA_URL+"?text="+encodeURIComponent("Halo BrandCore, saya ingin konsultasi "+(seo?.name||"").toLowerCase()+".")} target="_blank" rel="noopener noreferrer">Konsultasi via WhatsApp</a></div>}</div></section>;
- return <main>
+ const isService=key.startsWith("services/");
+ const isSector=key.startsWith("industries/");
+ const isLegal=key.startsWith("legal/");
+ const scope=SERVICE_SCOPE[key];
+ const iconKey=(isLanding||isService||isSector)?"/"+key:undefined;
+ const consult=waText("Halo BrandCore, saya ingin konsultasi "+(seo?.name||page.title).toLowerCase()+".");
+ const actions = isLanding ? <div className="actions">
+   <a className="btn btn-primary btn-lg" href="https://apps.brandcore.id/register">{key==="jasa-distribusi-media"?"Pilih media di CorePR":"Pesan lewat CorePR"} <ArrowUpRight size={18} aria-hidden="true" /></a>
+   <a className="btn btn-secondary btn-lg" href={consult} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
+  </div>
+  : (isService||isSector) ? <div className="actions">
+   <a className="btn btn-primary btn-lg" href={consult} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> {scope?.cta||"Konsultasi gratis"}</a>
+   <Link className="btn btn-secondary btn-lg" href="/contact">Kirim kebutuhan</Link>
+  </div> : null;
+ return <main className={isLegal?"legal":undefined}>
   {seo&&<JsonLd data={pageLd(key)} />}
-  {key!==""&&seo&&<Breadcrumbs path={key} />}
-  {hero}
-  {key==="jasa-distribusi-media"&&<DistributionMediaPartners />}
-  <section className="content"><div className="shell">
-   {key==="about"?<><div className="about-intro-copy"><h2>Partner komunikasi untuk organisasi yang ingin bergerak dengan lebih terarah.</h2><p>Kami membantu menjembatani strategi komunikasi, hubungan media, pengelolaan reputasi, dan kecerdasan digital, agar setiap langkah memiliki alasan dan arah yang jelas.</p></div>{page.sections.map((s,i)=><SectionBlock key={i} s={s}/>)}<AboutExperience/></>
-    :key==="services/reputation-management"?<ReputationDetailSections/>
-    :key==="services"?<ServicesHub/>
+  <PageHero page={page} path={key} icon={iconKey}>{actions}{scope&&<Scope items={scope.items} />}</PageHero>
+  {key==="jasa-distribusi-media"&&<DistributionNetwork />}
+  <div className="doc"><div className={"shell"+(isLegal?" narrow":"")}>
+   {key==="services"?<ServicesHub/>
     :key==="contact"?<ContactBlock/>
-    :page.sections.map((s,i)=><SectionBlock key={i} s={s}/>)}
-   {seo?.faq&&<FaqSection faq={seo.faq} />}
+    :<>
+      {page.sections.map((s,i)=><SectionBlock key={i} s={s}/>)}
+      {key==="about"&&<AboutExtra/>}
+      {key==="portfolio"&&<PortfolioExtra/>}
+    </>}
+   {seo?.faq&&<div className="doc-faq"><FaqSection faq={seo.faq} /></div>}
    {RELATED[key]&&<RelatedLinks keys={RELATED[key]} />}
-  </div></section>
-  {key==="portfolio"&&<><PortfolioExperience /><ClientShowcase /></>}
-  {key!=="contact"&&<section className="section"><div className="shell cta"><div><div className="eyebrow">Konsultasi gratis</div><h2>Siap menerbitkan kabar Anda di media?</h2><p className="copy">Ceritakan kebutuhan Anda, kami kirim rekomendasi dan penawaran.</p></div><Link className="btn" href="/contact">Hubungi BrandCore ↗</Link></div></section>}
+  </div></div>
+  {key!=="contact"&&!isLegal&&<section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel">
+   <div><h2 id="final-title">Siap menerbitkan kabar Anda di media?</h2><p>Ceritakan kebutuhan Anda, kami kirim rekomendasi media dan penawaran.</p></div>
+   <div className="actions"><a className="btn btn-light btn-lg" href={consult} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a><a className="btn btn-outline-light btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR</a></div>
+  </div></div></section>}
  </main>;
 }

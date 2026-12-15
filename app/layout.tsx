@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import ScrollEffects from "./components/ScrollEffects";
+import { Schibsted_Grotesk } from "next/font/google";
 import SiteLayout from "./components/SiteLayout";
 import { LOGO_URL, SEO, SITE_URL, WA_NUMBER } from "./lib/seo";
 
 const home = SEO[""];
+const sans = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#8f2638"
+  themeColor: "#92283a"
 };
 
 export const metadata: Metadata = {
@@ -71,15 +72,11 @@ const orgLd = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id">
+  return <html lang="id" className={sans.variable}>
     <head>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
       <link rel="preconnect" href="https://apps.brandcore.id" />
-      {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;700;800&display=swap" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
     </head>
-    <body><SiteLayout>{children}</SiteLayout><ScrollEffects /></body>
+    <body><SiteLayout>{children}</SiteLayout></body>
   </html>;
 }

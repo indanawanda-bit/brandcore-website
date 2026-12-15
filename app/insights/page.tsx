@@ -7,18 +7,20 @@ async function getArticles():Promise<Article[]>{
  try{const r=await fetch("https://apps.brandcore.id/api/public/insights",{next:{revalidate:600}});if(!r.ok)return [];const j=await r.json();return j.articles||[];}catch{return [];}
 }
 export const metadata=pageMetadata("insights");
+const date=(d:string)=>new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 export default async function InsightsPage(){
  const articles=await getArticles();
  return <main>
-  <section className="pagehero"><div className="shell"><div className="eyebrow">Insights / BrandCore Editorial</div><h1>Artikel PR, media relations &amp; SEO</h1><p>Perspektif, analisis, dan wawasan tentang komunikasi strategis, reputasi, media intelligence, SEO, GEO, dan perkembangan ekosistem digital.</p></div></section>
-  <section className="content"><div className="shell">
-   {articles.length===0?<div className="contactbox"><h2>Insight terbaru sedang disiapkan.</h2><p className="copy">Tim editorial BrandCore sedang menyiapkan artikel dan perspektif terbaru. Silakan kunjungi kembali dalam waktu dekat.</p></div>:
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",gap:22}}>
-     {articles.map(a=><article key={a.id} style={{border:"1px solid #e8eaf0",borderRadius:14,overflow:"hidden",background:"#fff",display:"flex",flexDirection:"column"}}>
-      <img src={insightPhoto(a).src} alt={insightPhoto(a).alt} loading="lazy" decoding="async" width={800} height={450} style={{width:"100%",height:220,objectFit:"cover",background:"#efe4e6"}}/>
-      <div style={{padding:20,display:"flex",flexDirection:"column",flex:1}}><div style={{fontSize:10,fontWeight:800,letterSpacing:1,color:"#9a3042",textTransform:"uppercase"}}>{a.category}</div><h2 style={{fontSize:20,lineHeight:1.3,margin:"10px 0"}}>{a.title}</h2><p style={{fontSize:13,lineHeight:1.7,color:"#687386",margin:"0 0 16px"}}>{a.excerpt}</p><div style={{fontSize:10,color:"#9299a5",marginTop:"auto"}}>{a.author_name} · {new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})}</div><Link href={"/insights/"+a.slug} style={{marginTop:16,color:"#8d293b",fontSize:12,fontWeight:800,textDecoration:"none"}}>Baca selengkapnya ↗</Link></div>
-     </article>)}
-    </div>}
+  <section className="page-hero"><div className="shell">
+   <h1>Artikel PR, media relations &amp; SEO</h1>
+   <p className="lead">Perspektif dan analisis tentang komunikasi strategis, reputasi, media intelligence, SEO, GEO, dan perkembangan ekosistem digital.</p>
+  </div></section>
+  <section className="doc"><div className="shell">
+   {articles.length===0?<div className="empty"><h2>Insight terbaru sedang disiapkan.</h2><p>Tim editorial BrandCore sedang menyiapkan artikel terbaru. Silakan kunjungi kembali dalam waktu dekat.</p></div>:
+    <ul className="articles">{articles.map(a=><li key={a.id}><Link href={"/insights/"+a.slug}>
+     <img src={insightPhoto(a).src} alt={insightPhoto(a).alt} loading="lazy" decoding="async" width={800} height={500}/>
+     <div><h2>{a.title}</h2><p>{a.excerpt}</p><div className="article-meta"><span>{a.category}</span><span>{date(a.published_at)}</span><span>{a.author_name}</span></div></div>
+    </Link></li>)}</ul>}
   </div></section>
  </main>;
 }
