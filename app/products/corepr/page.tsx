@@ -49,8 +49,8 @@ export default function CorePRPage() {
       <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"1190000",highPrice:"4890000"}}]}} />
 
       <section className="hero hero-sub"><div className="shell hero-grid">
+        <Breadcrumbs path="products/corepr" />
         <div className="hero-copy">
-          <Breadcrumbs path="products/corepr" />
           <h1>Aplikasi manajemen PR: kurangi kerja manual, <span className="accent">fokus pada strategi.</span></h1>
           <p className="lead">CorePR membantu tim dan agency mengubah pekerjaan operasional yang berulang menjadi alur kerja yang rapi. Tempel URL artikel untuk mengambil data publikasi otomatis, kelola coverage, tinjau sentimen, dan susun laporan dalam satu workspace.</p>
           <div className="actions">

@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { SCRIPTS, STAGE_W, STAGE_H, type ScriptName, type DemoState } from "./scripts";
 
+const MIN_W = 700;
+
 /**
  * Ilustrasi bergerak: tampilan aplikasi dengan kursor yang berpindah, mengklik, dan mengetik
  * mengikuti skenario. Berjalan hanya saat terlihat di layar; untuk pengguna reduced motion
@@ -12,13 +14,20 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
   const [st, setSt] = useState<DemoState>(def.poster);
   const [cur, setCur] = useState({ x: STAGE_W - 120, y: STAGE_H - 80, clicks: 0, show: false });
   const [scale, setScale] = useState(0);
+  const [box, setBox] = useState({ w: STAGE_W, h: STAGE_H });
   const wrapRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const scaleRef = useRef(1);
 
   useEffect(() => {
     const wrap = wrapRef.current; if (!wrap) return;
-    const ro = new ResizeObserver(() => { const s = wrap.clientWidth / STAGE_W; scaleRef.current = s; setScale(s); });
+    /* Bingkai mengikuti tinggi kolom teks. Skala dipilih dari tinggi (agar isi ikut membesar),
+       dibatasi supaya lebar panggung tetap cukup untuk tata letak aplikasi. */
+    const ro = new ResizeObserver(() => {
+      const W = wrap.clientWidth, H = wrap.clientHeight || W * STAGE_H / STAGE_W;
+      const s = Math.min(H / STAGE_H, W / MIN_W, W / STAGE_W * 1.6);
+      scaleRef.current = s; setScale(s); setBox({ w: W / s, h: H / s });
+    });
     ro.observe(wrap);
     return () => ro.disconnect();
   }, []);
@@ -61,8 +70,8 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
   }, [def]);
 
   return <figure className="demo" aria-label={def.label}>
-    <div className="demo-frame" ref={wrapRef} style={{ aspectRatio: `${STAGE_W} / ${STAGE_H}` }}>
-      <div className="demo-stage" ref={stageRef} style={{ width: STAGE_W, height: STAGE_H, transform: `scale(${scale || 1})`, opacity: scale ? 1 : 0 }} aria-hidden="true">
+    <div className="demo-frame" ref={wrapRef}>
+      <div className="demo-stage" ref={stageRef} style={{ width: box.w, height: box.h, transform: `scale(${scale || 1})`, opacity: scale ? 1 : 0 }} aria-hidden="true">
         {def.render(st)}
         <span className={"demo-cursor" + (cur.show ? " on" : "")} style={{ transform: `translate(${cur.x}px, ${cur.y}px)` }}>
           <svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 2.5l15.5 9.2-6.9 1.5-3.6 6.3z" fill="#1f1d1e" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" /></svg>
