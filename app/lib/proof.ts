@@ -61,12 +61,11 @@ export const COVERAGE: Coverage[] = [
   { media: "VIVA", domain: "viva.co.id", title: "Perkuat Kontrol Operasional dan Costing, ABC Kogen Dairy & TMS Consulting Transformasi Sistem ERP", url: "https://www.viva.co.id/bisnis/1907912-perkuat-kontrol-operasional-dan-costing-abc-kogen-dairy-tms-consulting-transformasi-sistem-erp", date: "2026-06-22" }
 ];
 
-/** Tim inti. Ideal 3–4 orang. Foto opsional (taruh di /public/team/...).
+/** Tim inti. Foto opsional (taruh di /public/team/...).
  * Contoh: { name: "Nama Lengkap", role: "Founder & Managing Director", bio: "15 tahun di media relations...", photo: "/team/nama.jpg" }
  */
 export type Member = { name: string; role: string; bio: string; photo?: string; linkedin?: string };
 export const TEAM: Member[] = [
-  { name: "Ahmad Munjin", role: "Chief Executive Officer", bio: "Memimpin arah dan strategi BrandCore serta pengembangan layanan untuk klien." },
-  { name: "Ramanda", role: "Chief Operating Officer", bio: "Mengelola operasional layanan, tim, dan kualitas eksekusi setiap proyek." },
-  { name: "Rodhi A.", role: "Chief Marketing Officer", bio: "Memimpin pemasaran dan pengembangan bisnis BrandCore dan CorePR." }
+  { name: "Ramanda", role: "Chief Operating Officer", bio: "Mengelola operasional layanan, tim, dan kualitas eksekusi setiap proyek.", photo: "/team/ramanda.jpg" },
+  { name: "Ahmad Munjin", role: "Chief Executive Officer", bio: "Memimpin arah dan strategi BrandCore serta pengembangan layanan untuk klien.", photo: "/team/ahmad-munjin.jpg" }
 ];
