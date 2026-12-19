@@ -63,7 +63,7 @@ export function TeamSection() {
   return <section className="section" aria-labelledby="tim-title"><div className="shell">
     <div className="section-head center" data-reveal><h2 id="tim-title" className="section-title">Orang-orang di balik BrandCore</h2><p>Tim pimpinan yang memastikan setiap pekerjaan berjalan sesuai kesepakatan.</p></div>
     <ul className="team stagger" data-reveal>{TEAM.map(m => <li key={m.name} className="card">
-      {m.photo ? <img className="team-photo" src={m.photo} alt={"Foto " + m.name} /> : <span className="team-photo team-initials">{initials(m.name)}</span>}
+      {m.photo ? <img className="team-photo" src={m.photo} alt={"Foto " + m.name + ", " + m.role + " BrandCore"} width={112} height={112} loading="lazy" decoding="async" /> : <span className="team-photo team-initials">{initials(m.name)}</span>}
       <b>{m.name}</b><small>{m.role}</small><p>{m.bio}</p>
       {m.linkedin && <a className="textlink" href={m.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={15} aria-hidden="true" /></a>}
     </li>)}</ul>

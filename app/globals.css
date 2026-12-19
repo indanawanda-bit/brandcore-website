@@ -694,7 +694,7 @@ a.card:hover .icon-badge{background:var(--brand);color:#fff}
 .coverage b{font-size:17px;line-height:1.4;font-weight:600}
 .team{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .team li{align-items:flex-start;gap:6px}
-.team-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;margin-bottom:10px}
+.team-photo{width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:12px;background:var(--bg-tint);box-shadow:0 0 0 4px var(--brand-soft)}
 .team-initials{display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:26px;font-weight:600}
 .team b{font-size:18px;font-weight:600}
 .team small{color:var(--brand);font-weight:500;font-size:14px}
