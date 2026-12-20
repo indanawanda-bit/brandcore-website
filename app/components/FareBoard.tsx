@@ -8,11 +8,16 @@ export type Banner = {
 };
 const money = (v: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(v) || 0).replace(/\s/g, "");
 
-export const PLANS = [
-  { name: "Starter", for: "Untuk tim yang baru mulai", price: "Rp1.190.000", per: "/bulan" },
-  { name: "Professional", for: "Untuk workflow PR aktif", price: "Rp2.499.000", per: "/bulan", featured: true },
-  { name: "Business", for: "Untuk operasional berskala besar", price: "Rp4.890.000", per: "/bulan" },
-  { name: "Enterprise", for: "Untuk kebutuhan khusus organisasi", price: "Hubungi kami", per: "" }
+/* Sama persis dengan paket di aplikasi CorePR (tabel subscription_plans, dicek 20 Des 2026). */
+export const PLANS: { name: string; for: string; price: string; per: string; featured?: boolean; items: [string, boolean][] }[] = [
+  { name: "Starter", for: "Untuk tim kecil yang mulai merapikan kerja PR", price: "Rp899.000", per: "/bulan", items: [
+    ["3 klien, 3 pengguna", true], ["5.000 link berita per tahun", true], ["Tanpa Reputasi", false]] },
+  { name: "Business", for: "Untuk agensi dan tim PR yang memantau reputasi brand", price: "Rp1.390.000", per: "/bulan", items: [
+    ["10 klien, 10 pengguna", true], ["25.000 link berita per tahun", true], ["Reputasi: 20 kata kunci", true], ["Tanpa Kompetitor", false]] },
+  { name: "Professional", for: "Semua fitur terbuka, termasuk Kompetitor", price: "Rp2.499.000", per: "/bulan", featured: true, items: [
+    ["30 klien, 30 pengguna", true], ["100.000 link berita per tahun", true], ["Reputasi: 60 kata kunci", true], ["Kompetitor di Reputasi", true]] },
+  { name: "Custom", for: "Untuk kebutuhan khusus organisasi", price: "Harga khusus", per: "", items: [
+    ["Semua fitur terbuka", true], ["Kapasitas sesuai kebutuhan", true]] }
 ];
 
 /** Promo publikasi (dari API banner) dan paket langganan CorePR. */
@@ -31,12 +36,14 @@ export default function FareBoard({ banner, showPromo = true }: { banner?: Banne
       </div>
     </div>}
     <div className="plans">{PLANS.map(p => <div className={"plan" + (p.featured ? " plan-featured" : "")} key={p.name}>
+      {p.featured && <span className="plan-ribbon">Paling lengkap</span>}
       <h3>{p.name}</h3>
       <p>{p.for}</p>
       <div className="plan-price">{p.price}{p.per && <small>{p.per}</small>}</div>
+      <ul className="plan-items">{p.items.map(([t, on]) => <li key={t} className={on ? "" : "off"}>{on ? <Check size={15} aria-hidden="true" /> : <span className="plan-dash" aria-hidden="true">–</span>}{t}</li>)}</ul>
       {p.per
         ? <a className={"btn " + (p.featured ? "btn-primary" : "btn-secondary")} href="https://apps.brandcore.id/register">Pilih {p.name} <ArrowUpRight size={16} aria-hidden="true" /></a>
-        : <a className="btn btn-secondary" href={WA_URL + "?text=" + encodeURIComponent("Halo BrandCore, saya ingin tanya paket CorePR Enterprise.")} target="_blank" rel="noopener noreferrer">Hubungi tim</a>}
+        : <a className="btn btn-secondary" href={WA_URL + "?text=" + encodeURIComponent("Halo BrandCore, saya ingin tanya paket CorePR Custom.")} target="_blank" rel="noopener noreferrer">Hubungi tim</a>}
     </div>)}</div>
     <p className="pricing-note"><Check size={16} aria-hidden="true" /> Hemat 15% untuk pembayaran tahunan.</p>
   </div>;
