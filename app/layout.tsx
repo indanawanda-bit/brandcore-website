@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Motion from "./components/Motion";
-import { Schibsted_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import SiteLayout from "./components/SiteLayout";
 import { LOGO_URL, SEO, SITE_URL, WA_NUMBER } from "./lib/seo";
 
 const home = SEO[""];
-const sans = Schibsted_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+/* Font disimpan di repo (bukan diunduh dari Google saat build) supaya build Vercel tidak gagal bila Google Fonts bermasalah. */
+const sans = localFont({ src: "./fonts/schibsted-grotesk-latin.woff2", weight: "400 700", variable: "--font-sans", display: "swap" });
 
 export const viewport: Viewport = {
   width: "device-width",
