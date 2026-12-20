@@ -6,7 +6,7 @@ export type FullPagePanel = { id: string; label: string; tone?: "hero" | "tint" 
 
 /* Mode satu bagian per layar hanya untuk layar yang cukup lebar dan tinggi.
    HP dan layar pendek memakai gulir biasa (lebih aman untuk sentuhan dan keyboard virtual). */
-const FP_QUERY = "(min-width: 960px) and (min-height: 600px)";
+const FP_QUERY = "(min-width: 1180px) and (min-height: 680px)";
 const DURATION = 760;
 
 const isTyping = (el: EventTarget | null) => {
@@ -251,15 +251,15 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     </div>
 
     {on && <nav className="fp-rail fp-rail-full" aria-label="Bagian halaman">
-      <button type="button" className={"fp-logo" + (last ? " is-last" : "")} onClick={next}
+      <button type="button" className={"fp-logo" + (last ? " is-last" : "")} onClick={e => { if (e.detail) e.currentTarget.blur(); next(); }}
         aria-label={last ? "Kembali ke bagian pertama" : "Ke bagian berikutnya: " + upcoming?.label}>
         <img src="/brandcore-logo.png" alt="" width="138" height="155" />
-        <svg className="fp-logo-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        <svg className="fp-logo-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         <span className="fp-tip">{last ? "Kembali ke atas" : "Berikutnya: " + upcoming?.label}</span>
       </button>
       <ol className="fp-dots">
         {panels.map((p, i) => order.includes(i) && <li key={p.id}>
-          <button type="button" className="fp-dot" aria-current={i === active ? "true" : undefined} onClick={() => go(i)} aria-label={"Ke bagian " + p.label}>
+          <button type="button" className="fp-dot" aria-current={i === active ? "true" : undefined} onClick={e => { if (e.detail) e.currentTarget.blur(); go(i); }} aria-label={"Ke bagian " + p.label}>
             <span className="fp-tip">{p.label}</span>
           </button>
         </li>)}

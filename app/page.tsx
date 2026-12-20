@@ -103,7 +103,6 @@ export default async function Home() {
     </section>
     </> },
     { id: "prinsip", label: "Cara kami bekerja", tone: "plain", content: <>
-    <StatsBand />
     <section className="section" aria-labelledby="prinsip-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -113,6 +112,7 @@ export default async function Home() {
         <ul className="features stagger" data-reveal>{PRINCIPLES.map(({ icon: I, t, d }) => <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
       </div>
     </section>
+    <StatsBand />
     </> },
     { id: "harga", label: "Harga", tone: "tint", content: <>
     <section className="section section-tint" aria-labelledby="harga-title" id="harga">
