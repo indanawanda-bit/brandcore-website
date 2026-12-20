@@ -6,23 +6,25 @@ import { useEffect } from "react";
  * angka [data-count] dihitung naik. Tidak aktif bila pengguna memilih reduced motion,
  * dan konten tetap terlihat tanpa JavaScript.
  */
+/** Hitung naik angka [data-count] dari 0 ke target. */
+export function countUp(el: HTMLElement) {
+  const target = Number(el.dataset.count || 0);
+  const suffix = el.dataset.suffix || "";
+  const start = performance.now();
+  const step = (t: number) => {
+    const p = Math.min(1, (t - start) / 1400);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * eased).toLocaleString("id-ID") + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
 export default function Motion() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const root = document.documentElement;
     root.classList.add("motion");
-    const countUp = (el: HTMLElement) => {
-      const target = Number(el.dataset.count || 0);
-      const suffix = el.dataset.suffix || "";
-      const start = performance.now();
-      const step = (t: number) => {
-        const p = Math.min(1, (t - start) / 1400);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased).toLocaleString("id-ID") + suffix;
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
     const io = new IntersectionObserver(entries => {
       for (const e of entries) {
         if (!e.isIntersecting) continue;

@@ -10,6 +10,8 @@ import { SERVICE_LINKS } from "./lib/nav";
 import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "./lib/media";
 import { StatsBand, ProofSection, CoverageSection, TeamSection, LatestInsights } from "./components/ProofSections";
 import FreeCheck from "./components/FreeCheck";
+import FullPage, { type FullPagePanel } from "./components/FullPage";
+import { SiteFooter } from "./components/SiteLayout";
 
 export const revalidate = 600;
 export const metadata = { ...pageMetadata(""), title: { absolute: SEO[""].title + " | BrandCore" } };
@@ -41,9 +43,8 @@ export default async function Home() {
   const main = [SERVICE_LINKS[0], SERVICE_LINKS[1], { href: "/products/corepr", label: "Aplikasi CorePR", desc: "Pesan media & buat laporan PR sendiri" }];
   const support = SERVICE_LINKS.slice(2);
 
-  return <main>
-    <JsonLd data={homeLd} />
-
+  const panels: FullPagePanel[] = [
+    { id: "beranda", label: "Beranda", tone: "hero", content: <>
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /></div>
       <div className="shell hero-grid">
@@ -63,16 +64,14 @@ export default async function Home() {
         <AppDemo script="distribution" caption="Ilustrasi CorePR dengan data contoh: pilih media, bayar, pantau status tayang, lalu unduh laporan." />
       </div>
     </section>
-
     <section className="logos" aria-labelledby="clients-title">
       <div className="shell">
         <h2 id="clients-title">Dipercaya berbagai organisasi dan brand</h2>
         <div className="marquee"><ul className="marquee-track">{[...CLIENTS, ...CLIENTS].map((c, i) => <li key={c.name + i} aria-hidden={i >= CLIENTS.length || undefined}><img src={c.src} alt={i < CLIENTS.length ? "Logo " + c.name : ""} loading="lazy" /></li>)}</ul></div>
       </div>
     </section>
-
-    <StatsBand />
-
+    </> },
+    { id: "layanan", label: "Layanan", tone: "plain", content: <>
     <section className="section" aria-labelledby="layanan-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -91,7 +90,8 @@ export default async function Home() {
         </Link>)}</div>
       </div>
     </section>
-
+    </> },
+    { id: "alur", label: "Alur kerja", tone: "tint", content: <>
     <section className="section section-tint" aria-labelledby="alur-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -101,7 +101,9 @@ export default async function Home() {
         <HowItWorks />
       </div>
     </section>
-
+    </> },
+    { id: "prinsip", label: "Cara kami bekerja", tone: "plain", content: <>
+    <StatsBand />
     <section className="section" aria-labelledby="prinsip-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -111,7 +113,8 @@ export default async function Home() {
         <ul className="features stagger" data-reveal>{PRINCIPLES.map(({ icon: I, t, d }) => <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
       </div>
     </section>
-
+    </> },
+    { id: "harga", label: "Harga", tone: "tint", content: <>
     <section className="section section-tint" aria-labelledby="harga-title" id="harga">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -121,7 +124,8 @@ export default async function Home() {
         <div data-reveal className="rise"><FareBoard banner={banner} /></div>
       </div>
     </section>
-
+    </> },
+    { id: "media", label: "Jaringan media", tone: "plain", content: <>
     <section className="section" aria-labelledby="media-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -134,10 +138,10 @@ export default async function Home() {
         <p className="center-link"><Link className="textlink" href="/jasa-distribusi-media">Lihat jasa distribusi media <ArrowRight size={16} aria-hidden="true" /></Link></p>
       </div>
     </section>
-
-    <ProofSection />
-    <CoverageSection />
-
+    </> },
+    { id: "klien", label: "Kata klien", tone: "plain", content: <ProofSection /> },
+    { id: "liputan", label: "Liputan klien", tone: "tint", content: <CoverageSection /> },
+    { id: "sektor", label: "Sektor", tone: "tint", content: <>
     <section className="section section-tint" aria-labelledby="sektor-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -150,13 +154,14 @@ export default async function Home() {
         </div>
       </div>
     </section>
-
-    <TeamSection />
-    <FreeCheck />
-    <LatestInsights />
-
+    </> },
+    { id: "tim", label: "Tim", tone: "plain", content: <TeamSection /> },
+    { id: "rekomendasi", label: "Rekomendasi gratis", tone: "plain", content: <FreeCheck /> },
+    { id: "insight", label: "Insight", tone: "plain", content: <LatestInsights /> },
+    { id: "faq", label: "FAQ", tone: "tint", content: <>
     <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" /></div></section>
-
+    </> },
+    { id: "kontak", label: "Kontak", tone: "plain", content: <>
     <section className="section" aria-labelledby="final-title">
       <div className="shell">
         <div className="cta-panel rise" data-reveal>
@@ -171,5 +176,12 @@ export default async function Home() {
         </div>
       </div>
     </section>
+    <SiteFooter />
+    </> },
+  ];
+
+  return <main className="home-fp">
+    <JsonLd data={homeLd} />
+    <FullPage panels={panels} />
   </main>;
 }

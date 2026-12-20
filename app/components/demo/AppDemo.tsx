@@ -2,8 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { SCRIPTS, STAGE_W, STAGE_H, type ScriptName, type DemoState } from "./scripts";
 
-const MIN_W = 700;
-
 /**
  * Ilustrasi bergerak: tampilan aplikasi dengan kursor yang berpindah, mengklik, dan mengetik
  * mengikuti skenario. Berjalan hanya saat terlihat di layar; untuk pengguna reduced motion
@@ -21,11 +19,11 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
 
   useEffect(() => {
     const wrap = wrapRef.current; if (!wrap) return;
-    /* Bingkai mengikuti tinggi kolom teks. Skala dipilih dari tinggi (agar isi ikut membesar),
-       dibatasi supaya lebar panggung tetap cukup untuk tata letak aplikasi. */
+    /* Bingkai berukuran tetap 880x520 (rasio). Skala dipilih supaya seluruh tampilan aplikasi
+       muat utuh: tidak ada kolom atau baris yang terpotong. */
     const ro = new ResizeObserver(() => {
       const W = wrap.clientWidth, H = wrap.clientHeight || W * STAGE_H / STAGE_W;
-      const s = Math.min(H / STAGE_H, W / MIN_W, W / STAGE_W * 1.6);
+      const s = Math.min(W / STAGE_W, H / STAGE_H);
       scaleRef.current = s; setScale(s); setBox({ w: W / s, h: H / s });
     });
     ro.observe(wrap);

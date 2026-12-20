@@ -5,6 +5,32 @@ import { ArrowRight, ServiceIcon, WhatsApp } from "./Icons";
 import { SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
 import { LOGO_URL, WA_URL } from "../lib/seo";
 
+export function SiteFooter() {
+  return <>
+    <footer className="footer"><div className="shell">
+      <div className="footer-top">
+        <div className="footer-brand">
+          <Link href="/" className="brand-logo" aria-label="BrandCore Indonesia, ke beranda"><img src={LOGO_URL} alt="Logo BrandCore Indonesia" width="138" height="155" loading="lazy" /></Link>
+          <p className="footer-tagline">Kami Bekerja dari Core-nya.</p>
+          <p>BrandCore adalah Digital PR Agency di Indonesia untuk press release, distribusi media, media monitoring, SEO, dan manajemen reputasi.</p>
+        </div>
+        <div className="footer-contact">
+          <a className="btn btn-primary" href={WA_URL} target="_blank" rel="noopener noreferrer"><WhatsApp /> +62 812-8689-7880</a>
+          <a href="mailto:info@brandcore.id">info@brandcore.id</a>
+          <a href="mailto:business@brandcore.id">business@brandcore.id</a>
+        </div>
+      </div>
+      <div className="footer-cols">
+        <div><h2>Layanan</h2>{SERVICE_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}</div>
+        <div><h2>BrandCore</h2><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/about">Tentang Kami</Link><Link href="/contact">Kontak</Link></div>
+        <div><h2>CorePR</h2><a href="https://apps.brandcore.id/register">Daftar CorePR</a><a href="https://apps.brandcore.id/login">Masuk CorePR</a><Link href="/products/corepr">Fitur & harga</Link></div>
+        <div><h2>Legal</h2><Link href="/legal/terms">Syarat & Ketentuan</Link><Link href="/legal/privacy">Kebijakan Privasi</Link><Link href="/legal/disclaimer">Disclaimer</Link><Link href="/legal/cookies">Kebijakan Cookie</Link></div>
+      </div>
+      <div className="copyright"><span>© {new Date().getFullYear()} PT Brand Core Indonesia. Hak cipta dilindungi.</span><span>Digital PR Agency · Indonesia</span></div>
+    </div></footer>
+  </>;
+}
+
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return <>
     <a className="skip" href="#isi">Langsung ke isi</a>
@@ -30,27 +56,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <MobileMenu />
     </div></header>
     <div id="isi">{children}</div>
-    <footer className="footer"><div className="shell">
-      <div className="footer-top">
-        <div className="footer-brand">
-          <Link href="/" className="brand-logo" aria-label="BrandCore Indonesia, ke beranda"><img src={LOGO_URL} alt="Logo BrandCore Indonesia" width="138" height="155" loading="lazy" /></Link>
-          <p className="footer-tagline">Kami Bekerja dari Core-nya.</p>
-          <p>BrandCore adalah Digital PR Agency di Indonesia untuk press release, distribusi media, media monitoring, SEO, dan manajemen reputasi.</p>
-        </div>
-        <div className="footer-contact">
-          <a className="btn btn-primary" href={WA_URL} target="_blank" rel="noopener noreferrer"><WhatsApp /> +62 812-8689-7880</a>
-          <a href="mailto:info@brandcore.id">info@brandcore.id</a>
-          <a href="mailto:business@brandcore.id">business@brandcore.id</a>
-        </div>
-      </div>
-      <div className="footer-cols">
-        <div><h2>Layanan</h2>{SERVICE_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}</div>
-        <div><h2>BrandCore</h2><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/about">Tentang Kami</Link><Link href="/contact">Kontak</Link></div>
-        <div><h2>CorePR</h2><a href="https://apps.brandcore.id/register">Daftar CorePR</a><a href="https://apps.brandcore.id/login">Masuk CorePR</a><Link href="/products/corepr">Fitur & harga</Link></div>
-        <div><h2>Legal</h2><Link href="/legal/terms">Syarat & Ketentuan</Link><Link href="/legal/privacy">Kebijakan Privasi</Link><Link href="/legal/disclaimer">Disclaimer</Link><Link href="/legal/cookies">Kebijakan Cookie</Link></div>
-      </div>
-      <div className="copyright"><span>© {new Date().getFullYear()} PT Brand Core Indonesia. Hak cipta dilindungi.</span><span>Digital PR Agency · Indonesia</span></div>
-    </div></footer>
+    <SiteFooter />
     <FloatingWhatsApp />
   </>;
 }
