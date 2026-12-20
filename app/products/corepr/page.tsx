@@ -46,7 +46,7 @@ const faq = [
 export default function CorePRPage() {
   return (
     <main>
-      <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"1190000",highPrice:"4890000"}}]}} />
+      <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"899000",highPrice:"2499000",offerCount:3}}]}} />
 
       <section className="hero hero-sub"><div className="shell hero-grid">
         <Breadcrumbs path="products/corepr" />

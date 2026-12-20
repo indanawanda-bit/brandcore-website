@@ -26,7 +26,7 @@
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:90px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -179,6 +179,13 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
 .plan-price{margin:10px 0 16px;font-size:26px;font-weight:600;letter-spacing:-.01em}
 .plan-price small{font-size:15px;font-weight:400;color:var(--ink-3);margin-left:3px}
 .plan .btn{margin-top:auto}
+.plan{position:relative}
+.plan-ribbon{position:absolute;top:-12px;left:26px;background:var(--brand);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
+.plan-items{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px;font-size:14px;color:var(--ink-2)}
+.plan-items li{display:flex;gap:7px;align-items:flex-start;line-height:1.35}
+.plan-items li svg{flex:none;margin-top:2px;color:var(--brand)}
+.plan-items li.off{color:var(--ink-3)}
+.plan-dash{flex:none;width:15px;text-align:center}
 .pricing-note{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-3);font-size:15px}
 .pricing-note svg{color:var(--brand)}
 
