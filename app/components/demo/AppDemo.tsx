@@ -22,7 +22,8 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
     /* Bingkai berukuran tetap 880x520 (rasio). Skala dipilih supaya seluruh tampilan aplikasi
        muat utuh: tidak ada kolom atau baris yang terpotong. */
     const ro = new ResizeObserver(() => {
-      const W = wrap.clientWidth, H = wrap.clientHeight || W * STAGE_H / STAGE_W;
+      const W = wrap.clientWidth; if (!W) return; // sedang disembunyikan
+      const H = wrap.clientHeight || W * STAGE_H / STAGE_W;
       const s = Math.min(W / STAGE_W, H / STAGE_H);
       scaleRef.current = s; setScale(s); setBox({ w: W / s, h: H / s });
     });
@@ -37,7 +38,7 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
     if (wrapRef.current) io.observe(wrapRef.current);
     const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
     /* Di beranda satu-bagian-per-layar, bagian yang tidak aktif tetap "terlihat" bagi observer: jeda juga di sana. */
-    const idle = () => { const p = wrapRef.current?.closest<HTMLElement>(".fp-panel"); return !!p && (p.hasAttribute("data-flying") || p.dataset.state === "next" || p.dataset.state === "past"); };
+    const idle = () => { if (wrapRef.current?.matches("[data-away],[data-flying]")) return true; const p = wrapRef.current?.closest<HTMLElement>(".fp-panel"); return !!p && (p.hasAttribute("data-flying") || p.dataset.state === "next" || p.dataset.state === "past"); };
     const ready = async () => { while (alive && (!visible || idle())) await sleep(200); };
     const moveTo = (target: string) => {
       const stage = stageRef.current; const el = stage?.querySelector(`[data-t="${target}"]`);

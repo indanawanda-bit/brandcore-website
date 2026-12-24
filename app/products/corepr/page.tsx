@@ -1,10 +1,14 @@
+import Write from "../../components/Write";
 import type { Metadata } from "next";
 import { pageMetadata, pageLd, SITE_URL as SITE, WA_URL } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import AppDemo from "../../components/demo/AppDemo";
 import FareBoard from "../../components/FareBoard";
-import { ArrowUpRight, Plus, WhatsApp } from "../../components/Icons";
+import Closing from "../../components/Closing";
+import PageStory from "../../components/PageStory";
+import { ChatFace } from "../../components/StoryFaces";
+import { ArrowUpRight, Plus } from "../../components/Icons";
 import { Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays } from "lucide-react";
 
 const FEATURE_ICONS = [Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays];
@@ -45,13 +49,13 @@ const faq = [
 
 export default function CorePRPage() {
   return (
-    <main>
+    <main className="page-story">
       <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"899000",highPrice:"2499000",offerCount:3}}]}} />
 
       <section className="hero hero-sub"><div className="shell hero-grid">
         <Breadcrumbs path="products/corepr" />
         <div className="hero-copy">
-          <h1>Aplikasi manajemen PR: kurangi kerja manual, <span className="accent">fokus pada strategi.</span></h1>
+          <h1><Write now text="Aplikasi manajemen PR: kurangi kerja manual," of={9} /> <span className="accent"><Write now text="fokus pada strategi." from={6} of={9} /></span></h1>
           <p className="lead">CorePR membantu tim dan agency mengubah pekerjaan operasional yang berulang menjadi alur kerja yang rapi. Tempel URL artikel untuk mengambil data publikasi otomatis, kelola coverage, tinjau sentimen, dan susun laporan dalam satu workspace.</p>
           <div className="actions">
             <a className="btn btn-primary btn-lg" href="https://apps.brandcore.id/register">Mulai gunakan CorePR <ArrowUpRight size={18} aria-hidden="true" /></a>
@@ -64,11 +68,11 @@ export default function CorePRPage() {
       <section className="section section-tint" aria-labelledby="otomatis-title">
         <div className="shell split">
           <div>
-            <h2 className="section-title" id="otomatis-title">Tempel URL, CorePR mengisi datanya</h2>
+            <h2 className="section-title" id="otomatis-title"><Write text="Tempel URL, CorePR mengisi datanya" /></h2>
             <p className="section-lead">Tim tetap memeriksa hasil ekstraksi sebelum disimpan atau dilaporkan.</p>
             <ol className="steps stagger" data-reveal>{steps.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol>
           </div>
-          <figure data-reveal className="extract card" aria-label="Ilustrasi alur ekstraksi URL di CorePR">
+          <figure data-reveal data-actor="card" data-real="" className="extract card" aria-label="Ilustrasi alur ekstraksi URL di CorePR">
             <div className="extract-urls"><small>URL artikel</small>https://news-example.id/brand-update…<br />https://media-example.id/company-news…<br />https://portal-example.id/industry…</div>
             <dl>
               <div><dt>Media</dt><dd>Outlet cocok dengan database</dd></div>
@@ -84,39 +88,36 @@ export default function CorePRPage() {
 
       <section className="section" id="fitur" aria-labelledby="fitur-title">
         <div className="shell">
-          <div className="section-head center" data-reveal><h2 className="section-title" id="fitur-title">Semua kebutuhan kerja PR dalam satu workspace</h2><p>Dari input publikasi sampai laporan, supaya waktu tim lebih banyak untuk analisis dan strategi.</p></div>
+          <div className="section-head center" data-reveal><h2 className="section-title" id="fitur-title"><Write text="Semua kebutuhan kerja PR dalam satu workspace" /></h2><p>Dari input publikasi sampai laporan, supaya waktu tim lebih banyak untuk analisis dan strategi.</p></div>
           <ul className="features features-4 stagger" data-reveal>{features.map(([t, d], i) => { const I = FEATURE_ICONS[i]; return <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>; })}</ul>
         </div>
       </section>
 
       <section className="section section-tint" id="harga-corepr" aria-labelledby="harga-title">
         <div className="shell">
-          <div className="section-head center" data-reveal><h2 className="section-title" id="harga-title">Harga CorePR</h2><p>Harga langganan per bulan. Pembayaran tahunan hemat 15%.</p></div>
+          <div className="section-head center" data-reveal><h2 className="section-title" id="harga-title"><Write text="Harga CorePR" /></h2><p>Harga langganan per bulan. Pembayaran tahunan hemat 15%.</p></div>
           <div data-reveal><FareBoard showPromo={false} /></div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="untuk-title">
         <div className="shell split">
-          <div><h2 className="section-title" id="untuk-title">Untuk siapa</h2><ul className="mini-cards">{audiences.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div>
-          <div><h2 className="section-title">Peran akses</h2><p className="section-lead">Setiap organisasi bekerja di workspace masing-masing, dengan peran yang mengatur tanggung jawab anggota.</p><ul className="roles">{roles.map(([r, d]) => <li key={r}><b>{r}</b><span>{d}</span></li>)}</ul></div>
+          <div><h2 className="section-title" id="untuk-title"><Write text="Untuk siapa" /></h2><ul className="mini-cards">{audiences.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div>
+          <div><h2 className="section-title"><Write text="Peran akses" /></h2><p className="section-lead">Setiap organisasi bekerja di workspace masing-masing, dengan peran yang mengatur tanggung jawab anggota.</p><ul className="roles">{roles.map(([r, d]) => <li key={r}><b>{r}</b><span>{d}</span></li>)}</ul></div>
         </div>
       </section>
 
       <section className="section section-tint"><div className="shell">
         <section className="faq" aria-labelledby="corepr-faq">
-          <div className="faq-intro"><h2 className="section-title" id="corepr-faq">Pertanyaan tentang CorePR</h2><p>Masih ada pertanyaan? Tim kami siap membantu lewat WhatsApp.</p></div>
+          <div className="faq-side"><div className="faq-intro" data-reveal><h2 className="section-title" id="corepr-faq"><Write text="Pertanyaan tentang CorePR" /></h2><p>Masih ada pertanyaan? Tim kami siap membantu lewat WhatsApp.</p></div><div className="ss-actor"><ChatFace f={{ q: faq[0][0], a: faq[0][1] }} /></div></div>
           <div className="faq-list">{faq.map(([q, a], i) => <details key={q} open={i === 0}><summary>{q}<Plus className="faq-icon" size={18} aria-hidden="true" /></summary><p>{a}</p></details>)}</div>
         </section>
       </div></section>
 
-      <section className="section" aria-labelledby="final-title"><div className="shell"><div className="cta-panel rise" data-reveal>
-        <div><h2 id="final-title">Beri tim PR lebih banyak ruang untuk berpikir.</h2><p>Daftar dan coba alurnya, atau bicarakan dulu kebutuhan tim Anda.</p></div>
-        <div className="actions">
-          <a className="btn btn-light btn-lg" href="https://apps.brandcore.id/register">Mulai gunakan CorePR</a>
-          <a className="btn btn-outline-light btn-lg" href={WA_URL + "?text=" + encodeURIComponent("Halo BrandCore, saya ingin konsultasi tentang CorePR.")} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi dengan tim</a>
-        </div>
-      </div></div></section>
+      <Closing title="Beri tim PR lebih banyak ruang untuk berpikir." text="Daftar dan coba alurnya, atau bicarakan dulu kebutuhan tim Anda."
+        href={WA_URL + "?text=" + encodeURIComponent("Halo BrandCore, saya ingin konsultasi tentang CorePR.")}
+        second={<a className="btn btn-outline-light btn-lg" href="https://apps.brandcore.id/register">Mulai gunakan CorePR</a>} />
+      <PageStory />
     </main>
   );
 }

@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import { MEDIA_NETWORK, mediaFavicon } from "../lib/media";
 import { COVERAGE, TEAM } from "../lib/proof";
-import { HOME_FAQ } from "../lib/seo";
-import { Check, FileText } from "./Icons";
+import { HOME_FAQ, type Faq } from "../lib/seo";
+import { Check, FileText, Newspaper } from "./Icons";
 
 /**
  * Bentuk-bentuk pemeran utama beranda (lihat storyFlight.ts). Semuanya ilustrasi (aria-hidden),
@@ -80,10 +80,24 @@ export function ReviewFace() {
 }
 
 /** Percakapan tanya jawab, isinya sama dengan FAQ. */
-export function ChatFace() {
-  const f = HOME_FAQ[3];
+export function ChatFace({ f = HOME_FAQ[3] }: { f?: Faq }) {
   return <div className="sf sf-chat" data-actor="card" aria-hidden="true">
     <div className="sf-chat-top"><img src="/brandcore-logo.png" alt="" width="138" height="155" /><b>BrandCore Indonesia</b></div>
     <p className="me">{f.q}</p><p>{f.a}</p>
   </div>;
+}
+
+/** Penutup cerita: naskah, artikel tayang, laporan, dan logo media berkumpul di satu kartu. */
+export function GatherFace() {
+  const pieces = [
+    { t: "Naskah", el: <><i /><i /><i /><i /></> },
+    { t: "Sudah tayang", el: <Newspaper strokeWidth={1.5} /> },
+    { t: "Laporan", el: <FileText strokeWidth={1.5} /> }
+  ];
+  return <div className="sf sf-gather" data-actor="card" data-gather="" aria-hidden="true"><div className="sf-in">
+    <Head title="Laporan Publikasi" sub="Perusahaan Anda" />
+    <ul className="gf-pieces">{pieces.map((p, i) => <li key={p.t} style={{ "--i": i } as CSSProperties}><span>{p.el}</span><b>{p.t}</b>{tick(i + 3)}</li>)}</ul>
+    <ul className="gf-media">{MEDIA_NETWORK.slice(0, 12).map(([, domain], i) => <li key={domain} style={{ "--i": i } as CSSProperties}>{logo(domain)}</li>)}</ul>
+    <p className="sf-foot">Contoh ilustrasi</p>
+  </div></div>;
 }
