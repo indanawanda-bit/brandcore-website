@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { countUp } from "./Motion";
+import { StoryFlight } from "./storyFlight";
 
 export type FullPagePanel = { id: string; label: string; tone?: "hero" | "tint" | "plain"; content: ReactNode };
 
@@ -27,6 +28,8 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
   const activeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const lockUntil = useRef(0);
+  const layerRef = useRef<HTMLDivElement>(null);
+  const flight = useRef<StoryFlight | null>(null);
   const seen = useRef(new Set<number>([0]));
   const count = panels.length;
   const [order, setOrder] = useState<number[]>(() => panels.map((_, i) => i));
@@ -42,13 +45,14 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     seen.current.add(i);
     const p = panelEl(i);
     if (!p || !document.documentElement.classList.contains("motion")) return;
-    const items = p.querySelectorAll<HTMLElement>("[data-reveal]");
+    /* Pemeran utama (data-actor) datang lewat penerbangan, jadi pembungkusnya tidak ikut animasi masuk. */
+    const items = Array.from(p.querySelectorAll<HTMLElement>("[data-reveal]")).filter(el => el.classList.contains("stagger") || !(el.matches("[data-actor]") || el.querySelector("[data-actor]")));
     items.forEach(el => el.classList.remove("is-in"));
     void p.offsetHeight;
-    setTimeout(() => items.forEach(el => { el.classList.add("is-in"); el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp); }), 260);
+    setTimeout(() => items.forEach(el => { el.classList.add("is-in"); el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp); }), 420);
   };
 
-  const go = useCallback((target: number, opts: { fromHash?: boolean } = {}) => {
+  const go = useCallback((target: number, opts: { fromHash?: boolean; still?: boolean } = {}) => {
     const next = Math.max(0, Math.min(count - 1, target));
     const prev = activeRef.current;
     if (next === prev) return;
@@ -57,7 +61,13 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     lockUntil.current = performance.now() + DURATION;
     const p = panelEl(next);
     if (p) p.scrollTop = 0;
-    if (rootRef.current?.classList.contains("fp-on")) replay(next);
+    if (rootRef.current) rootRef.current.scrollTop = 0;
+    if (rootRef.current?.classList.contains("fp-on")) {
+      const old = panelEl(prev);
+      if (opts.still || reduced() || !layerRef.current || !old || !p) flight.current?.land();
+      else (flight.current ||= new StoryFlight(layerRef.current)).fly(old, p, next > prev);
+      replay(next);
+    }
     if (!opts.fromHash) {
       const id = panels[next].id;
       history.replaceState(null, "", next === 0 ? location.pathname + location.search : "#" + id);
@@ -83,6 +93,13 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     return () => { mq.removeEventListener("change", apply); document.documentElement.classList.remove("fp-lock"); };
   }, []);
 
+  /* Ukuran layar berubah di tengah penerbangan: langsung mendarat. */
+  useEffect(() => {
+    const land = () => flight.current?.land();
+    window.addEventListener("resize", land);
+    return () => { window.removeEventListener("resize", land); land(); };
+  }, [on]);
+
   /* Tinggi header untuk posisi panggung. */
   useEffect(() => {
     const nav = document.querySelector<HTMLElement>("header.nav");
@@ -95,14 +112,14 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
 
   /* Tautan #id (saat dibuka atau berubah). */
   useEffect(() => {
-    const fromHash = () => {
+    const fromHash = (e?: Event) => {
       const id = decodeURIComponent(location.hash.slice(1));
       if (!id) return;
       const el = document.getElementById(id) || document.getElementById("bagian-" + id);
       const p = el?.closest<HTMLElement>(".fp-panel");
       const i = p ? Number(p.dataset.index) : -1;
       if (i >= 0) {
-        if (on) go(i, { fromHash: true });
+        if (on) { rootRef.current!.scrollTop = 0; go(i, { fromHash: true, still: !e }); }
         else p?.scrollIntoView();
       }
     };
@@ -248,6 +265,7 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
           <div className="fp-inner">{p.content}</div>
         </div>;
       })}
+      {on && <div ref={layerRef} className="fly" aria-hidden="true" />}
     </div>
 
     {on && <nav className="fp-rail fp-rail-full" aria-label="Bagian halaman">

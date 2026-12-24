@@ -16,6 +16,7 @@ import { TICKER_ITEMS } from "./lib/articles";
 import NewsTicker from "./components/NewsTicker";
 import FreeCheck from "./components/FreeCheck";
 import FullPage, { type FullPagePanel } from "./components/FullPage";
+import { ArticleFace, ChatFace, CoverFace, DeliveryFace, ReportFace, ReviewFace, Split, WallFace } from "./components/StoryFaces";
 import { SiteFooter } from "./components/SiteLayout";
 
 export const revalidate = 600;
@@ -80,7 +81,7 @@ export default async function Home() {
     </> },
     { id: "layanan", label: "Layanan", tone: "plain", content: <>
     <section className="section" aria-labelledby="layanan-title">
-      <div className="shell">
+      <div className="shell"><Split side="left" className="ss-wide" actor={<AppDemo script="pressRelease" caption="Ilustrasi CorePR dengan data contoh." />}>
         <div className="section-head center" data-reveal>
           <h2 id="layanan-title" className="section-title">Satu tim untuk publikasi, reputasi, dan visibilitas</h2>
           <p>Pilih layanan yang Anda butuhkan sekarang. Semuanya saling terhubung, jadi mudah dikembangkan menjadi program PR yang utuh.</p>
@@ -95,6 +96,7 @@ export default async function Home() {
           <span><b>{s.label}</b><small>{s.desc}</small></span>
           <ArrowRight className="card-row-arrow" size={16} aria-hidden="true" />
         </Link>)}</div>
+        </Split>
       </div>
     </section>
     </> },
@@ -119,12 +121,13 @@ export default async function Home() {
     </> },
     { id: "prinsip", label: "Cara kami bekerja", tone: "plain", content: <>
     <section className="section" aria-labelledby="prinsip-title">
-      <div className="shell">
+      <div className="shell"><Split side="left" phone actor={<ReportFace />}>
         <div className="section-head center" data-reveal>
           <h2 id="prinsip-title" className="section-title">Agency PR yang kerjanya jelas dan terukur</h2>
           <p>Kami memulai dari inti persoalan Anda, bukan dari paket yang sudah jadi. Prinsip kami: Kami Bekerja dari Core-nya.</p>
         </div>
         <ul className="features stagger" data-reveal>{PRINCIPLES.map(({ icon: I, t, d }) => <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
+        </Split>
       </div>
     </section>
     <StatsBand />
@@ -142,23 +145,24 @@ export default async function Home() {
     </> },
     { id: "media", label: "Jaringan media", tone: "plain", content: <>
     <section className="section" aria-labelledby="media-title">
-      <div className="shell">
+      <div className="shell"><Split side="right" phone className="ss-even" actor={<WallFace />}>
         <div className="section-head center" data-reveal>
           <p className="big-stat"><span data-count="5000" data-suffix="+">5.000+</span></p>
           <h2 id="media-title" className="section-title">Media online dalam jaringan distribusi BrandCore</h2>
           <p>Dari portal berita nasional sampai media bisnis dan daerah. Berikut sebagian di antaranya.</p>
         </div>
+        <p className="center-link"><Link className="textlink" href="/jasa-distribusi-media">Lihat jasa distribusi media <ArrowRight size={16} aria-hidden="true" /></Link></p>
+        </Split>
         <ul className="sr-only">{MEDIA_NETWORK.map(([name]) => <li key={name}>{name}</li>)}</ul>
         <div className="media-marquee" aria-hidden="true">{[0, 1].map(row => { const list = row ? MEDIA_NETWORK.slice(16) : MEDIA_NETWORK.slice(0, 16); return <div className={"marquee" + (row ? " marquee-reverse" : "")} key={row}><ul className="marquee-track">{[...list, ...list].map(([name, domain], i) => <li className="media-chip" key={domain + i}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul></div>; })}</div>
-        <p className="center-link"><Link className="textlink" href="/jasa-distribusi-media">Lihat jasa distribusi media <ArrowRight size={16} aria-hidden="true" /></Link></p>
       </div>
     </section>
     </> },
-    { id: "klien", label: "Kata klien", tone: "plain", content: <ProofSection /> },
-    { id: "liputan", label: "Liputan klien", tone: "tint", content: <CoverageSection /> },
+    { id: "klien", label: "Kata klien", tone: "plain", content: <ProofSection actor={<DeliveryFace />} /> },
+    { id: "liputan", label: "Liputan klien", tone: "tint", content: <CoverageSection actor={<ArticleFace />} /> },
     { id: "sektor", label: "Sektor", tone: "tint", content: <>
     <section className="section section-tint" aria-labelledby="sektor-title">
-      <div className="shell">
+      <div className="shell"><Split side="left" phone actor={<CoverFace />}>
         <div className="section-head center" data-reveal>
           <h2 id="sektor-title" className="section-title">Untuk perusahaan, instansi pemerintah, dan agensi</h2>
           <p>Pendekatan kami menyesuaikan karakter organisasi, kebutuhan komunikasi, dan cara kerja masing-masing.</p>
@@ -168,14 +172,15 @@ export default async function Home() {
           <Link className="card card-feature" href="/industries/government"><span className="icon-badge"><ServiceIcon href="/industries/government" /></span><h3>Instansi Pemerintah</h3><p>Komunikasi publik, sosialisasi program, pemantauan isu, dan laporan untuk kementerian, lembaga, dan pemerintah daerah.</p><span className="card-link">Jasa komunikasi publik <ArrowRight size={16} aria-hidden="true" /></span></Link>
           <Link className="card card-feature" href="/products/corepr"><span className="icon-badge"><Users size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>Agensi PR & Konsultan</h3><p>Kelola banyak klien di aplikasi CorePR: pesan media, pantau berita tiap klien, dan kirim laporan PDF dengan logo dan warna agensi Anda.</p><span className="card-link">CorePR untuk agensi <ArrowRight size={16} aria-hidden="true" /></span></Link>
         </div>
+        </Split>
       </div>
     </section>
     </> },
-    { id: "tim", label: "Tim", tone: "plain", content: <TeamSection /> },
+    { id: "tim", label: "Tim", tone: "plain", content: <TeamSection actor={<ReviewFace />} /> },
     { id: "rekomendasi", label: "Rekomendasi gratis", tone: "plain", content: <FreeCheck /> },
     { id: "insight", label: "Insight", tone: "plain", content: <LatestInsights /> },
     { id: "faq", label: "FAQ", tone: "tint", content: <>
-    <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" /></div></section>
+    <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" aside={<ChatFace />} /></div></section>
     </> },
     { id: "kontak", label: "Kontak", tone: "plain", content: <>
     <section className="section" aria-labelledby="final-title">
@@ -189,6 +194,7 @@ export default async function Home() {
             <a className="btn btn-light btn-lg" href={WA_CONSULT} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
             <a className="btn btn-outline-light btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR</a>
           </div>
+          <div className="cta-actor"><AppDemo script="overview" caption="Ilustrasi CorePR dengan data contoh." /></div>
         </div>
       </div>
     </section>

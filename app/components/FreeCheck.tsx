@@ -22,7 +22,7 @@ export default function FreeCheck() {
         <p>Ceritakan brand dan kebutuhan Anda. Tim kami membalas lewat WhatsApp dengan daftar media yang cocok dan estimasi biayanya, tanpa kewajiban membeli.</p>
         <ul className="ticks-list">{["Daftar media sesuai target", "Estimasi biaya yang jelas", "Saran sudut berita"].map(t => <li key={t}><CheckCircle2 size={18} aria-hidden="true" />{t}</li>)}</ul>
       </div>
-      <form className="form freecheck-form" onSubmit={send}>
+      <form data-actor="card" className="form freecheck-form" onSubmit={send}>
         <label htmlFor="fc-brand">Nama brand atau organisasi</label>
         <input id="fc-brand" required value={brand} onChange={e => setBrand(e.target.value)} placeholder="Contoh: PT Maju Bersama" autoComplete="organization" />
         <label htmlFor="fc-need">Kebutuhan</label>

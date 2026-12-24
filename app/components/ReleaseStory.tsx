@@ -53,7 +53,7 @@ export default function ReleaseStory() {
       </li>)}</ol>
     </div>
 
-    <div className="rs-stage" data-reveal>
+    <div className="rs-stage" data-reveal data-actor="maroon">
       <div className="rs-scene" aria-hidden="true">
         {[WIDE, NARROW].map((set, k) => <svg key={k} className={"rs-wires " + (k ? "rs-narrow" : "rs-wide")} viewBox={k ? "0 0 440 460" : "0 0 600 500"} fill="none">
           {set.map((d, i) => <g key={d} style={{ "--m": i } as CSSProperties}><path className="rs-wire" pathLength={1} d={d} /><path className="rs-pulse" pathLength={1} d={d} /></g>)}

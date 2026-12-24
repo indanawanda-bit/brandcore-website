@@ -6,7 +6,7 @@ import { compact, place, rupiah, type CatalogMedia } from "../lib/catalog";
 export function MediaLogo({ media, size = 40 }: { media: CatalogMedia; size?: number }) {
   const [failed, setFailed] = useState(false);
   return <span className="mk-logo" style={{ width: size, height: size }} aria-hidden="true">
-    {failed ? media.name.slice(0, 2).toUpperCase() : <img src={media.logo} alt="" width={size} height={size} loading="lazy" decoding="async" ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true); }} onError={() => setFailed(true)} />}
+    {failed ? media.name.slice(0, 2).toUpperCase() : <img data-token="" src={media.logo} alt="" width={size} height={size} loading="lazy" decoding="async" ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true); }} onError={() => setFailed(true)} />}
   </span>;
 }
 
