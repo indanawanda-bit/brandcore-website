@@ -1,0 +1,33 @@
+"use client";
+import { useState } from "react";
+import { compact, place, rupiah, type CatalogMedia } from "../lib/catalog";
+
+/** Logo media; inisial nama tampil bila gambarnya gagal dimuat. */
+export function MediaLogo({ media, size = 40 }: { media: CatalogMedia; size?: number }) {
+  const [failed, setFailed] = useState(false);
+  return <span className="mk-logo" style={{ width: size, height: size }} aria-hidden="true">
+    {failed ? media.name.slice(0, 2).toUpperCase() : <img src={media.logo} alt="" width={size} height={size} loading="lazy" decoding="async" ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true); }} onError={() => setFailed(true)} />}
+  </span>;
+}
+
+export default function MediaCard({ media: m, onBuy, onDetail }: { media: CatalogMedia; onBuy: () => void; onDetail: () => void }) {
+  return <li className="mk-card">
+    <div className="mk-id">
+      <MediaLogo media={m} />
+      <div><h3 title={m.name}>{m.name}</h3><p>{/^Tier/.test(m.tier) ? m.tier + " · " : ""}{place(m)}</p></div>
+    </div>
+    <dl className="mk-stats">
+      <div className="mk-traffic"><dt>Traffic/bulan</dt><dd>{compact(m.traffic)}</dd></div>
+      <div><dt>DA</dt><dd>{m.da ?? "–"}</dd></div>
+      <div><dt>DR</dt><dd>{m.dr ?? "–"}</dd></div>
+    </dl>
+    <dl className="mk-prices">
+      <div><dt>Press Release</dt><dd>{m.pr != null ? rupiah(m.pr) : <span className="mk-none">Belum tersedia</span>}</dd></div>
+      <div><dt>Advertorial{m.advWas != null && <s>{rupiah(m.advWas)}</s>}</dt><dd>{m.adv != null ? rupiah(m.adv) : <span className="mk-none">Belum tersedia</span>}</dd></div>
+    </dl>
+    <div className="mk-actions">
+      <button type="button" className="btn btn-primary btn-sm" onClick={onBuy} aria-label={"Beli publikasi di " + m.name}>Beli</button>
+      <button type="button" className="btn btn-secondary btn-sm" onClick={onDetail} aria-label={"Detail " + m.name}>Detail</button>
+    </div>
+  </li>;
+}

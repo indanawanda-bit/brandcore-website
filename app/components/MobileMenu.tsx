@@ -18,6 +18,7 @@ export default function MobileMenu(){
      {SECTOR_LINKS.map(s=><Link key={s.href} href={s.href} onClick={close}>{s.label}</Link>)}
      <Link href="/services" onClick={close}>Semua layanan</Link>
     </div></details>
+    <Link href="/katalog-media" onClick={close}>Katalog Media</Link>
     <Link href="/products/corepr" onClick={close}>CorePR</Link>
     <Link href="/portfolio" onClick={close}>Portfolio</Link>
     <Link href="/insights" onClick={close}>Insights</Link>
