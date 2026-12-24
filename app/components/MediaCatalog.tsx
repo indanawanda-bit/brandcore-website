@@ -1,7 +1,8 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Search } from "lucide-react";
 import MediaCard from "./MediaCard";
+import MediaReel from "./MediaReel";
 import MediaDialog, { type DialogState } from "./MediaDialog";
 import { NETWORK_SIZE } from "../lib/media";
 import { CATALOG_API, buyUrl, services, type CatalogMedia } from "../lib/catalog";
@@ -24,10 +25,10 @@ function useMediaDialog() {
   };
 }
 
-/** Deretan media pilihan di beranda. */
-export function MediaShelf({ media }: { media: CatalogMedia[] }) {
+/** Deretan media pilihan di beranda; `passing` = media lain yang dilewati saat kartunya meluncur. */
+export function MediaShelf({ media, passing, children }: { media: CatalogMedia[]; passing: CatalogMedia[]; children?: ReactNode }) {
   const { buy, detail, dialog } = useMediaDialog();
-  return <><ul data-actor="open" className="mk-grid mk-shelf">{media.map(m => <MediaCard key={m.id} media={m} onBuy={() => buy(m)} onDetail={() => detail(m)} />)}</ul>{dialog}</>;
+  return <><MediaReel media={media} passing={passing} onBuy={buy} onDetail={detail}>{children}</MediaReel>{dialog}</>;
 }
 
 /** Katalog lengkap dengan pencarian dan saringan. `initial` dirender di server, sisanya dimuat di browser. */

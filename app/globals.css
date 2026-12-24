@@ -978,7 +978,25 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
 .mk-shelf .mk-stats{grid-template-columns:1fr 1fr}
 .mk-shelf .mk-traffic{grid-column:1/-1}
 .mk-shelf .mk-actions{grid-template-columns:1fr}
-.mk-all{margin-top:28px;text-align:center}
+.mk-all{position:relative;display:flex;justify-content:center;align-items:center;width:fit-content;margin:28px auto 0}
+/* Rol media: kartu lain lewat dari kiri ke kanan, lalu berhenti di media pilihan (MediaReel.tsx) */
+.mk-window{--gap:14px;--edge:24px;position:relative;margin:calc(var(--edge)*-1);padding:var(--edge)}
+.mk-track{position:relative;column-gap:var(--gap)}
+.mk-window .mk-shelf{gap:var(--gap)}
+.mk-pass{position:absolute;top:0;left:calc(var(--at)*(100% + var(--gap)));width:100%;min-height:100%}
+.mk-window:not([data-reel=rest]){overflow:clip;-webkit-mask-image:linear-gradient(to right,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);mask-image:linear-gradient(to right,transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent)}
+.mk-window:not([data-reel=rest]) .mk-track{will-change:transform}
+.mk-window[data-reel=armed] .mk-track{transform:translateX(calc(-4*(100% + var(--gap))))}
+.mk-window[data-reel=spin] .mk-card{transition:none}
+.mk-pass:nth-child(4){filter:url(#mk-smear-3)}
+.mk-pass:nth-child(3){filter:url(#mk-smear-2)}
+.mk-smear{position:absolute}
+.mk-again{position:absolute;left:calc(100% + 8px);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;color:var(--ink-2);font-size:15px;font-weight:500;white-space:nowrap;cursor:pointer;transition:color .18s,opacity .18s}
+.mk-again:hover{color:var(--brand)}
+.mk-again:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.mk-again[aria-disabled]{opacity:.45;cursor:default}
+@media (prefers-reduced-motion:reduce){.mk-again{display:none}}
+@media (min-width:1101px){.mk-pass:nth-child(2) .mk-card:nth-child(n+4){filter:url(#mk-smear-1)}}
 
 .mk-hero{padding-bottom:clamp(32px,4vw,48px)}
 .mk-hero h1{max-width:none}
@@ -1081,10 +1099,13 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
   .mk-tiers{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
   .mk-tiers button{flex:none;min-height:44px}
   .mk-dialog footer .btn{width:100%}
+  .mk-window{--gap:10px;--edge:16px}
+  .mk-all{flex-direction:column;width:auto;gap:4px}
   .mk-all .btn{width:100%}
+  .mk-again{position:static}
 }
 @media (min-width:1101px) and (max-width:1400px){
-  .mk-shelf{gap:10px}
+  .mk-window{--gap:10px}
   .mk-shelf .mk-card,.fp-on .mk-shelf .mk-card{padding-inline:12px}
   .mk-shelf .mk-id h3{font-size:15px}
   .mk-shelf .mk-prices dt s{display:block;margin:0}
