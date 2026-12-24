@@ -23,7 +23,7 @@ export const PLANS: { name: string; for: string; price: string; per: string; fea
 /** Promo publikasi (dari API banner) dan paket langganan CorePR. */
 export default function FareBoard({ banner, showPromo = true }: { banner?: Banner | null; showPromo?: boolean }) {
   return <div className="pricing">
-    {showPromo && banner && <div className="promo">
+    {showPromo && banner && <div className="promo" data-actor="maroon">
       <div className="promo-copy">
         <h3>{banner.title}</h3>
         <p>{banner.description}</p>
@@ -35,7 +35,7 @@ export default function FareBoard({ banner, showPromo = true }: { banner?: Banne
         <a className="btn btn-light" href={banner.cta_url} target="_blank" rel="noopener noreferrer"><WhatsApp /> {banner.cta_text}</a>
       </div>
     </div>}
-    <div className="plans">{PLANS.map(p => <div className={"plan" + (p.featured ? " plan-featured" : "")} key={p.name}>
+    <div className="plans stagger" data-reveal>{PLANS.map(p => <div className={"plan" + (p.featured ? " plan-featured" : "")} key={p.name}>
       {p.featured && <span className="plan-ribbon">Paling lengkap</span>}
       <h3>{p.name}</h3>
       <p>{p.for}</p>

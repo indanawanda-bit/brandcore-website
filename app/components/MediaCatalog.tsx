@@ -27,7 +27,7 @@ function useMediaDialog() {
 /** Deretan media pilihan di beranda. */
 export function MediaShelf({ media }: { media: CatalogMedia[] }) {
   const { buy, detail, dialog } = useMediaDialog();
-  return <><ul className="mk-grid mk-shelf">{media.map(m => <MediaCard key={m.id} media={m} onBuy={() => buy(m)} onDetail={() => detail(m)} />)}</ul>{dialog}</>;
+  return <><ul data-actor="open" className="mk-grid mk-shelf">{media.map(m => <MediaCard key={m.id} media={m} onBuy={() => buy(m)} onDetail={() => detail(m)} />)}</ul>{dialog}</>;
 }
 
 /** Katalog lengkap dengan pencarian dan saringan. `initial` dirender di server, sisanya dimuat di browser. */

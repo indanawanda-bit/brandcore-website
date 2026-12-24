@@ -36,7 +36,9 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.2 });
     if (wrapRef.current) io.observe(wrapRef.current);
     const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
-    const ready = async () => { while (alive && !visible) await sleep(250); };
+    /* Di beranda satu-bagian-per-layar, bagian yang tidak aktif tetap "terlihat" bagi observer: jeda juga di sana. */
+    const idle = () => { const p = wrapRef.current?.closest<HTMLElement>(".fp-panel"); return !!p && (p.hasAttribute("data-flying") || p.dataset.state === "next" || p.dataset.state === "past"); };
+    const ready = async () => { while (alive && (!visible || idle())) await sleep(200); };
     const moveTo = (target: string) => {
       const stage = stageRef.current; const el = stage?.querySelector(`[data-t="${target}"]`);
       if (!stage || !el) return;
@@ -44,6 +46,8 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
       setCur(c => ({ ...c, show: true, x: (r.left - s.left + Math.min(r.width / 2, 40)) / k, y: (r.top - s.top + r.height / 2) / k }));
     };
     (async () => {
+      await sleep(100);
+      if (alive && idle()) setSt(def.init); // dimulai dari awal begitu bagiannya dibuka
       while (alive) {
         await ready();
         setSt(def.init);
@@ -68,7 +72,7 @@ export default function AppDemo({ script, caption }: { script: ScriptName; capti
   }, [def]);
 
   return <figure className="demo" aria-label={def.label}>
-    <div className="demo-frame" ref={wrapRef}>
+    <div className="demo-frame" ref={wrapRef} data-actor="card">
       <div className="demo-stage" ref={stageRef} style={{ width: box.w, height: box.h, transform: `scale(${scale || 1})`, opacity: scale ? 1 : 0 }} aria-hidden="true">
         {def.render(st)}
         <span className={"demo-cursor" + (cur.show ? " on" : "")} style={{ transform: `translate(${cur.x}px, ${cur.y}px)` }}>
