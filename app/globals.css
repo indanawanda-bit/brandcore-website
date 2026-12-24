@@ -358,6 +358,9 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
   .logos ul{grid-template-columns:repeat(4,minmax(0,1fr))}
   .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+@media (min-width:701px) and (max-width:1100px){
+  .cards-sector>:last-child{grid-column:1/-1}
+}
 @media (max-width:700px){
   body{font-size:16px}
   .shell{width:calc(100% - 32px)}
@@ -444,19 +447,54 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
 .section-head .big-stat{margin-top:0;font-size:clamp(56px,8vw,96px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--brand);margin-bottom:10px;font-variant-numeric:tabular-nums}
 
 /* Ilustrasi alur kerja */
-.flow{position:relative}
-.flow-line{position:absolute;left:12.5%;right:12.5%;top:22px;width:75%;height:40px;overflow:visible}
-.flow-line path{fill:none;stroke:var(--brand);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0;vector-effect:non-scaling-stroke;opacity:.5}
-.motion .flow-line path{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.6,.1,.2,1) .2s}
-.motion .flow.is-in .flow-line path{stroke-dashoffset:0}
-.flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative}
-.flow li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
-.flow-node{position:relative;display:grid;place-items:center;width:84px;height:84px;border-radius:24px;background:#fff;border:1px solid var(--brand-line);color:var(--brand);box-shadow:var(--shadow-lg);margin-bottom:8px}
+.flow{--flow-t:10s;--flow-wait:1.3s}
+.flow ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.flow li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+.flow-node{position:relative;display:block;flex:0 0 auto;width:84px;height:84px;border-radius:24px;background:#fff;border:1px solid var(--brand-line);color:var(--brand);box-shadow:var(--shadow-lg)}
+.flow-node::before{content:"";position:absolute;inset:-1px;border-radius:inherit;background:var(--brand-soft);border:1px solid var(--brand);opacity:0}
+.flow-ic{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;border-radius:23px}
 .flow-num{position:absolute;top:-8px;right:-8px;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13px;font-weight:600}
+.flow-text{display:grid;gap:10px;justify-items:center}
 .flow h3{font-size:19px}
 .flow p{color:var(--ink-3);font-size:15.5px;max-width:30ch}
-.motion .flow li{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i) * .25s + .2s)}
+/* Garis dari tepi ikon ini ke ikon berikutnya: jalur pucat + isian maroon + titik yang berjalan. */
+.flow-link{--x0:0;--y0:1;--rx:-100%;--ry:0;position:absolute;top:41px;left:calc(50% + 54px);width:calc(100% - 84px);height:2px;border-radius:2px;background:var(--brand-line)}
+.flow-fill,.flow-run{position:absolute;inset:0;border-radius:inherit}
+.flow-fill{background:var(--brand);transform-origin:0 0}
+.flow-run{opacity:0}
+.flow-run::after{content:"";position:absolute;right:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.motion .flow li{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * .22s + .15s)}
 .motion .flow.is-in li{opacity:1;transform:none}
+/* Satu putaran 10 detik; langkah ke-n mulai di 24% x n. "both" menjaga keadaan awal selama jeda. */
+.motion .flow.is-in :is(.flow-node,.flow-run,.fi-l1,.fi-l2,.fi-l3,.fi-plane,.fi-w1,.fi-w2,.fi-check){animation:var(--flow-t) linear calc(var(--flow-wait) + var(--i) * var(--flow-t) * .24) infinite both}
+.motion .flow.is-in .flow-node::before{animation:flow-glow var(--flow-t) linear calc(var(--flow-wait) + var(--i) * var(--flow-t) * .24) infinite both}
+.motion .flow.is-in .flow-node{animation-name:flow-lift}
+.motion .flow.is-in .flow-run{animation-name:flow-run}
+.motion .flow.is-in .fi-l1{animation-name:fi-l1}
+.motion .flow.is-in .fi-l2{animation-name:fi-l2}
+.motion .flow.is-in .fi-l3{animation-name:fi-l3}
+.motion .flow.is-in .fi-plane{animation-name:fi-plane}
+.motion .flow.is-in .fi-w1{animation-name:fi-w1}
+.motion .flow.is-in .fi-w2{animation-name:fi-w2}
+.motion .flow.is-in .fi-check{animation-name:fi-check}
+.motion .flow.is-in .flow-fill{animation:flow-fill-1 var(--flow-t) linear var(--flow-wait) infinite both}
+.motion .flow.is-in li:nth-child(2) .flow-fill{animation-name:flow-fill-2}
+.motion .flow.is-in li:nth-child(3) .flow-fill{animation-name:flow-fill-3}
+.fp-panel:is([data-state=next],[data-state=past]) .flow *,.fp-panel:is([data-state=next],[data-state=past]) .flow-node::before{animation-play-state:paused!important}
+.fi-l1,.fi-l2,.fi-l3,.fi-check{stroke-dasharray:1 2}
+@keyframes flow-lift{0%,24%,100%{transform:none;animation-timing-function:cubic-bezier(.16,1,.3,1)}5%,16%{transform:translateY(-4px);animation-timing-function:cubic-bezier(.4,0,.2,1)}}
+@keyframes flow-glow{0%,24%,100%{opacity:0}4%,16%{opacity:1}}
+@keyframes flow-run{0%,16%{opacity:0;transform:translate(var(--rx),var(--ry));animation-timing-function:cubic-bezier(.65,0,.35,1)}17%{opacity:1}23%{opacity:1}24%,100%{opacity:0;transform:none}}
+@keyframes flow-fill-1{0%,16%{opacity:1;transform:scale(var(--x0),var(--y0));animation-timing-function:cubic-bezier(.65,0,.35,1)}24%,94%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+@keyframes flow-fill-2{0%,40%{opacity:1;transform:scale(var(--x0),var(--y0));animation-timing-function:cubic-bezier(.65,0,.35,1)}48%,94%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+@keyframes flow-fill-3{0%,64%{opacity:1;transform:scale(var(--x0),var(--y0));animation-timing-function:cubic-bezier(.65,0,.35,1)}72%,94%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}
+@keyframes fi-l1{0%{stroke-dashoffset:0;opacity:1}1%{stroke-dashoffset:0;opacity:0}1.1%,2%{stroke-dashoffset:1.1;opacity:1}5%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes fi-l2{0%{stroke-dashoffset:0;opacity:1}1%{stroke-dashoffset:0;opacity:0}1.1%,5%{stroke-dashoffset:1.1;opacity:1}10%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes fi-l3{0%{stroke-dashoffset:0;opacity:1}1%{stroke-dashoffset:0;opacity:0}1.1%,10%{stroke-dashoffset:1.1;opacity:1}15%,100%{stroke-dashoffset:0;opacity:1}}
+@keyframes fi-plane{0%,5%{transform:none;animation-timing-function:ease-out}10%{transform:translate(-5px,5px);animation-timing-function:cubic-bezier(.6,0,.9,.4)}16%{transform:translate(58px,-58px);opacity:1}16.1%{transform:translate(58px,-58px);opacity:0}16.2%{transform:translate(-58px,58px);opacity:0}16.3%{transform:translate(-58px,58px);opacity:1;animation-timing-function:cubic-bezier(.16,1,.3,1)}25%,100%{transform:none;opacity:1}}
+@keyframes fi-w1{0%,8%,16%,100%{opacity:1}2%,10%{opacity:.15}5%,13%{opacity:1}}
+@keyframes fi-w2{0%,16%,100%{opacity:1}2%,5%{opacity:.15}8%{opacity:1}10%,13%{opacity:.15}}
+@keyframes fi-check{0%{stroke-dashoffset:0;opacity:1}1%{stroke-dashoffset:0;opacity:0}1.1%,4%{stroke-dashoffset:1.1;opacity:1;animation-timing-function:cubic-bezier(.16,1,.3,1)}11%,100%{stroke-dashoffset:0;opacity:1}}
 
 /* Mikro-interaksi */
 .btn svg{transition:transform .2s cubic-bezier(.2,.7,.2,1)}
@@ -474,8 +512,13 @@ a.card:hover .icon-badge{background:var(--brand);color:#fff}
   .float-b{right:8px;top:-18px}
 }
 @media (max-width:700px){
-  .flow ol{grid-template-columns:1fr;gap:28px}
-  .flow-line{display:none}
+  .flow ol{grid-template-columns:1fr;gap:32px}
+  .flow li{flex-direction:row;align-items:flex-start;text-align:left;gap:20px}
+  .flow-node{width:68px;height:68px;border-radius:20px}
+  .flow-ic{border-radius:19px}
+  .flow-text{justify-items:start;gap:6px;padding-top:4px}
+  .flow-link{--x0:1;--y0:0;--rx:0;--ry:-100%;top:78px;left:33px;width:2px;height:auto;bottom:-22px}
+  .flow-run::after{right:-3px;top:auto;bottom:-4px}
   .float-card{display:none}
   .logos .marquee-track li{width:110px}
   .media-chip{font-size:14px;padding:10px 14px}

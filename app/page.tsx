@@ -4,7 +4,7 @@ import JsonLd from "./components/JsonLd";
 import AppDemo from "./components/demo/AppDemo";
 import HowItWorks from "./components/HowItWorks";
 import FareBoard, { type Banner } from "./components/FareBoard";
-import { ArrowRight, ArrowUpRight, Check, Eye, FileText, Receipt, ServiceIcon, Target, WhatsApp } from "./components/Icons";
+import { ArrowRight, ArrowUpRight, Check, Eye, FileText, Receipt, ServiceIcon, Target, Users, WhatsApp } from "./components/Icons";
 import { HOME_FAQ, SEO, SITE_URL, WA_URL, faqLd, pageMetadata } from "./lib/seo";
 import { SERVICE_LINKS } from "./lib/nav";
 import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "./lib/media";
@@ -163,12 +163,13 @@ export default async function Home() {
     <section className="section section-tint" aria-labelledby="sektor-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
-          <h2 id="sektor-title" className="section-title">Untuk perusahaan dan instansi pemerintah</h2>
-          <p>Pendekatan kami menyesuaikan karakter organisasi, kebutuhan komunikasi, dan tata kelola masing-masing sektor.</p>
+          <h2 id="sektor-title" className="section-title">Untuk perusahaan, instansi pemerintah, dan agensi</h2>
+          <p>Pendekatan kami menyesuaikan karakter organisasi, kebutuhan komunikasi, dan cara kerja masing-masing.</p>
         </div>
-        <div className="cards cards-2 stagger" data-reveal>
+        <div className="cards cards-3 cards-sector stagger" data-reveal>
           <Link className="card card-feature" href="/industries/corporate"><span className="icon-badge"><ServiceIcon href="/industries/corporate" /></span><h3>Perusahaan, Brand & BUMN</h3><p>Strategi reputasi, publikasi media, media monitoring, dan SEO untuk perusahaan yang ingin lebih dikenal dan dipercaya.</p><span className="card-link">Jasa PR perusahaan <ArrowRight size={16} aria-hidden="true" /></span></Link>
           <Link className="card card-feature" href="/industries/government"><span className="icon-badge"><ServiceIcon href="/industries/government" /></span><h3>Instansi Pemerintah</h3><p>Komunikasi publik, sosialisasi program, pemantauan isu, dan laporan untuk kementerian, lembaga, dan pemerintah daerah.</p><span className="card-link">Jasa komunikasi publik <ArrowRight size={16} aria-hidden="true" /></span></Link>
+          <Link className="card card-feature" href="/products/corepr"><span className="icon-badge"><Users size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>Agensi PR & Konsultan</h3><p>Kelola banyak klien di aplikasi CorePR: pesan media, pantau berita tiap klien, dan kirim laporan PDF dengan logo dan warna agensi Anda.</p><span className="card-link">CorePR untuk agensi <ArrowRight size={16} aria-hidden="true" /></span></Link>
         </div>
       </div>
     </section>
