@@ -9,6 +9,8 @@ import { HOME_FAQ, SEO, SITE_URL, WA_URL, faqLd, pageMetadata } from "./lib/seo"
 import { SERVICE_LINKS } from "./lib/nav";
 import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "./lib/media";
 import { StatsBand, ProofSection, CoverageSection, TeamSection, LatestInsights } from "./components/ProofSections";
+import { MediaShelf } from "./components/MediaCatalog";
+import { getCatalog } from "./lib/catalog";
 import FreeCheck from "./components/FreeCheck";
 import FullPage, { type FullPagePanel } from "./components/FullPage";
 import { SiteFooter } from "./components/SiteLayout";
@@ -35,7 +37,8 @@ const PRINCIPLES = [
 ];
 
 export default async function Home() {
-  const bannerResponse = await fetch("https://apps.brandcore.id/api/public/website-banner", { next: { revalidate: 600 } }).catch(() => null);
+  const [bannerResponse, catalog] = await Promise.all([fetch("https://apps.brandcore.id/api/public/website-banner", { next: { revalidate: 600 } }).catch(() => null), getCatalog()]);
+  const topMedia = catalog.filter(m => m.pr != null && m.adv != null).slice(0, 6);
   const bannerPayload = bannerResponse?.ok ? await bannerResponse.json().catch(() => null) : null;
   const bannerEnabled = bannerResponse?.ok ? !!bannerPayload?.banner : true;
   const banner: Banner | null = bannerEnabled ? (bannerPayload?.banner || FALLBACK_BANNER) : null;
@@ -91,8 +94,20 @@ export default async function Home() {
       </div>
     </section>
     </> },
-    { id: "alur", label: "Alur kerja", tone: "tint", content: <>
-    <section className="section section-tint" aria-labelledby="alur-title">
+    { id: "katalog", label: "Katalog media", tone: "tint", content: topMedia.length > 0 && <>
+    <section className="section section-tint" aria-labelledby="katalog-title">
+      <div className="shell">
+        <div className="section-head center" data-reveal>
+          <h2 id="katalog-title" className="section-title">Pilih media, bandingkan, lalu beli</h2>
+          <p>Harga yang tampil adalah harga sebenarnya. Pesanan dilanjutkan di CorePR.</p>
+        </div>
+        <MediaShelf media={topMedia} />
+        <p className="mk-all"><Link className="btn btn-secondary" href="/katalog-media">Lihat semua {catalog.length.toLocaleString("id-ID")} media <ArrowRight size={17} aria-hidden="true" /></Link></p>
+      </div>
+    </section>
+    </> },
+    { id: "alur", label: "Alur kerja", tone: "plain", content: <>
+    <section className="section" aria-labelledby="alur-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
           <h2 id="alur-title" className="section-title">Dari naskah sampai laporan, dalam satu alur</h2>

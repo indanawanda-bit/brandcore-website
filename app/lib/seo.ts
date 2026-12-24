@@ -56,6 +56,18 @@ export const SEO: Record<string, PageSeo> = {
       { q: "Apakah ada paket hemat?", a: "Ada. Paket promo publikasi di 100+ media saat ini Rp2.000.000. Ketentuan promo dikonfirmasi saat pemesanan." }
     ]
   },
+  "katalog-media": {
+    title: "Katalog Media Online: Harga Press Release & Advertorial",
+    description: "Daftar media online lengkap dengan Traffic, DA/DR, serta harga Press Release dan Advertorial. Pilih media sendiri, bandingkan, lalu pesan langsung lewat CorePR.",
+    keyword: "harga press release media online",
+    name: "Katalog Media",
+    faq: [
+      { q: "Apa beda Press Release dan Advertorial?", a: "Press Release adalah berita yang tayang sesuai kebijakan redaksi. Advertorial adalah artikel promosi berbayar dengan fasilitas lebih, misalnya backlink atau pilihan jadwal tayang, tergantung medianya. Fasilitas tiap media bisa dilihat di tombol Detail." },
+      { q: "Bagaimana cara memesan?", a: "Klik Beli, pilih layanan, lalu masuk atau daftar akun CorePR. Media pilihan Anda langsung ada di Keranjang, dan Anda bisa menambah media lain sebelum membayar." },
+      { q: "Cara bayarnya apa saja?", a: "Di Keranjang CorePR Anda bisa membayar dengan transfer BCA, QRIS, atau saldo Kredit Layanan." },
+      { q: "Apakah harga di sini sama dengan di CorePR?", a: "Ya. Daftar ini diambil langsung dari CorePR dan diperbarui otomatis. Harga yang berlaku adalah harga yang tampil di Keranjang saat Anda membuat pesanan." }
+    ]
+  },
   services: {
     title: "Layanan Agency PR: Press Release, Media, SEO & Reputasi",
     description: "Semua layanan BrandCore dalam satu halaman: jasa press release, distribusi media, konsultan PR, media monitoring, SEO, kampanye digital, dan manajemen reputasi.",

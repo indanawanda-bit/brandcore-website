@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "./lib/seo";
 
 const PATHS: [string, number][] = [
-  ["", 1], ["jasa-press-release", 0.95], ["jasa-distribusi-media", 0.95], ["services", 0.85], ["products/corepr", 0.85],
+  ["", 1], ["jasa-press-release", 0.95], ["jasa-distribusi-media", 0.95], ["katalog-media", 0.9], ["services", 0.85], ["products/corepr", 0.85],
   ["services/seo", 0.8], ["services/pr-consulting", 0.8], ["services/media-intelligence", 0.8], ["services/reputation-management", 0.8],
   ["services/digital-campaign", 0.75], ["services/digital-intelligence", 0.7], ["industries/corporate", 0.75], ["industries/government", 0.75],
   ["about", 0.6], ["portfolio", 0.6], ["insights", 0.7], ["contact", 0.6],
