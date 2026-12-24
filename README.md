@@ -27,3 +27,15 @@ npm run dev
 6. Confirm hosting plan permits commercial use.
 
 The contact form is intentionally not connected yet; it does not collect or transmit visitor data.
+
+## Materi sales (`/materi-sales`)
+Halaman berpassword untuk tim, tidak ditautkan dari menu dan tidak masuk mesin pencari.
+
+- Berkas disimpan di Vercel Blob **privat** (terhubung ke project ini), bukan di repo karena repo ini publik.
+- Daftar berkas dan versinya: `app/lib/sales-materials.ts`.
+- Environment variable di Vercel: `MATERI_SALES_PASSWORD` (password halaman) dan `MATERI_SALES_SECRET` (kunci cookie). Mengganti password lalu deploy ulang akan mengeluarkan semua orang yang sedang masuk.
+
+Mengganti versi berkas:
+1. Unggah berkas baru ke Blob dengan nama versi baru, misalnya `deck/CorePR-Deck-Sales-v10.pdf`.
+2. Ubah `pathname`, `version`, `updated`, dan `bytes` di `app/lib/sales-materials.ts`, lalu deploy.
+3. Setelah tayang, hapus berkas versi lama dari Blob.

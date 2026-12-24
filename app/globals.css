@@ -1368,3 +1368,53 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
 @keyframes ss-in-l{from{transform:translate(-55%,-40px) rotate(-7deg) scale(.8);opacity:.2}}
 @keyframes ss-out-l{to{transform:translate(-45%,50px) rotate(-6deg) scale(.8);opacity:.2}}
 @keyframes ss-out-r{to{transform:translate(45%,50px) rotate(6deg) scale(.8);opacity:.2}}
+
+/* ---------- Materi sales (halaman berpassword) ---------- */
+.ms-gate{display:grid;place-items:center;min-height:min(680px,calc(100vh - 76px));padding:48px 24px;background:radial-gradient(900px 420px at 90% -20%,var(--brand-soft),transparent 60%),var(--bg-tint)}
+.ms-login{width:min(440px,100%)}
+.ms-login h1{font-size:28px;margin-bottom:4px}
+.ms-login .btn{width:100%}
+.ms-password{position:relative}
+.ms-password input{padding-right:118px}
+.ms-password button{position:absolute;right:4px;top:4px;bottom:4px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:var(--brand);font-weight:600;font-size:14px;cursor:pointer}
+.ms-password button:hover{background:var(--brand-soft)}
+.ms-error{margin-top:6px;font-size:15px;color:#b3261e}
+.ms-hero .shell{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.ms-section{padding:clamp(44px,5vw,72px) 0}
+.ms-videos{display:grid;grid-template-columns:minmax(0,3.16fr) minmax(0,1fr);gap:32px;margin-top:28px}
+.ms-video video{display:block;width:100%;background:#f3ecec;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover}
+.ms-wide video{aspect-ratio:16/9}
+.ms-tall video{aspect-ratio:9/16}
+.ms-video h3,.ms-doc h3{font-size:21px}
+.ms-video h3{margin-top:18px}
+.ms-video p,.ms-doc p{margin-top:6px;font-size:16px;color:var(--ink-3);max-width:62ch}
+.ms-video .ms-meta,.ms-doc .ms-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:14px;color:var(--ink-2)}
+.ms-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ms-actions .btn{white-space:nowrap}
+.ms-actions .btn small{font-size:13px;font-weight:500;opacity:.8}
+.ms-docs{list-style:none;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.ms-doc{display:grid;grid-template-columns:176px minmax(0,1fr) 256px;gap:28px;align-items:center;padding:26px 28px}
+.ms-doc+.ms-doc{border-top:1px solid var(--line)}
+.ms-cover{display:grid;place-items:center;height:124px;background:var(--bg-tint);border-radius:10px;overflow:hidden}
+.ms-cover img{width:auto;max-width:100%;border:1px solid var(--line);border-radius:4px}
+.ms-cover-wide img{width:156px}
+.ms-cover-tall{align-items:start;padding-top:12px}
+.ms-cover-tall img{width:108px}
+.ms-doc .ms-actions{flex-direction:column;align-items:stretch;margin-top:0}
+.ms-doc .textlink{justify-content:center;padding:6px 0;font-size:15px}
+@media (max-width:1000px){
+  .ms-videos{grid-template-columns:1fr;gap:44px}
+  .ms-tall video{max-width:320px}
+  .ms-doc{grid-template-columns:140px minmax(0,1fr)}
+  .ms-cover-wide img{width:124px}
+  .ms-doc .ms-actions{grid-column:2;flex-direction:row;align-items:center}
+}
+@media (max-width:640px){
+  .ms-hero .shell{flex-direction:column;align-items:flex-start}
+  .ms-doc{grid-template-columns:1fr;gap:18px;padding:20px}
+  .ms-cover{height:150px}
+  .ms-cover-wide img{width:204px}
+  .ms-cover-tall img{width:140px}
+  .ms-doc .ms-actions{grid-column:1;flex-direction:column;align-items:stretch}
+  .ms-video .ms-actions .btn{width:100%}
+}
