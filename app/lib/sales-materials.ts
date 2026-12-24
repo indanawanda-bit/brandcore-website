@@ -63,12 +63,12 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Ringkasan 1 halaman",
         description: "Fitur, harga paket, dan biaya media dalam satu halaman. Versi gambar enak dikirim lewat WhatsApp.",
-        version: "v1", updated: "2026-12-24", pages: "1 halaman", coverShape: "tall",
-        cover: { id: "sampul-ringkasan", label: "sampul", pathname: "sampul/ringkasan-v1.jpg", bytes: 0 },
+        version: "v2", updated: "2026-12-24", pages: "1 halaman", coverShape: "tall",
+        cover: { id: "sampul-ringkasan", label: "sampul", pathname: "sampul/ringkasan-v2.jpg", bytes: 0 },
         preview: "ringkasan-pdf",
         files: [
-          { id: "ringkasan-pdf", label: "PDF", pathname: "ringkas/Ringkasan-CorePR-v1.pdf", bytes: 36731 },
-          { id: "ringkasan-jpg", label: "gambar", pathname: "ringkas/Ringkasan-CorePR-v1.jpg", bytes: 320637 }
+          { id: "ringkasan-pdf", label: "PDF", pathname: "ringkas/Ringkasan-CorePR-v2.pdf", bytes: 36813 },
+          { id: "ringkasan-jpg", label: "gambar", pathname: "ringkas/Ringkasan-CorePR-v2.jpg", bytes: 322692 }
         ]
       },
       {
@@ -88,22 +88,22 @@ export const SALES_GROUPS: SalesGroup[] = [
     docs: [
       {
         title: "Media Tier 1 dan Tier 2",
-        description: "Harga Press Release di 54 media, beserta Traffic dan DA.",
-        version: "v1", updated: "2026-12-24", pages: "2 halaman", coverShape: "tall",
-        cover: { id: "sampul-tier", label: "sampul", pathname: "sampul/tier-v1.jpg", bytes: 0 },
+        description: "Harga Press Release di 54 media, beserta Traffic dan DA. Belum termasuk PPN.",
+        version: "v2", updated: "2026-12-24", pages: "2 halaman", coverShape: "tall",
+        cover: { id: "sampul-tier", label: "sampul", pathname: "sampul/tier-v2.jpg", bytes: 0 },
         preview: "tier-pdf",
         files: [
-          { id: "tier-pdf", label: "PDF", pathname: "harga/Daftar-Media-Tier-1-dan-2-v1.pdf", bytes: 34374 },
-          { id: "tier-xlsx", label: "Excel", pathname: "harga/Daftar-Media-Tier-1-dan-2-v1.xlsx", bytes: 17220 }
+          { id: "tier-pdf", label: "PDF", pathname: "harga/Daftar-Media-Tier-1-dan-2-v2.pdf", bytes: 34546 },
+          { id: "tier-xlsx", label: "Excel", pathname: "harga/Daftar-Media-Tier-1-dan-2-v2.xlsx", bytes: 17224 }
         ]
       },
       {
         title: "Homeless Media",
-        description: "Harga setiap layanan di 440 akun. Bisa disaring menurut wilayah dan jumlah followers.",
-        version: "v1", updated: "2026-12-24", pages: "440 akun", coverShape: "wide",
+        description: "Harga setiap layanan di 440 akun, belum termasuk PPN. Bisa disaring menurut wilayah dan jumlah followers.",
+        version: "v2", updated: "2026-12-24", pages: "440 akun", coverShape: "wide",
         cover: { id: "sampul-homeless", label: "sampul", pathname: "sampul/homeless-v1.jpg", bytes: 0 },
         files: [
-          { id: "homeless-xlsx", label: "Excel", pathname: "harga/Daftar-Harga-Homeless-Media-v1.xlsx", bytes: 66324 }
+          { id: "homeless-xlsx", label: "Excel", pathname: "harga/Daftar-Harga-Homeless-Media-v2.xlsx", bytes: 66340 }
         ]
       }
     ]
@@ -134,21 +134,21 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Contoh penawaran",
         description: "Bentuk penawaran harga dari CorePR, dengan klien fiktif.",
-        version: "v1", updated: "2026-12-24", pages: "1 halaman", coverShape: "tall",
-        cover: { id: "sampul-penawaran", label: "sampul", pathname: "sampul/penawaran-v1.jpg", bytes: 0 },
+        version: "v2", updated: "2026-12-24", pages: "1 halaman", coverShape: "tall",
+        cover: { id: "sampul-penawaran", label: "sampul", pathname: "sampul/penawaran-v2.jpg", bytes: 0 },
         preview: "penawaran-pdf",
         files: [
-          { id: "penawaran-pdf", label: "PDF", pathname: "contoh/Contoh-Penawaran-v1.pdf", bytes: 59835 }
+          { id: "penawaran-pdf", label: "PDF", pathname: "contoh/Contoh-Penawaran-v2.pdf", bytes: 59650 }
         ]
       },
       {
         title: "Contoh invoice",
         description: "Bentuk tagihan dari CorePR. Klien dan nomor rekeningnya bukan data asli.",
-        version: "v1", updated: "2026-12-24", pages: "1 halaman", coverShape: "tall",
-        cover: { id: "sampul-invoice", label: "sampul", pathname: "sampul/invoice-v1.jpg", bytes: 0 },
+        version: "v2", updated: "2026-12-24", pages: "1 halaman", coverShape: "tall",
+        cover: { id: "sampul-invoice", label: "sampul", pathname: "sampul/invoice-v2.jpg", bytes: 0 },
         preview: "invoice-pdf",
         files: [
-          { id: "invoice-pdf", label: "PDF", pathname: "contoh/Contoh-Invoice-v1.pdf", bytes: 136227 }
+          { id: "invoice-pdf", label: "PDF", pathname: "contoh/Contoh-Invoice-v2.pdf", bytes: 136465 }
         ]
       }
     ]
@@ -193,34 +193,34 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Panduan presentasi",
         description: "Kalimat siap ucap per slide, pembagian waktu, dan jawaban untuk pertanyaan calon klien.",
-        version: "v1", updated: "2026-12-24", pages: "12 halaman", internal: true, coverShape: "tall",
+        version: "v2", updated: "2026-12-24", pages: "12 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-panduan", label: "sampul", pathname: "sampul/panduan-v1.jpg", bytes: 0 },
         preview: "panduan-pdf",
         files: [
-          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v1.pdf", bytes: 1032562 },
-          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v1.docx", bytes: 1360876 }
+          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v2.pdf", bytes: 997034 },
+          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v2.docx", bytes: 568294 }
         ]
       },
       {
         title: "Skrip chat WhatsApp",
-        description: "18 pesan siap salin, dari membuka obrolan sampai follow-up.",
-        version: "v1", updated: "2026-12-24", pages: "4 halaman", internal: true, coverShape: "tall",
-        cover: { id: "sampul-whatsapp", label: "sampul", pathname: "sampul/whatsapp-v1.jpg", bytes: 0 },
+        description: "19 pesan siap salin, dari membuka obrolan sampai follow-up.",
+        version: "v2", updated: "2026-12-24", pages: "4 halaman", internal: true, coverShape: "tall",
+        cover: { id: "sampul-whatsapp", label: "sampul", pathname: "sampul/whatsapp-v2.jpg", bytes: 0 },
         preview: "whatsapp-pdf",
         files: [
-          { id: "whatsapp-docx", label: "Word", pathname: "panduan/Skrip-WhatsApp-v1.docx", bytes: 48548 },
-          { id: "whatsapp-pdf", label: "PDF", pathname: "panduan/Skrip-WhatsApp-v1.pdf", bytes: 52970 }
+          { id: "whatsapp-docx", label: "Word", pathname: "panduan/Skrip-WhatsApp-v2.docx", bytes: 48656 },
+          { id: "whatsapp-pdf", label: "PDF", pathname: "panduan/Skrip-WhatsApp-v2.pdf", bytes: 53951 }
         ]
       },
       {
         title: "Tanya jawab klien",
-        description: "20 jawaban siap pakai. Jawaban soal PPN, termin, dan kontrak masih menunggu keputusan.",
-        version: "v1", updated: "2026-12-24", pages: "4 halaman", internal: true, coverShape: "tall",
-        cover: { id: "sampul-tanya", label: "sampul", pathname: "sampul/tanya-v1.jpg", bytes: 0 },
+        description: "23 jawaban siap pakai, termasuk soal PPN, termin, dan kontrak.",
+        version: "v2", updated: "2026-12-24", pages: "3 halaman", internal: true, coverShape: "tall",
+        cover: { id: "sampul-tanya", label: "sampul", pathname: "sampul/tanya-v2.jpg", bytes: 0 },
         preview: "tanya-pdf",
         files: [
-          { id: "tanya-pdf", label: "PDF", pathname: "panduan/Tanya-Jawab-Klien-v1.pdf", bytes: 174807 },
-          { id: "tanya-docx", label: "Word", pathname: "panduan/Tanya-Jawab-Klien-v1.docx", bytes: 48742 }
+          { id: "tanya-pdf", label: "PDF", pathname: "panduan/Tanya-Jawab-Klien-v2.pdf", bytes: 55168 },
+          { id: "tanya-docx", label: "Word", pathname: "panduan/Tanya-Jawab-Klien-v2.docx", bytes: 48646 }
         ]
       },
       {
