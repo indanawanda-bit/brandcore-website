@@ -36,16 +36,16 @@ import Closing from "../components/Closing";
 import PageStory from "../components/PageStory";
 import { ArticleFace, ChatFace, CoverFace, DeliveryFace, ReportFace, ReviewFace, Split, WallFace } from "../components/StoryFaces";
 
-/** Bagian yang disinggahi benda cerita di tiap halaman: nomor bagian, sisi, dan bentuknya (lihat PageStory). */
+/** Bagian yang disinggahi benda cerita di tiap halaman: nomor bagian, sisi, dan bentuknya (lihat PageStory). Benda turun lurus di kanan dulu, lalu pindah ke kiri satu kali, dan berakhir di tengah. */
 type Visit = { side: "left" | "right"; face: React.ReactNode };
-const SERVICE_VISITS: Record<number, Visit> = { 0: { side: "left", face: <ReviewFace /> }, 2: { side: "right", face: <ReportFace /> } };
+const SERVICE_VISITS: Record<number, Visit> = { 0: { side: "right", face: <ReviewFace /> }, 2: { side: "left", face: <ReportFace /> } };
 const VISITS: Record<string, Record<number, Visit>> = {
- "about": { 0: { side: "left", face: <ArticleFace /> }, 2: { side: "right", face: <ReportFace /> } },
- "portfolio": { 0: { side: "left", face: <ReviewFace /> } },
- "jasa-press-release": { 1: { side: "left", face: <ReviewFace /> }, 4: { side: "right", face: <ReportFace /> } },
- "jasa-distribusi-media": { 1: { side: "left", face: <WallFace /> }, 4: { side: "right", face: <DeliveryFace /> } },
- "industries/corporate": { 0: { side: "left", face: <ArticleFace /> }, 1: { side: "right", face: <ReportFace /> } },
- "industries/government": { 0: { side: "left", face: <ArticleFace /> }, 1: { side: "right", face: <ReportFace /> } }
+ "about": { 0: { side: "right", face: <ArticleFace /> }, 2: { side: "left", face: <ReportFace /> } },
+ "portfolio": { 0: { side: "right", face: <ReviewFace /> } },
+ "jasa-press-release": { 1: { side: "right", face: <ReviewFace /> }, 4: { side: "left", face: <ReportFace /> } },
+ "jasa-distribusi-media": { 1: { side: "right", face: <WallFace /> }, 4: { side: "left", face: <DeliveryFace /> } },
+ "industries/corporate": { 0: { side: "right", face: <ArticleFace /> }, 1: { side: "left", face: <ReportFace /> } },
+ "industries/government": { 0: { side: "right", face: <ArticleFace /> }, 1: { side: "left", face: <ReportFace /> } }
 };
 
 const pages: Record<string,PageContent> = {
@@ -158,9 +158,9 @@ function ServicesHub() {
  const support = SERVICE_LINKS.slice(2).map(x => ({ ...x, desc: desc(x.href, x.desc) }));
  const sectors = SECTOR_LINKS.map(x => ({ ...x, desc: desc(x.href, "") }));
  return <div className="hub">
-  <section><Split side="left" actor={<ArticleFace />}><h2 className="section-title"><Write text="Layanan utama" /></h2><ServiceCards rows items={main} /></Split></section>
+  <section><Split side="right" actor={<ArticleFace />}><h2 className="section-title"><Write text="Layanan utama" /></h2><ServiceCards rows items={main} /></Split></section>
   <section><h2 className="section-title"><Write text="Layanan pendukung" /></h2><ServiceCards items={support} /></section>
-  <section><Split side="right" actor={<CoverFace />}><h2 className="section-title"><Write text="Per sektor" /></h2><ServiceCards rows items={sectors} /></Split></section>
+  <section><Split side="left" actor={<CoverFace />}><h2 className="section-title"><Write text="Per sektor" /></h2><ServiceCards rows items={sectors} /></Split></section>
  </div>;
 }
 

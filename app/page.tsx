@@ -52,6 +52,10 @@ export default async function Home() {
   const main = [SERVICE_LINKS[0], SERVICE_LINKS[1], { href: "/products/corepr", label: "Aplikasi CorePR", desc: "Pesan media & buat laporan PR sendiri" }];
   const support = SERVICE_LINKS.slice(2);
 
+  /* Jalur benda cerita mengalir seperti gelombang: kanan, tengah, kiri, tengah, kanan. Dua bab berurutan
+     tidak pernah melompat dari sisi ke sisi; selalu lewat tengah atau tetap di tempat.
+     beranda R, layanan C, katalog C, alur L, prinsip L, harga C, media R, klien R, liputan C, sektor L,
+     tim C, rekomendasi R, insight C, faq C, kontak C. */
   const panels: FullPagePanel[] = [
     { id: "beranda", label: "Beranda", chapter: "Kabar Anda", tone: "hero", content: <>
     <NewsTicker items={TICKER_ITEMS} />
@@ -83,7 +87,7 @@ export default async function Home() {
     </> },
     { id: "layanan", label: "Layanan", chapter: "Susun cerita", tone: "plain", content: <>
     <section className="section" aria-labelledby="layanan-title">
-      <div className="shell"><Split side="left" className="ss-wide" actor={<AppDemo script="pressRelease" caption="Ilustrasi CorePR dengan data contoh." />}>
+      <div className="shell"><Split side="center" className="ss-services" actor={<AppDemo script="pressRelease" caption="Ilustrasi CorePR dengan data contoh." />}>
         <div className="section-head center" data-reveal>
           <h2 id="layanan-title" className="section-title"><Write text="Satu tim untuk publikasi, reputasi, dan visibilitas" /></h2>
           <p>Pilih layanan yang Anda butuhkan sekarang. Semuanya saling terhubung, jadi mudah dikembangkan menjadi program PR yang utuh.</p>
@@ -102,7 +106,7 @@ export default async function Home() {
       </div>
     </section>
     </> },
-    { id: "katalog", label: "Katalog media", chapter: "Pilih media", tone: "tint", content: topMedia.length > 0 && <>
+    { id: "katalog", label: "Katalog media", chapter: "Pilih media", fall: true, tone: "tint", content: topMedia.length > 0 && <>
     <section className="section section-tint" aria-labelledby="katalog-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
@@ -181,10 +185,10 @@ export default async function Home() {
     { id: "tim", label: "Tim", chapter: "Tim di baliknya", tone: "plain", content: <TeamSection actor={<ReviewFace />} /> },
     { id: "rekomendasi", label: "Rekomendasi gratis", chapter: "Rekomendasi gratis", tone: "plain", content: <FreeCheck /> },
     { id: "insight", label: "Insight", chapter: "Bahan bacaan", tone: "plain", content: <LatestInsights /> },
-    { id: "faq", label: "FAQ", chapter: "Tanya jawab", tone: "tint", content: <>
+    { id: "faq", label: "FAQ", chapter: "Tanya jawab", fall: true, tone: "tint", content: <>
     <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" aside={<ChatFace />} /></div></section>
     </> },
-    { id: "kontak", label: "Kontak", chapter: "Mulai cerita Anda", tone: "plain", content: <>
+    { id: "kontak", label: "Kontak", chapter: "Mulai cerita Anda", fall: true, tone: "plain", content: <>
     <Closing title="Ada kabar yang ingin diketahui publik?" text="Ceritakan kebutuhan Anda. Konsultasi awal gratis, biasanya kami balas di hari kerja yang sama." href={WA_CONSULT} />
     <SiteFooter />
     </> },

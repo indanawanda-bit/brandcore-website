@@ -26,7 +26,7 @@ export function StatsBand() {
 /** Testimoni dan studi kasus (tampil bila salah satunya diisi). */
 export function ProofSection({ actor }: { actor?: ReactNode }) {
   if (!TESTIMONIALS.length && !CASE_STUDIES.length) return null;
-  return <section className="section" aria-labelledby="bukti-title"><div className="shell"><Split actor={actor} side="left">
+  return <section className="section" aria-labelledby="bukti-title"><div className="shell"><Split actor={actor} side="right">
     <div className="section-head center" data-reveal><h2 id="bukti-title" className="section-title"><Write text="Apa kata klien kami" /></h2><p>Hasil kerja bersama organisasi yang mengizinkan namanya ditampilkan.</p></div>
     {TESTIMONIALS.length > 0 && <div className="testimonials stagger" data-reveal>{TESTIMONIALS.map(t => <figure className="testimonial" key={t.name}>
       <Quote className="testimonial-mark" size={28} aria-hidden="true" />
@@ -50,7 +50,7 @@ export function ProofSection({ actor }: { actor?: ReactNode }) {
 /** Contoh liputan klien yang sudah tayang (tampil bila COVERAGE diisi). */
 export function CoverageSection({ actor }: { actor?: ReactNode }) {
   if (!COVERAGE.length) return null;
-  return <section className="section section-tint" aria-labelledby="liputan-title"><div className="shell"><Split actor={actor} side="right">
+  return <section className="section section-tint" aria-labelledby="liputan-title"><div className="shell"><Split actor={actor} side="center">
     <div className="section-head center" data-reveal><h2 id="liputan-title" className="section-title"><Write text="Liputan klien yang sudah tayang" /></h2><p>Setiap tautan bisa Anda buka dan periksa sendiri.</p></div>
     <ul className="coverage stagger" data-reveal>{COVERAGE.map(c => <li key={c.url}><a href={c.url} target="_blank" rel="noopener noreferrer" className="card">
       <span className="coverage-media"><img data-token="" src={mediaFavicon(c.domain)} alt="" width="20" height="20" />{c.media}<small>{tanggal(c.date)}</small></span>
@@ -63,7 +63,7 @@ export function CoverageSection({ actor }: { actor?: ReactNode }) {
 /** Tim inti (tampil bila TEAM diisi). */
 export function TeamSection({ actor }: { actor?: ReactNode }) {
   if (!TEAM.length) return null;
-  return <section className="section" aria-labelledby="tim-title"><div className="shell"><Split actor={actor} side="right">
+  return <section className="section" aria-labelledby="tim-title"><div className="shell"><Split actor={actor} side="center">
     <div className="section-head center" data-reveal><h2 id="tim-title" className="section-title"><Write text="Orang-orang di balik BrandCore" /></h2><p>Tim pimpinan yang memastikan setiap pekerjaan berjalan sesuai kesepakatan.</p></div>
     <ul className="team stagger" data-reveal>{TEAM.map(m => <li key={m.name} className="card">
       <span className="team-frame"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" pathLength={100} /></svg>{m.photo ? <img className="team-photo" src={m.photo} alt={"Foto " + m.name + ", " + m.role + " BrandCore"} width={112} height={112} loading="lazy" decoding="async" /> : <span className="team-photo team-initials">{initials(m.name)}</span>}</span>
@@ -84,7 +84,7 @@ export async function LatestInsights() {
       <div><h2 id="insights-title" className="section-title"><Write text="Insight terbaru" /></h2><p>Catatan tim BrandCore tentang PR, media, reputasi, dan SEO.</p></div>
       <Link className="btn btn-secondary" href="/insights">Semua artikel <ArrowRight size={16} aria-hidden="true" /></Link>
     </div>
-    <ul className="articles stagger" data-reveal>{articles.map((a, i) => { const ph = insightPhoto(a); return <li key={a.id}><Link data-actor={i === articles.length - 1 ? "card" : undefined} href={"/insights/" + a.slug}>
+    <ul className="articles stagger" data-reveal>{articles.map((a, i) => { const ph = insightPhoto(a); return <li key={a.id}><Link data-actor={i === Math.min(1, articles.length - 1) ? "card" : undefined} href={"/insights/" + a.slug}>
       <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" width={800} height={450} />
       <div><h3>{a.title}</h3><p>{a.excerpt}</p><div className="article-meta"><span>{a.category}</span><span>{tanggal(a.published_at)}</span></div></div>
     </Link></li>; })}</ul>

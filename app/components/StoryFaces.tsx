@@ -9,8 +9,8 @@ import { Check, FileText, Newspaper } from "./Icons";
  * memakai nama media, judul liputan, dan foto yang memang sudah ada di website.
  */
 
-/** Susunan dua kolom: benda cerita di satu sisi, isi bagian di sisi lain. */
-export function Split({ actor, side, phone, className = "", children }: { actor?: ReactNode; side: "left" | "right"; phone?: boolean; className?: string; children: ReactNode }) {
+/** Benda cerita di satu sisi dan isi di sisi lain, atau di tengah dengan isi di kiri dan kanannya. */
+export function Split({ actor, side, phone, className = "", children }: { actor?: ReactNode; side: "left" | "right" | "center"; phone?: boolean; className?: string; children: ReactNode }) {
   if (!actor) return <>{children}</>;
   return <div className={`ss ss-${side} ${className}`}>
     <div className={"ss-actor" + (phone ? " ss-phone" : "")}>{actor}</div>

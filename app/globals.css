@@ -1264,7 +1264,6 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
   .ss{display:grid;grid-template-columns:minmax(0,.56fr) minmax(0,1fr);gap:clamp(36px,4.5vw,68px);align-items:center;overflow:visible}
   .ss-right{grid-template-columns:minmax(0,1fr) minmax(0,.56fr)}
   .ss-right>.ss-actor{order:2}
-  .ss-wide{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
   .ss-even{grid-template-columns:minmax(0,1fr) minmax(0,.78fr)}
   .ss-actor{display:block;width:100%;margin:0}
   .fp-on .ss-actor .sf{width:min(100%,56vh);margin-inline:auto}
@@ -1273,19 +1272,29 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
   .ss .section-head.center{margin-inline:0;max-width:none;text-align:left}
   .ss .section-head{margin-bottom:clamp(18px,3vh,32px)}
   .ss .center-link{margin-top:0;text-align:left}
-  /* Layanan: tiga layanan utama jadi baris */
-  .ss-wide .cards-3:not(.cards-compact){grid-template-columns:1fr;gap:12px}
-  .ss-wide .card-feature{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;row-gap:2px;align-items:center;padding:16px 18px}
-  .ss-wide .card-feature .card-top{display:contents}
-  .ss-wide .card-feature .icon-badge{grid-row:1/3;margin:0}
-  .ss-wide .card-feature .sv{grid-column:3;grid-row:1/3}
-  .ss-wide .card-feature h3{grid-column:2;grid-row:1;font-size:18px}
-  .ss-wide .card-feature p{grid-column:2;grid-row:2;font-size:14.5px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-  .ss-wide .card-feature .card-link{display:none}
-  .ss-wide .cards-compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-  .ss-wide .card-row{padding:10px 14px}
-  .ss-wide .card-row b{font-size:15px}
-  .ss-wide .card-row small{font-size:13px}
+  /* Benda di tengah: isi membingkai dari kiri dan kanan */
+  .ss-center{--cols:minmax(0,1fr) minmax(0,.86fr) minmax(0,1fr);grid-template-columns:var(--cols);gap:0 clamp(24px,2.6vw,36px)}
+  .ss-center>.ss-main{display:contents}
+  .ss-center .section-head.center{grid-column:1/-1;grid-row:1;max-width:760px;margin-inline:auto;text-align:center}
+  .ss-center>.ss-actor{grid-column:2;grid-row:2;z-index:1}
+  .ss-center .ss-main>:is(.coverage,.team){grid-column:1/-1;grid-row:2;width:100%;max-width:none;margin-inline:0;grid-template-columns:var(--cols);gap:14px clamp(24px,2.6vw,36px)}
+  .ss-center :is(.coverage,.team)>li:nth-child(odd){grid-column:1}
+  .ss-center :is(.coverage,.team)>li:nth-child(even){grid-column:3}
+  /* Layanan: tiga layanan utama di kiri, pendukung di kanan */
+  .ss-services{--cols:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)}
+  .ss-services .cards{grid-row:2;grid-template-columns:1fr;margin:0;align-self:stretch}
+  .ss-services .cards:not(.cards-compact){grid-column:1;gap:12px}
+  .ss-services .cards-compact{grid-column:3;gap:10px}
+  .ss-services .card-feature{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:14px;row-gap:6px;align-items:center;padding:16px 18px}
+  .ss-services .card-top{display:contents}
+  .ss-services .card-feature .icon-badge{margin:0}
+  .ss-services .card-feature .sv{display:none}
+  .ss-services .card-feature h3{grid-column:2;grid-row:1;font-size:18px}
+  .ss-services .card-feature p{grid-column:1/-1;font-size:14.5px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+  .ss-services .card-feature .card-link{display:none}
+  .ss-services .card-row{padding:10px 14px}
+  .ss-services .card-row b{font-size:15px}
+  .ss-services .card-row small{font-size:13px}
   /* Prinsip */
   .ss .features{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .ss .features li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:center;padding:18px}
@@ -1298,7 +1307,6 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
   .ss .testimonial blockquote{font-size:16.5px;line-height:1.55}
   .ss .testimonial figcaption{margin:0;padding:0 0 0 22px;border-top:0;border-left:1px solid var(--line)}
   /* Liputan */
-  .ss .coverage{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
   .ss .coverage .card{padding:18px;gap:8px}
   .ss .coverage b{font-size:15.5px;line-height:1.38}
   .ss .coverage .card-link{font-size:14px}
@@ -1309,25 +1317,31 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
   .ss .cards-sector h3{font-size:19px}
   .ss .cards-sector p{font-size:15px;line-height:1.5}
   .ss .cards-sector .card-link{padding-top:4px}
-  .ss .team{grid-template-columns:repeat(2,minmax(0,1fr))}
   /* Rekomendasi: formulir di kiri, tanya jawab: percakapan di bawah judul */
-  .home-fp .freecheck-form{order:-1}
   .faq-side .ss-actor{margin-top:28px}
+  /* Tanya jawab di beranda: judul, percakapan di tengah, lalu daftar pertanyaan */
+  .home-fp .faq{grid-template-columns:minmax(0,.86fr) minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,2.8vw,40px);align-items:center}
+  .home-fp .faq-side{display:contents}
+  .home-fp .faq-side .ss-actor{margin:0}
+  /* Alur kerja: panggung di kiri, langkahnya di kanan */
+  .home-fp .rs{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+  .home-fp .rs-stage{order:-1}
   /* Penutup: semuanya berkumpul */
-  .cta-panel:has(.cta-actor){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:24px 48px}
-  .cta-panel .cta-actor{display:block;grid-column:2;grid-row:1/3}
-  .cta-panel:has(.cta-actor)>:first-child{align-self:end}
-  .cta-panel:has(.cta-actor) .actions{align-self:start}
+  .cta-panel:has(.cta-actor){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,3.4vw,52px);align-items:center}
+  .cta-panel>:first-child{grid-column:1;grid-row:1}
+  .cta-panel .cta-actor{display:block;grid-column:2;grid-row:1}
+  .cta-panel .actions{grid-column:3;grid-row:1;flex-direction:column;align-items:stretch;width:min(100%,250px);justify-self:end}
+  .cta-panel h2{font-size:clamp(26px,2.4vw,34px)}
   .cta-panel .cta-actor{width:100%}
   .fp-on .cta-actor .sf{width:min(100%,52vh);margin-inline:auto}
 }
 @media (min-width:1180px) and (max-height:830px){
-  .fp-on :is(.ss-wide,[aria-labelledby=prinsip-title]) .section-head p{display:none}
+  .fp-on :is(.ss-services,[aria-labelledby=prinsip-title]) .section-head p{display:none}
   .fp-on .ss .section-title{font-size:clamp(26px,2.5vw,34px)}
   .fp-on .ss .section-head{margin-bottom:16px}
-  .fp-on .ss-wide .card-feature{padding:12px 16px}
-  .fp-on .ss-wide .card-row{padding:8px 12px}
-  .fp-on .ss-wide .card-row small{display:none}
+  .fp-on .ss-services .card-feature{padding:12px 16px}
+  .fp-on .ss-services .card-row{padding:8px 12px}
+  .fp-on .ss-services .card-row small{display:none}
   .fp-on .ss .features li{padding:13px 16px;gap:4px 12px}
   .fp-on .ss .features .icon-badge{width:36px;height:36px}
   .fp-on .ss .features p{font-size:14.5px;line-height:1.45}
@@ -1337,7 +1351,7 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
   .fp-on .stats-grid dd{font-size:34px}
   .fp-on .sectors-line{margin-top:14px;font-size:14px}
   .fp-on .sector-chip{padding:4px 12px}
-  .fp-on .ss .coverage{gap:10px}
+  .fp-on .ss .coverage{row-gap:10px}
   .fp-on .ss .coverage .card{padding:13px 16px;gap:5px}
   .fp-on .ss .coverage b{font-size:14.5px}
   .fp-on .ss .cards-sector{gap:10px}
@@ -1346,18 +1360,15 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
   .fp-on .cta-panel{padding:28px 40px}
 }
 
-/* Tanpa mode satu bagian per layar (HP, layar pendek): benda keluar ke satu sisi, benda berikutnya masuk dari sisi itu. */
+/* Tanpa mode satu bagian per layar (HP, layar pendek): benda turun lurus ke tempatnya, lalu jatuh ke bab berikutnya. */
 @supports (animation-timeline:view()){
   @media (prefers-reduced-motion:no-preference){
-    .fp:not(.fp-on) :is(.ss-actor,.hero .demo){animation:ss-in-r linear both,ss-out-l linear forwards;animation-timeline:view();animation-range:entry 0% cover 38%,exit 10% exit 100%}
-    .fp:not(.fp-on) .ss-left>.ss-actor{animation-name:ss-in-l,ss-out-r}
-    .fp:not(.fp-on) .hero .demo{animation-name:none,ss-out-l}
+    .fp:not(.fp-on) :is(.ss-actor,.hero .demo){animation:ss-in linear both,ss-out linear forwards;animation-timeline:view();animation-range:entry 0% cover 38%,exit 10% exit 100%}
+    .fp:not(.fp-on) .hero .demo{animation-name:none,ss-out}
   }
 }
-@keyframes ss-in-r{from{transform:translate(55%,-40px) rotate(7deg) scale(.8);opacity:.2}}
-@keyframes ss-in-l{from{transform:translate(-55%,-40px) rotate(-7deg) scale(.8);opacity:.2}}
-@keyframes ss-out-l{to{transform:translate(-45%,50px) rotate(-6deg) scale(.8);opacity:.2}}
-@keyframes ss-out-r{to{transform:translate(45%,50px) rotate(6deg) scale(.8);opacity:.2}}
+@keyframes ss-in{from{transform:translateY(-90px) rotate(-3deg) scale(.86);opacity:.2}}
+@keyframes ss-out{to{transform:translateY(70px) rotate(3deg) scale(.86);opacity:.2}}
 
 /* ---------- Cerita: benang, judul, langit, dan penutup ---------- */
 /* Langit: satu lapisan di belakang semua bab. Hanya transform, opacity, dan satu warna dasar yang berubah. */
