@@ -2,7 +2,8 @@ import Link from "next/link";
 import FaqSection from "./components/FaqSection";
 import JsonLd from "./components/JsonLd";
 import AppDemo from "./components/demo/AppDemo";
-import HowItWorks from "./components/HowItWorks";
+import ReleaseStory from "./components/ReleaseStory";
+import ServiceVignette from "./components/ServiceVignette";
 import FareBoard, { type Banner } from "./components/FareBoard";
 import { ArrowRight, ArrowUpRight, Check, Eye, FileText, Receipt, ServiceIcon, Target, Users, WhatsApp } from "./components/Icons";
 import { HOME_FAQ, SEO, SITE_URL, WA_URL, faqLd, pageMetadata } from "./lib/seo";
@@ -84,12 +85,12 @@ export default async function Home() {
           <h2 id="layanan-title" className="section-title">Satu tim untuk publikasi, reputasi, dan visibilitas</h2>
           <p>Pilih layanan yang Anda butuhkan sekarang. Semuanya saling terhubung, jadi mudah dikembangkan menjadi program PR yang utuh.</p>
         </div>
-        <div className="cards cards-3 stagger" data-reveal>{main.map(s => <Link className="card card-feature" key={s.href} href={s.href}>
-          <span className="icon-badge"><ServiceIcon href={s.href} /></span>
+        <div className="cards cards-3 cards-live stagger" data-reveal>{main.map(s => <Link className="card card-feature" key={s.href} href={s.href}>
+          <span className="card-top"><span className="icon-badge"><ServiceIcon href={s.href} /></span><ServiceVignette href={s.href} /></span>
           <h3>{s.label}</h3><p>{SEO[s.href.slice(1)]?.description || s.desc}</p>
           <span className="card-link">Lihat detail <ArrowRight size={16} aria-hidden="true" /></span>
         </Link>)}</div>
-        <div className="cards cards-3 cards-compact stagger" data-reveal>{support.map(s => <Link className="card card-row" key={s.href} href={s.href}>
+        <div className="cards cards-3 cards-compact cards-live stagger" data-reveal>{support.map(s => <Link className="card card-row" key={s.href} href={s.href}>
           <span className="icon-badge icon-badge-sm"><ServiceIcon href={s.href} size={19} /></span>
           <span><b>{s.label}</b><small>{s.desc}</small></span>
           <ArrowRight className="card-row-arrow" size={16} aria-hidden="true" />
@@ -112,11 +113,7 @@ export default async function Home() {
     { id: "alur", label: "Alur kerja", tone: "plain", content: <>
     <section className="section" aria-labelledby="alur-title">
       <div className="shell">
-        <div className="section-head center" data-reveal>
-          <h2 id="alur-title" className="section-title">Dari naskah sampai laporan, dalam satu alur</h2>
-          <p>Anda tahu posisi setiap rilis: sedang ditulis, sudah dikirim, atau sudah tayang.</p>
-        </div>
-        <HowItWorks />
+        <ReleaseStory />
       </div>
     </section>
     </> },
