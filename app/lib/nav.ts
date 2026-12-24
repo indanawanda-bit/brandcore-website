@@ -1,6 +1,6 @@
 export const SERVICE_LINKS = [
   { href: "/jasa-press-release", label: "Jasa Press Release", desc: "Tulis & terbitkan berita perusahaan" },
-  { href: "/jasa-distribusi-media", label: "Jasa Distribusi Media", desc: "Sebar rilis ke 5000+ media online" },
+  { href: "/jasa-distribusi-media", label: "Jasa Distribusi Media", desc: "Sebar rilis ke 5.000+ media online" },
   { href: "/services/pr-consulting", label: "Konsultan PR", desc: "Strategi komunikasi & media relations" },
   { href: "/services/media-intelligence", label: "Media Monitoring", desc: "Pantau berita, sentimen & isu" },
   { href: "/services/seo", label: "Jasa SEO", desc: "Naikkan trafik organik website" },

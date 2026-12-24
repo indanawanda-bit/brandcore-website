@@ -43,14 +43,14 @@ export const SEO: Record<string, PageSeo> = {
     ]
   },
   "jasa-distribusi-media": {
-    title: "Jasa Distribusi Media Online ke 5000+ Portal Berita",
-    description: "Jasa distribusi media BrandCore: sebar rilis dan artikel ke 5000+ media online nasional dan daerah. Pilih media sendiri lewat CorePR, bayar sesuai pilihan, pantau bukti tayang.",
+    title: "Jasa Distribusi Media Online ke 5.000+ Portal Berita",
+    description: "Jasa distribusi media BrandCore: sebar rilis dan artikel ke 5.000+ media online nasional dan daerah. Pilih media sendiri lewat CorePR, bayar sesuai pilihan, pantau bukti tayang.",
     keyword: "jasa distribusi media",
     name: "Jasa Distribusi Media",
     service: "Jasa Distribusi Media Online",
     faq: [
       { q: "Apa beda jasa distribusi media dengan jasa press release?", a: "Jasa press release berfokus pada isi berita: menulis dan merapikan naskah. Jasa distribusi media berfokus pada penyebaran: memilih media, mengirim materi, dan mengumpulkan bukti tayang. Keduanya bisa dipesan terpisah atau sekaligus." },
-      { q: "Berapa banyak media yang tersedia?", a: "Lebih dari 5000 media online, mulai dari portal berita nasional, media bisnis, teknologi, gaya hidup, hingga media daerah. Daftar lengkap dan harganya bisa dilihat di CorePR." },
+      { q: "Berapa banyak media yang tersedia?", a: "Jaringan distribusi kami lebih dari 5.000 media online, mulai dari portal berita nasional, media bisnis, teknologi, gaya hidup, hingga media daerah. Media yang bisa langsung dipesan beserta harganya ada di halaman Katalog Media. Untuk media lain, tim BrandCore siap membantu." },
       { q: "Bisakah saya memilih media sendiri?", a: "Bisa. Di CorePR Anda dapat menyaring media berdasarkan kategori, wilayah, dan harga, lalu memesan langsung. Jika ragu, tim BrandCore bisa memberi rekomendasi." },
       { q: "Bagaimana saya tahu artikel sudah tayang?", a: "Setiap tautan artikel yang terbit dicatat di dasbor CorePR dan bisa diunduh sebagai laporan." },
       { q: "Apakah ada paket hemat?", a: "Ada. Paket promo publikasi di 100+ media saat ini Rp2.000.000. Ketentuan promo dikonfirmasi saat pemesanan." }
@@ -65,7 +65,7 @@ export const SEO: Record<string, PageSeo> = {
       { q: "Apa beda Press Release dan Advertorial?", a: "Press Release adalah berita yang tayang sesuai kebijakan redaksi. Advertorial adalah artikel promosi berbayar dengan fasilitas lebih, misalnya backlink atau pilihan jadwal tayang, tergantung medianya. Fasilitas tiap media bisa dilihat di tombol Detail." },
       { q: "Bagaimana cara memesan?", a: "Klik Beli, pilih layanan, lalu masuk atau daftar akun CorePR. Media pilihan Anda langsung ada di Keranjang, dan Anda bisa menambah media lain sebelum membayar." },
       { q: "Cara bayarnya apa saja?", a: "Di Keranjang CorePR Anda bisa membayar dengan transfer BCA, QRIS, atau saldo Kredit Layanan." },
-      { q: "Apakah harga di sini sama dengan di CorePR?", a: "Ya. Daftar ini diambil langsung dari CorePR dan diperbarui otomatis. Harga yang berlaku adalah harga yang tampil di Keranjang saat Anda membuat pesanan." }
+      { q: "Apakah harga di sini sama dengan di CorePR?", a: "Ya. Daftar ini diambil langsung dari CorePR dan diperbarui otomatis. Total pesanan bisa Anda cek di Keranjang sebelum membayar." }
     ]
   },
   services: {

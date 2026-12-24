@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import MediaCard from "./MediaCard";
 import MediaDialog, { type DialogState } from "./MediaDialog";
+import { NETWORK_SIZE } from "../lib/media";
 import { CATALOG_API, buyUrl, services, type CatalogMedia } from "../lib/catalog";
 
 const PAGE = 24;
@@ -75,7 +76,7 @@ export default function MediaCatalog({ initial, total }: { initial: CatalogMedia
       <label><span className="sr-only">Urutkan</span><select value={sort} onChange={e => change(setSort)(e.target.value as Sort)}>{Object.entries(SORTS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       <div className="mk-tiers" role="group" aria-label="Tier">{["", ...tiers].map(t => <button key={t || "semua"} type="button" aria-pressed={tier === t} onClick={() => change(setTier)(t)}>{t || "Semua Tier"}</button>)}</div>
     </div>
-    <p className="mk-count" role="status">{failed ? "" : count == null ? "Memuat daftar media…" : `${count.toLocaleString("id-ID")} media`}</p>
+    <p className="mk-count" role="status">{failed ? "" : count == null ? "Memuat daftar media…" : filtering ? `${count.toLocaleString("id-ID")} media ditemukan` : `Menampilkan ${count.toLocaleString("id-ID")} media dari jaringan ${NETWORK_SIZE} media`}</p>
     {failed && <div className="mk-error" role="alert"><p>Daftar lengkap belum bisa dimuat. Periksa koneksi Anda, lalu coba lagi.</p><button type="button" className="btn btn-secondary btn-sm" onClick={() => setAttempt(n => n + 1)}>Coba lagi</button></div>}
     {found.length > 0
       ? <ul className="mk-grid">{found.slice(0, limit).map(m => <MediaCard key={m.id} media={m} onBuy={() => buy(m)} onDetail={() => detail(m)} />)}</ul>

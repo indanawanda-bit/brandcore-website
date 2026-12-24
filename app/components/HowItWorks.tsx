@@ -2,7 +2,7 @@ import { FileText, Send, Radio, ClipboardCheck } from "lucide-react";
 
 const STEPS = [
   { icon: FileText, t: "Susun cerita", d: "Kami bantu menemukan sudut berita dan menulis naskah press release yang layak dimuat." },
-  { icon: Send, t: "Pilih & kirim ke media", d: "Pilih dari 5000+ media sesuai target, atau minta rekomendasi tim. Harga jelas di depan." },
+  { icon: Send, t: "Pilih & kirim ke media", d: "Pilih media dari katalog sesuai target, atau minta rekomendasi tim dari jaringan 5.000+ media. Harga jelas di depan." },
   { icon: Radio, t: "Tayang di media", d: "Status setiap media terpantau. Tautan artikel tercatat begitu terbit." },
   { icon: ClipboardCheck, t: "Laporan siap dikirim", d: "Laporan berisi tautan dan tanggal tayang, siap diteruskan ke atasan atau klien." }
 ];

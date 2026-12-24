@@ -55,7 +55,7 @@ function Catalog({ s }: { s: DemoState }) {
   const rows = MEDIA.filter(m => !s.search || m.n.toLowerCase().includes(String(s.search).toLowerCase()) || s.search.length < 3);
   return <>
     <div className="cp-head"><div><h4>Distribusi Media</h4><p>Pilih media, lihat harga, lalu pesan langsung.</p></div><span className="cp-btn ghost">Pesanan Saya</span></div>
-    <div className="cp-tabs">{["Semua 5.000+", "Tier 1", "Tier 2", "Tier 3"].map((t, i) => <span key={t} className={i === 0 ? "on" : ""}>{t}</span>)}</div>
+    <div className="cp-tabs">{["Semua", "Tier 1", "Tier 2", "Tier 3"].map((t, i) => <span key={t} className={i === 0 ? "on" : ""}>{t}</span>)}</div>
     <div className="cp-tool"><span className="cp-search" data-t="search"><Search size={13} />{s.search || <i>Cari nama atau domain media…</i>}</span><span className="cp-select">Semua Wilayah <ChevronDown size={11} /></span></div>
     <table className="cp-table">
       <thead><tr><th>Media</th><th>Tier</th><th className="r">DA</th><th className="r">Press Release</th><th /></tr></thead>
