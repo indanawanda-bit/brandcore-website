@@ -26,7 +26,7 @@ const SKIES: Record<string, Sky> = {
 };
 const DAY = SKIES.prinsip;
 
-export type FullPagePanel = { id: string; label: string; /** Nama bab di benang cerita. */ chapter: string; tone?: "hero" | "tint" | "plain"; content: ReactNode };
+export type FullPagePanel = { id: string; label: string; /** Nama bab di benang cerita. */ chapter: string; /** Benda cerita jatuh lurus dari bab sebelumnya ke bab ini. */ fall?: boolean; tone?: "hero" | "tint" | "plain"; content: ReactNode };
 
 /* Mode satu bagian per layar hanya untuk layar yang cukup lebar dan tinggi.
    HP dan layar pendek memakai gulir biasa (lebih aman untuk sentuhan dan keyboard virtual). */
@@ -295,7 +295,7 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
       <div className="sky" aria-hidden="true" style={{ backgroundColor: base }}><i className="sky-rose" style={glow(rose)} /><i className="sky-light" style={glow(light)} /></div>
       {panels.map((p, i) => {
         const state = i === active ? "now" : i < active ? "past" : "next";
-        return <div key={p.id} id={"bagian-" + p.id} data-index={i} data-label={p.label}
+        return <div key={p.id} id={"bagian-" + p.id} data-index={i} data-fall={p.fall ? "" : undefined} data-label={p.label}
           className={"fp-panel fp-" + (p.tone || "plain")} style={{ "--panel-bg": (SKIES[p.id] || DAY)[0] } as CSSProperties} data-state={on ? state : undefined} hidden={!order.includes(i) || undefined}
           aria-hidden={on && i !== active ? true : undefined}>
           <div className="fp-inner">{p.content}</div>
