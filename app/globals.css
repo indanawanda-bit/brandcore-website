@@ -1497,7 +1497,12 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
 .ms-password button:hover{background:var(--brand-soft)}
 .ms-error{margin-top:6px;font-size:15px;color:#b3261e}
 .ms-hero .shell{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.ms-section{padding:clamp(44px,5vw,72px) 0}
+.ms-nav{border-block:1px solid var(--line);background:#fff}
+.ms-nav .shell{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.ms-nav a{flex:none;padding:9px 16px;border-radius:999px;background:var(--bg-tint);color:var(--ink-2);font-size:15px;font-weight:600}
+.ms-nav a:hover{background:var(--brand-soft);color:var(--brand)}
+.ms-section{padding:clamp(44px,5vw,72px) 0;scroll-margin-top:76px}
+.ms-next{margin-top:clamp(44px,5vw,64px)}
 .ms-videos{display:grid;grid-template-columns:minmax(0,3.16fr) minmax(0,1fr);gap:32px;margin-top:28px}
 .ms-video video{display:block;width:100%;background:#f3ecec;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);object-fit:cover}
 .ms-wide video{aspect-ratio:16/9}
