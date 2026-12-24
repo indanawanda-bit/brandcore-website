@@ -24,7 +24,7 @@ export type PageSeo = {
 export const SEO: Record<string, PageSeo> = {
   "": {
     title: "Digital PR Agency & Agency PR Indonesia",
-    description: "BrandCore adalah Digital PR Agency dan agency PR di Indonesia: jasa press release, distribusi media online, media monitoring, SEO, dan manajemen reputasi untuk brand dan institusi.",
+    description: "BrandCore adalah Digital PR Agency dan agency PR di Indonesia: jasa press release, distribusi media online, media monitoring, SEO, dan manajemen reputasi untuk perusahaan, instansi pemerintah, dan agensi.",
     keyword: "Digital PR Agency",
     name: "Beranda"
   },
