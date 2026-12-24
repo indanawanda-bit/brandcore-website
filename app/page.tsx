@@ -11,6 +11,8 @@ import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "./lib/media";
 import { StatsBand, ProofSection, CoverageSection, TeamSection, LatestInsights } from "./components/ProofSections";
 import { MediaShelf } from "./components/MediaCatalog";
 import { getCatalog } from "./lib/catalog";
+import { getTickerItems } from "./lib/articles";
+import NewsTicker from "./components/NewsTicker";
 import FreeCheck from "./components/FreeCheck";
 import FullPage, { type FullPagePanel } from "./components/FullPage";
 import { SiteFooter } from "./components/SiteLayout";
@@ -37,7 +39,7 @@ const PRINCIPLES = [
 ];
 
 export default async function Home() {
-  const [bannerResponse, catalog] = await Promise.all([fetch("https://apps.brandcore.id/api/public/website-banner", { next: { revalidate: 600 } }).catch(() => null), getCatalog()]);
+  const [bannerResponse, catalog, tickerItems] = await Promise.all([fetch("https://apps.brandcore.id/api/public/website-banner", { next: { revalidate: 600 } }).catch(() => null), getCatalog(), getTickerItems()]);
   const topMedia = catalog.filter(m => m.pr != null && m.adv != null).slice(0, 6);
   const bannerPayload = bannerResponse?.ok ? await bannerResponse.json().catch(() => null) : null;
   const bannerEnabled = bannerResponse?.ok ? !!bannerPayload?.banner : true;
@@ -48,6 +50,7 @@ export default async function Home() {
 
   const panels: FullPagePanel[] = [
     { id: "beranda", label: "Beranda", tone: "hero", content: <>
+    <NewsTicker items={tickerItems} />
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /></div>
       <div className="shell hero-grid">
