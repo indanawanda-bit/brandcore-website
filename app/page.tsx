@@ -44,7 +44,8 @@ const PRINCIPLES = [
 
 export default async function Home() {
   const [bannerResponse, catalog] = await Promise.all([fetch("https://apps.brandcore.id/api/public/website-banner", { next: { revalidate: 600 } }).catch(() => null), getCatalog()]);
-  const topMedia = catalog.filter(m => m.pr != null && m.adv != null).slice(0, 6);
+  const offered = catalog.filter(m => m.pr != null && m.adv != null);
+  const topMedia = offered.slice(0, 6), passingMedia = offered.slice(6, 30);
   const bannerPayload = bannerResponse?.ok ? await bannerResponse.json().catch(() => null) : null;
   const bannerEnabled = bannerResponse?.ok ? !!bannerPayload?.banner : true;
   const banner: Banner | null = bannerEnabled ? (bannerPayload?.banner || FALLBACK_BANNER) : null;
@@ -113,8 +114,7 @@ export default async function Home() {
           <h2 id="katalog-title" className="section-title"><Write text="Pilih media, bandingkan, lalu beli" /></h2>
           <p>Lihat Traffic, DA, dan harga tiap media, lalu pesan langsung lewat CorePR.</p>
         </div>
-        <MediaShelf media={topMedia} />
-        <p className="mk-all"><Link className="btn btn-secondary" href="/katalog-media">Lihat semua {catalog.length.toLocaleString("id-ID")} media <ArrowRight size={17} aria-hidden="true" /></Link></p>
+        <MediaShelf media={topMedia} passing={passingMedia}><Link className="btn btn-secondary" href="/katalog-media">Lihat semua {catalog.length.toLocaleString("id-ID")} media <ArrowRight size={17} aria-hidden="true" /></Link></MediaShelf>
       </div>
     </section>
     </> },
