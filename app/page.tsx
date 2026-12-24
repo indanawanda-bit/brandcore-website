@@ -30,7 +30,7 @@ const FALLBACK_BANNER: Banner = {
 };
 
 const PRINCIPLES = [
-  { icon: Receipt, t: "Harga terbuka", d: "Daftar media dan biaya disepakati sebelum pekerjaan berjalan. Tidak ada biaya tersembunyi." },
+  { icon: Receipt, t: "Harga terbuka", d: "Anda tahu daftar media dan rincian biayanya sebelum pekerjaan berjalan." },
   { icon: Eye, t: "Pesan sendiri lewat CorePR", d: "Pilih media, bayar, kirim materi, dan pantau tautan tayang dari satu dasbor." },
   { icon: Target, t: "Strategi, bukan sekadar sebar", d: "Sudut berita, pilihan media, dan waktu terbit disusun sesuai tujuan bisnis Anda." },
   { icon: FileText, t: "Laporan yang bisa dicek", d: "Setiap publikasi tercatat dengan tautan dan tanggal, siap dilaporkan ke atasan atau klien." }
@@ -53,13 +53,13 @@ export default async function Home() {
       <div className="shell hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title">Digital PR Agency untuk membangun <span className="accent">reputasi dan visibilitas brand.</span></h1>
-          <p className="lead">BrandCore membantu perusahaan, brand, dan instansi tampil di media, dipercaya publik, dan mudah ditemukan di Google. Dari press release dan distribusi ke 5000+ media sampai media monitoring dan SEO, semuanya terukur.</p>
+          <p className="lead">BrandCore membantu perusahaan, brand, dan instansi tampil di media, dipercaya publik, dan mudah ditemukan di Google. Dari press release dan distribusi ke 5.000+ media sampai media monitoring dan SEO, semuanya terukur.</p>
           <div className="actions">
             <a className="btn btn-primary btn-lg" href={WA_CONSULT} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
             <a className="btn btn-secondary btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR <ArrowUpRight size={18} aria-hidden="true" /></a>
           </div>
           <ul className="hero-points">
-            <li><Check size={16} aria-hidden="true" /> 5000+ media online</li>
+            <li><Check size={16} aria-hidden="true" /> 5.000+ media online</li>
             <li><Check size={16} aria-hidden="true" /> Harga disepakati di depan</li>
             <li><Check size={16} aria-hidden="true" /> Laporan tautan tayang</li>
           </ul>
@@ -99,7 +99,7 @@ export default async function Home() {
       <div className="shell">
         <div className="section-head center" data-reveal>
           <h2 id="katalog-title" className="section-title">Pilih media, bandingkan, lalu beli</h2>
-          <p>Harga yang tampil adalah harga sebenarnya. Pesanan dilanjutkan di CorePR.</p>
+          <p>Lihat Traffic, DA, dan harga tiap media, lalu pesan langsung lewat CorePR.</p>
         </div>
         <MediaShelf media={topMedia} />
         <p className="mk-all"><Link className="btn btn-secondary" href="/katalog-media">Lihat semua {catalog.length.toLocaleString("id-ID")} media <ArrowRight size={17} aria-hidden="true" /></Link></p>
@@ -144,7 +144,7 @@ export default async function Home() {
     <section className="section" aria-labelledby="media-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
-          <p className="big-stat"><span data-count="5000" data-suffix="+">5000+</span></p>
+          <p className="big-stat"><span data-count="5000" data-suffix="+">5.000+</span></p>
           <h2 id="media-title" className="section-title">Media online dalam jaringan distribusi BrandCore</h2>
           <p>Dari portal berita nasional sampai media bisnis dan daerah. Berikut sebagian di antaranya.</p>
         </div>
