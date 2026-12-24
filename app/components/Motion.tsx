@@ -12,7 +12,7 @@ export function countUp(el: HTMLElement) {
   const suffix = el.dataset.suffix || "";
   const start = performance.now();
   const step = (t: number) => {
-    const p = Math.min(1, (t - start) / 1400);
+    const p = Math.max(0, Math.min(1, (t - start) / 1400));
     const eased = 1 - Math.pow(1 - p, 3);
     el.textContent = Math.round(target * eased).toLocaleString("id-ID") + suffix;
     if (p < 1) requestAnimationFrame(step);

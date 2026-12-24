@@ -17,6 +17,8 @@ import NewsTicker from "./components/NewsTicker";
 import FreeCheck from "./components/FreeCheck";
 import FullPage, { type FullPagePanel } from "./components/FullPage";
 import { ArticleFace, ChatFace, CoverFace, DeliveryFace, ReportFace, ReviewFace, Split, WallFace } from "./components/StoryFaces";
+import Closing from "./components/Closing";
+import Write from "./components/Write";
 import { SiteFooter } from "./components/SiteLayout";
 
 export const revalidate = 600;
@@ -51,13 +53,13 @@ export default async function Home() {
   const support = SERVICE_LINKS.slice(2);
 
   const panels: FullPagePanel[] = [
-    { id: "beranda", label: "Beranda", tone: "hero", content: <>
+    { id: "beranda", label: "Beranda", chapter: "Kabar Anda", tone: "hero", content: <>
     <NewsTicker items={TICKER_ITEMS} />
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /></div>
       <div className="shell hero-grid">
         <div className="hero-copy">
-          <h1 id="hero-title">Digital PR Agency untuk membangun <span className="accent">reputasi dan visibilitas brand.</span></h1>
+          <h1 id="hero-title"><Write now text="Digital PR Agency untuk membangun" of={9} /> <span className="accent"><Write now text="reputasi dan visibilitas brand." from={5} of={9} /></span></h1>
           <p className="lead">BrandCore membantu perusahaan, brand, dan instansi tampil di media, dipercaya publik, dan mudah ditemukan di Google. Dari press release dan distribusi ke 5.000+ media sampai media monitoring dan SEO, semuanya terukur.</p>
           <div className="actions">
             <a className="btn btn-primary btn-lg" href={WA_CONSULT} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
@@ -79,11 +81,11 @@ export default async function Home() {
       </div>
     </section>
     </> },
-    { id: "layanan", label: "Layanan", tone: "plain", content: <>
+    { id: "layanan", label: "Layanan", chapter: "Susun cerita", tone: "plain", content: <>
     <section className="section" aria-labelledby="layanan-title">
       <div className="shell"><Split side="left" className="ss-wide" actor={<AppDemo script="pressRelease" caption="Ilustrasi CorePR dengan data contoh." />}>
         <div className="section-head center" data-reveal>
-          <h2 id="layanan-title" className="section-title">Satu tim untuk publikasi, reputasi, dan visibilitas</h2>
+          <h2 id="layanan-title" className="section-title"><Write text="Satu tim untuk publikasi, reputasi, dan visibilitas" /></h2>
           <p>Pilih layanan yang Anda butuhkan sekarang. Semuanya saling terhubung, jadi mudah dikembangkan menjadi program PR yang utuh.</p>
         </div>
         <div className="cards cards-3 cards-live stagger" data-reveal>{main.map(s => <Link className="card card-feature" key={s.href} href={s.href}>
@@ -100,11 +102,11 @@ export default async function Home() {
       </div>
     </section>
     </> },
-    { id: "katalog", label: "Katalog media", tone: "tint", content: topMedia.length > 0 && <>
+    { id: "katalog", label: "Katalog media", chapter: "Pilih media", tone: "tint", content: topMedia.length > 0 && <>
     <section className="section section-tint" aria-labelledby="katalog-title">
       <div className="shell">
         <div className="section-head center" data-reveal>
-          <h2 id="katalog-title" className="section-title">Pilih media, bandingkan, lalu beli</h2>
+          <h2 id="katalog-title" className="section-title"><Write text="Pilih media, bandingkan, lalu beli" /></h2>
           <p>Lihat Traffic, DA, dan harga tiap media, lalu pesan langsung lewat CorePR.</p>
         </div>
         <MediaShelf media={topMedia} />
@@ -112,18 +114,18 @@ export default async function Home() {
       </div>
     </section>
     </> },
-    { id: "alur", label: "Alur kerja", tone: "plain", content: <>
+    { id: "alur", label: "Alur kerja", chapter: "Kirim ke media", tone: "plain", content: <>
     <section className="section" aria-labelledby="alur-title">
       <div className="shell">
         <ReleaseStory />
       </div>
     </section>
     </> },
-    { id: "prinsip", label: "Cara kami bekerja", tone: "plain", content: <>
+    { id: "prinsip", label: "Cara kami bekerja", chapter: "Terima laporan", tone: "plain", content: <>
     <section className="section" aria-labelledby="prinsip-title">
       <div className="shell"><Split side="left" phone actor={<ReportFace />}>
         <div className="section-head center" data-reveal>
-          <h2 id="prinsip-title" className="section-title">Agency PR yang kerjanya jelas dan terukur</h2>
+          <h2 id="prinsip-title" className="section-title"><Write text="Agency PR yang kerjanya jelas dan terukur" /></h2>
           <p>Kami memulai dari inti persoalan Anda, bukan dari paket yang sudah jadi. Prinsip kami: Kami Bekerja dari Core-nya.</p>
         </div>
         <ul className="features stagger" data-reveal>{PRINCIPLES.map(({ icon: I, t, d }) => <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
@@ -132,23 +134,23 @@ export default async function Home() {
     </section>
     <StatsBand />
     </> },
-    { id: "harga", label: "Harga", tone: "tint", content: <>
+    { id: "harga", label: "Harga", chapter: "Harga di depan", tone: "tint", content: <>
     <section className="section section-tint" aria-labelledby="harga-title" id="harga">
       <div className="shell">
         <div className="section-head center" data-reveal>
-          <h2 id="harga-title" className="section-title">Harga yang jelas sejak awal</h2>
+          <h2 id="harga-title" className="section-title"><Write text="Harga yang jelas sejak awal" /></h2>
           <p>Promo publikasi untuk kebutuhan sekali jalan, atau langganan CorePR untuk tim yang rutin mengelola PR. Penawaran resmi tetap dikirim sebelum pekerjaan berjalan.</p>
         </div>
         <div data-reveal className="rise"><FareBoard banner={banner} /></div>
       </div>
     </section>
     </> },
-    { id: "media", label: "Jaringan media", tone: "plain", content: <>
+    { id: "media", label: "Jaringan media", chapter: "Menyebar ke jaringan", tone: "plain", content: <>
     <section className="section" aria-labelledby="media-title">
       <div className="shell"><Split side="right" phone className="ss-even" actor={<WallFace />}>
         <div className="section-head center" data-reveal>
           <p className="big-stat"><span data-count="5000" data-suffix="+">5.000+</span></p>
-          <h2 id="media-title" className="section-title">Media online dalam jaringan distribusi BrandCore</h2>
+          <h2 id="media-title" className="section-title"><Write text="Media online dalam jaringan distribusi BrandCore" /></h2>
           <p>Dari portal berita nasional sampai media bisnis dan daerah. Berikut sebagian di antaranya.</p>
         </div>
         <p className="center-link"><Link className="textlink" href="/jasa-distribusi-media">Lihat jasa distribusi media <ArrowRight size={16} aria-hidden="true" /></Link></p>
@@ -158,13 +160,13 @@ export default async function Home() {
       </div>
     </section>
     </> },
-    { id: "klien", label: "Kata klien", tone: "plain", content: <ProofSection actor={<DeliveryFace />} /> },
-    { id: "liputan", label: "Liputan klien", tone: "tint", content: <CoverageSection actor={<ArticleFace />} /> },
-    { id: "sektor", label: "Sektor", tone: "tint", content: <>
+    { id: "klien", label: "Kata klien", chapter: "Kata klien", tone: "plain", content: <ProofSection actor={<DeliveryFace />} /> },
+    { id: "liputan", label: "Liputan klien", chapter: "Sudah tayang", tone: "tint", content: <CoverageSection actor={<ArticleFace />} /> },
+    { id: "sektor", label: "Sektor", chapter: "Untuk siapa", tone: "tint", content: <>
     <section className="section section-tint" aria-labelledby="sektor-title">
       <div className="shell"><Split side="left" phone actor={<CoverFace />}>
         <div className="section-head center" data-reveal>
-          <h2 id="sektor-title" className="section-title">Untuk perusahaan, instansi pemerintah, dan agensi</h2>
+          <h2 id="sektor-title" className="section-title"><Write text="Untuk perusahaan, instansi pemerintah, dan agensi" /></h2>
           <p>Pendekatan kami menyesuaikan karakter organisasi, kebutuhan komunikasi, dan cara kerja masing-masing.</p>
         </div>
         <div className="cards cards-3 cards-sector stagger" data-reveal>
@@ -176,28 +178,14 @@ export default async function Home() {
       </div>
     </section>
     </> },
-    { id: "tim", label: "Tim", tone: "plain", content: <TeamSection actor={<ReviewFace />} /> },
-    { id: "rekomendasi", label: "Rekomendasi gratis", tone: "plain", content: <FreeCheck /> },
-    { id: "insight", label: "Insight", tone: "plain", content: <LatestInsights /> },
-    { id: "faq", label: "FAQ", tone: "tint", content: <>
+    { id: "tim", label: "Tim", chapter: "Tim di baliknya", tone: "plain", content: <TeamSection actor={<ReviewFace />} /> },
+    { id: "rekomendasi", label: "Rekomendasi gratis", chapter: "Rekomendasi gratis", tone: "plain", content: <FreeCheck /> },
+    { id: "insight", label: "Insight", chapter: "Bahan bacaan", tone: "plain", content: <LatestInsights /> },
+    { id: "faq", label: "FAQ", chapter: "Tanya jawab", tone: "tint", content: <>
     <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" aside={<ChatFace />} /></div></section>
     </> },
-    { id: "kontak", label: "Kontak", tone: "plain", content: <>
-    <section className="section" aria-labelledby="final-title">
-      <div className="shell">
-        <div className="cta-panel rise" data-reveal>
-          <div>
-            <h2 id="final-title">Ada kabar yang ingin diketahui publik?</h2>
-            <p>Ceritakan kebutuhan Anda. Konsultasi awal gratis, biasanya kami balas di hari kerja yang sama.</p>
-          </div>
-          <div className="actions">
-            <a className="btn btn-light btn-lg" href={WA_CONSULT} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
-            <a className="btn btn-outline-light btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR</a>
-          </div>
-          <div className="cta-actor"><AppDemo script="overview" caption="Ilustrasi CorePR dengan data contoh." /></div>
-        </div>
-      </div>
-    </section>
+    { id: "kontak", label: "Kontak", chapter: "Mulai cerita Anda", tone: "plain", content: <>
+    <Closing title="Ada kabar yang ingin diketahui publik?" text="Ceritakan kebutuhan Anda. Konsultasi awal gratis, biasanya kami balas di hari kerja yang sama." href={WA_CONSULT} />
     <SiteFooter />
     </> },
   ];

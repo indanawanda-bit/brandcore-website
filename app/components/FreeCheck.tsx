@@ -1,4 +1,5 @@
 "use client";
+import Write from "./Write";
 import { useState } from "react";
 import { WhatsApp } from "./Icons";
 import { CheckCircle2 } from "lucide-react";
@@ -18,7 +19,7 @@ export default function FreeCheck() {
   return <section className="section" aria-labelledby="cek-title"><div className="shell">
     <div className="freecheck" data-reveal>
       <div className="freecheck-copy">
-        <h2 id="cek-title" className="section-title">Minta rekomendasi media, gratis</h2>
+        <h2 id="cek-title" className="section-title"><Write text="Minta rekomendasi media, gratis" /></h2>
         <p>Ceritakan brand dan kebutuhan Anda. Tim kami membalas lewat WhatsApp dengan daftar media yang cocok dan estimasi biayanya, tanpa kewajiban membeli.</p>
         <ul className="ticks-list">{["Daftar media sesuai target", "Estimasi biaya yang jelas", "Saran sudut berita"].map(t => <li key={t}><CheckCircle2 size={18} aria-hidden="true" />{t}</li>)}</ul>
       </div>

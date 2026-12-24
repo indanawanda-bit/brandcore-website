@@ -1,4 +1,5 @@
 "use client";
+import Write from "./Write";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { MEDIA_NETWORK, mediaFavicon } from "../lib/media";
 import { Check, Pause, Play } from "./Icons";
@@ -41,7 +42,7 @@ export default function ReleaseStory() {
   return <div className="rs" ref={ref} data-step={step} data-live={live} data-paused={paused || undefined}>
     <div className="rs-copy">
       <div data-reveal>
-        <h2 id="alur-title" className="section-title">Dari naskah sampai laporan, dalam satu alur</h2>
+        <h2 id="alur-title" className="section-title"><Write text="Dari naskah sampai laporan, dalam satu alur" /></h2>
         <p className="rs-lead">Anda tahu posisi setiap rilis: sedang ditulis, sudah dikirim, atau sudah tayang.</p>
       </div>
       <ol className="rs-steps">{STEPS.map((s, i) => <li key={s.t} data-on={i === step || undefined}>

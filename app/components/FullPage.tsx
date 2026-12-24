@@ -1,9 +1,32 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { countUp } from "./Motion";
+import { ChapterThread, ScrollThread } from "./StoryThread";
 import { StoryFlight } from "./storyFlight";
 
-export type FullPagePanel = { id: string; label: string; tone?: "hero" | "tint" | "plain"; content: ReactNode };
+/** Langit satu bab: warna dasar, lalu dua cahaya [x%, y%, kekuatan 0-1]: marun lembut dan terang hangat. */
+type Sky = [base: string, rose: [number, number, number], light: [number, number, number]];
+/* Cerita warnanya: kabar yang belum terdengar (redup), makin terang sampai laporan di tangan, lalu hangat di penutup. */
+const SKIES: Record<string, Sky> = {
+  beranda: ["#f1e8e9", [88, 4, 1], [18, 88, .35]],
+  layanan: ["#f4eced", [6, 30, .95], [80, 96, .5]],
+  katalog: ["#f7f0f0", [20, 100, .85], [92, 20, .6]],
+  alur: ["#faf4f3", [62, 104, .75], [26, 4, .8]],
+  prinsip: ["#fffcfa", [104, 92, .5], [28, 26, 1]],
+  harga: ["#fdf7f5", [96, 40, .6], [8, 10, .9]],
+  media: ["#fffbf9", [84, 0, .6], [30, 80, 1]],
+  klien: ["#fffcfa", [30, -6, .5], [80, 60, 1]],
+  liputan: ["#fdf6f4", [0, 30, .6], [76, 20, 1]],
+  sektor: ["#fcf5f3", [4, 88, .65], [70, 8, 1]],
+  tim: ["#fffbf9", [50, 108, .5], [30, 18, 1]],
+  rekomendasi: ["#fdf7f5", [98, 96, .6], [40, 20, 1]],
+  insight: ["#fffcfa", [104, 20, .5], [20, 50, 1]],
+  faq: ["#fdf5f4", [80, -4, .65], [16, 70, 1]],
+  kontak: ["#fbeeef", [66, 34, 1], [16, 20, 1]]
+};
+const DAY = SKIES.prinsip;
+
+export type FullPagePanel = { id: string; label: string; /** Nama bab di benang cerita. */ chapter: string; tone?: "hero" | "tint" | "plain"; content: ReactNode };
 
 /* Mode satu bagian per layar hanya untuk layar yang cukup lebar dan tinggi.
    HP dan layar pendek memakai gulir biasa (lebih aman untuk sentuhan dan keyboard virtual). */
@@ -18,13 +41,14 @@ const isTyping = (el: EventTarget | null) => {
 /**
  * Beranda bergaya "satu bagian per layar": halaman tidak bergulir panjang, tetapi berpindah
  * antarbagian dengan transisi halus. Navigasi di kanan: logo BrandCore (ke bagian berikutnya)
- * dan titik per bagian. Mendukung roda mouse/trackpad, tombol panah/PageUp/PageDown/Spasi/Home/End,
+ * dan benang maroon dengan satu simpul per bab. Latar ikut berubah pelan di tiap bab. Mendukung roda mouse/trackpad, tombol panah/PageUp/PageDown/Spasi/Home/End,
  * usapan di layar sentuh lebar, tautan #id, dan prefers-reduced-motion.
  * Bagian yang isinya lebih tinggi dari layar bisa digulir di dalamnya dulu sebelum pindah.
  */
 export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
-  const [on, setOn] = useState(false);
+  const [on, setOn] = useState<boolean>();
   const [active, setActive] = useState(0);
+  const [reading, setReading] = useState(0); // bab yang sedang dibaca saat gulir biasa
   const activeRef = useRef(0);
   const rootRef = useRef<HTMLDivElement>(null);
   const lockUntil = useRef(0);
@@ -39,6 +63,14 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
 
   const panelEl = (i: number) => rootRef.current?.querySelectorAll<HTMLElement>(":scope > .fp-panel")[i];
 
+  /* Judul menulis dirinya setiap kali babnya dibuka. */
+  const write = (i: number) => {
+    const titles = Array.from(panelEl(i)?.querySelectorAll<HTMLElement>(".write") || []);
+    titles.forEach(t => t.classList.remove("is-in", "write-now"));
+    void rootRef.current?.offsetHeight;
+    titles.forEach(t => t.classList.add("is-in"));
+  };
+
   /* Putar ulang animasi masuk isi bagian saat pertama kali dibuka. */
   const replay = (i: number) => {
     if (seen.current.has(i)) return;
@@ -46,7 +78,7 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     const p = panelEl(i);
     if (!p || !document.documentElement.classList.contains("motion")) return;
     /* Pemeran utama (data-actor) datang lewat penerbangan, jadi pembungkusnya tidak ikut animasi masuk. */
-    const items = Array.from(p.querySelectorAll<HTMLElement>("[data-reveal]")).filter(el => el.classList.contains("stagger") || !(el.matches("[data-actor]") || el.querySelector("[data-actor]")));
+    const items = Array.from(p.querySelectorAll<HTMLElement>("[data-reveal]:not(.write)")).filter(el => el.classList.contains("stagger") || !(el.matches("[data-actor]") || el.querySelector("[data-actor]")));
     items.forEach(el => el.classList.remove("is-in"));
     void p.offsetHeight;
     setTimeout(() => items.forEach(el => { el.classList.add("is-in"); el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp); }), 420);
@@ -66,7 +98,7 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
       const old = panelEl(prev);
       if (opts.still || reduced() || !layerRef.current || !old || !p) flight.current?.land();
       else (flight.current ||= new StoryFlight(layerRef.current)).fly(old, p, next > prev);
-      replay(next);
+      write(next); replay(next);
     }
     if (!opts.fromHash) {
       const id = panels[next].id;
@@ -255,12 +287,16 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     go(target);
   };
 
+  const [base, rose, light] = (!on && reduced() ? DAY : SKIES[panels[on ? active : order[reading] ?? 0]?.id]) || DAY;
+  const glow = ([x, y, k]: [number, number, number]) => ({ transform: `translate(${x}vw, ${y}vh) scale(3)`, opacity: k });
+
   return <>
     <div ref={rootRef} className={"fp" + (on ? " fp-on" : "")}>
+      <div className="sky" aria-hidden="true" style={{ backgroundColor: base }}><i className="sky-rose" style={glow(rose)} /><i className="sky-light" style={glow(light)} /></div>
       {panels.map((p, i) => {
         const state = i === active ? "now" : i < active ? "past" : "next";
         return <div key={p.id} id={"bagian-" + p.id} data-index={i} data-label={p.label}
-          className={"fp-panel fp-" + (p.tone || "plain")} data-state={on ? state : undefined} hidden={!order.includes(i) || undefined}
+          className={"fp-panel fp-" + (p.tone || "plain")} style={{ "--panel-bg": (SKIES[p.id] || DAY)[0] } as CSSProperties} data-state={on ? state : undefined} hidden={!order.includes(i) || undefined}
           aria-hidden={on && i !== active ? true : undefined}>
           <div className="fp-inner">{p.content}</div>
         </div>;
@@ -268,21 +304,16 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
       {on && <div ref={layerRef} className="fly" aria-hidden="true" />}
     </div>
 
-    {on && <nav className="fp-rail fp-rail-full" aria-label="Bagian halaman">
+    {on && <nav className="fp-rail" aria-label="Bab halaman">
       <button type="button" className={"fp-logo" + (last ? " is-last" : "")} onClick={e => { if (e.detail) e.currentTarget.blur(); next(); }}
         aria-label={last ? "Kembali ke bagian pertama" : "Ke bagian berikutnya: " + upcoming?.label}>
         <img src="/brandcore-logo.png" alt="" width="138" height="155" />
         <svg className="fp-logo-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         <span className="fp-tip">{last ? "Kembali ke atas" : "Berikutnya: " + upcoming?.label}</span>
       </button>
-      <ol className="fp-dots">
-        {panels.map((p, i) => order.includes(i) && <li key={p.id}>
-          <button type="button" className="fp-dot" aria-current={i === active ? "true" : undefined} onClick={e => { if (e.detail) e.currentTarget.blur(); go(i); }} aria-label={"Ke bagian " + p.label}>
-            <span className="fp-tip">{p.label}</span>
-          </button>
-        </li>)}
-      </ol>
+      <ChapterThread chapters={order.map(i => panels[i].chapter)} at={Math.max(0, order.indexOf(active))} onPick={k => go(order[k])} />
     </nav>}
+    {on === false && <ScrollThread onReach={setReading} find={() => order.map(i => ({ el: panelEl(i)!, label: panels[i].chapter })).filter(x => x.el)} />}
   </>;
 }
 
