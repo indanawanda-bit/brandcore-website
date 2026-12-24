@@ -98,7 +98,7 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     const fromHash = () => {
       const id = decodeURIComponent(location.hash.slice(1));
       if (!id) return;
-      const el = document.getElementById(id);
+      const el = document.getElementById(id) || document.getElementById("bagian-" + id);
       const p = el?.closest<HTMLElement>(".fp-panel");
       const i = p ? Number(p.dataset.index) : -1;
       if (i >= 0) {
