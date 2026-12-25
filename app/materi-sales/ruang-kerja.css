@@ -288,7 +288,7 @@ html.sw-lock{overflow:hidden}
 .sw-inline :is(select,input){flex:1;min-width:0}
 .sw-inline .btn{flex:none}
 .sw .sw-write .sw-hint{margin-top:0}
-.sw-write>.sw-submit{margin-top:0}
+.sw-write>.sw-submit{position:sticky;bottom:-40px;margin:0 -24px;padding:12px 24px;background:#fff;border-top:1px solid var(--line)}
 .sw-link p{margin:4px 0 12px;color:var(--ink-2)}
 .ms-alt{margin-top:14px;line-height:1.7}
 .ms-alt .textlink{margin:0;padding:0;border:0;background:none;cursor:pointer}
@@ -385,6 +385,7 @@ html.sw-lock{overflow:hidden}
   .sw-row-side{margin-left:auto}
   .sw-drawer-box>header{padding-left:16px}
   .sw-drawer-body{padding:16px 16px 40px}
+  .sw-write>.sw-submit{margin-inline:-16px;padding-inline:16px}
   .sw-ask{padding-inline:16px}
   .sw-target{grid-template-columns:1fr 1fr}
   .sw-kanban{grid-template-columns:repeat(6,264px);margin-inline:-16px;padding-inline:16px}

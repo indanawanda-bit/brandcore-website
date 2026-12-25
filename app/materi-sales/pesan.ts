@@ -8,48 +8,47 @@ export const PLACEHOLDERS = [
 ];
 
 export type Template = { id: string; name: string; status: Status; subject: string; body: string };
-// Gaya dan isi perkenalan mengikuti templat LinkedIn milik Wanda. Jangan memakai klaim seperti "terbesar" atau "nomor satu",
-// dan jangan menyiratkan kita mengamati orangnya ("saya lihat", "di data kami", menyebut jabatan seperti membaca profil).
-const HELLO = "Halo [sapaan], salam kenal ya! Semoga pesan ini tidak mengganggu.";
-const ABOUT = "Saya [pengirim] dari BrandCore, agency digital PR. Kami juga sedang mengembangkan CorePR, tools untuk membantu tim PR mengelola pekerjaannya di satu platform. Mulai dari bikin siaran pers, sistem approval, distribusi, rekap, monitoring sampai reporting dilakukan di satu tempat.";
-const DEMO = "Kalau tertarik, saya bisa tunjukkan akun demo untuk lihat-lihat fitur tools kami sebagai bahan pertimbangan juga.";
-const OTHER = "Kalau bukan [anda] yang menangani, boleh diarahkan ke rekan yang tepat ya.";
-const THANKS = "Terima kasih! 😊";
+// Nada: hangat dan singkat, seperti templat LinkedIn milik Wanda. Satu pesan berisi satu ajakan yang mudah dijawab.
+// Jangan memakai klaim seperti "terbesar" atau "nomor satu", dan jangan menyiratkan kita mengamati orangnya ("saya lihat", "di data kami").
+// 2.000+ media = 1.682 media online + 440 Homeless Media di database CorePR, 25 Des 2026. Video 40 detik ada di menu Materi.
+const HELLO = "Halo [sapaan], salam kenal ya. Saya [pengirim] dari BrandCore, agency digital PR dengan jaringan 2.000+ media di Indonesia.";
+const TOOLS = "Karena itu kami membuat CorePR, tools untuk tim PR. Siaran pers, approval, pesanan media, sampai laporan hasil tayangnya dikerjakan di satu tempat.";
+const OTHER = "Kalau bukan [anda] yang menangani, boleh diarahkan ke rekan yang tepat ya. Terima kasih! 😊";
 export const TEMPLATES: Template[] = [
-  { id: "perkenalan", name: "Perkenalan", status: "baru", subject: "Salam kenal dari BrandCore untuk [perusahaan]",
-    body: `${HELLO}\n\n${ABOUT} [manfaat]\n\nKalau boleh tahu, sekarang tim PR [perusahaan] pakai tools apa untuk mengelola operasional PR sehari-hari? ${DEMO}\n\n${OTHER}\n\n${THANKS}` },
+  { id: "perkenalan", name: "Perkenalan", status: "baru", subject: "Salam kenal dari BrandCore untuk tim PR [perusahaan]",
+    body: `${HELLO}\n\n[manfaat]\n\n${TOOLS}\n\nBoleh saya kirim video singkatnya untuk tim PR [perusahaan]? Hanya 40 detik.\n\n${OTHER}` },
   { id: "perkenalan-agensi", name: "Perkenalan untuk agensi", status: "baru", subject: "Salam kenal dari BrandCore untuk [perusahaan]",
-    body: `${HELLO}\n\n${ABOUT} [manfaat]\n\nKalau boleh tahu, sekarang tim [perusahaan] pakai tools apa untuk mengelola pekerjaan PR para klien? ${DEMO}\n\n${OTHER}\n\n${THANKS}` },
+    body: `${HELLO}\n\n[manfaat]\n\nKarena itu kami membuat CorePR. Siaran pers, pesanan media, dan laporan tiap klien tersimpan di tempatnya masing-masing.\n\nBoleh saya kirim video singkatnya untuk tim [perusahaan]? Hanya 40 detik.\n\n${OTHER}` },
   { id: "undangan-demo", name: "Perkenalan singkat dan akun demo", status: "baru", subject: "Undangan melihat demo CorePR untuk [perusahaan]",
-    body: `Halo [sapaan], salam kenal ya!\n\nSaya [pengirim] dari BrandCore, agency digital PR. Kami sedang mengembangkan CorePR, tools untuk tim PR. Bikin siaran pers, approval, distribusi, monitoring, sampai reporting jadi di satu tempat.\n\nKalau [anda] tertarik, saya kirim undangan akun demo ya. Isinya data contoh, jadi aman dicoba.\n\n${THANKS}` },
+    body: `${HELLO}\n\nKami membuat CorePR, tools untuk tim PR. Siaran pers, approval, pesanan media, sampai laporan hasil tayangnya dikerjakan di satu tempat.\n\nMau coba langsung? Saya bisa kirim undangan akun demo. Isinya data contoh, jadi bebas dicoba-coba.\n\n${OTHER}` },
   { id: "sambungkan", name: "Minta disambungkan ke PIC", status: "baru", subject: "Mohon diteruskan ke [sapaan], [perusahaan]",
-    body: `Halo, salam kenal ya! Semoga pesan ini tidak mengganggu.\n\n${ABOUT}\n\nSaya ingin mengenalkan CorePR ke [sapaan], atau ke tim yang menangani PR di [perusahaan]. Boleh dibantu disambungkan, atau diberi tahu kontak yang tepat?\n\n${THANKS}` },
+    body: `Halo, salam kenal ya. Saya [pengirim] dari BrandCore, agency digital PR dengan jaringan 2.000+ media di Indonesia.\n\nSaya ingin mengenalkan CorePR, tools untuk tim PR, ke [sapaan] atau rekan yang menangani PR di [perusahaan].\n\nBoleh dibantu disambungkan, atau diberi tahu kontak yang tepat? Terima kasih! 😊` },
   { id: "perkenalan-inggris", name: "Perkenalan bahasa Inggris", status: "baru", subject: "Introduction from BrandCore",
-    body: `Hello [nama], nice to meet you! I hope this message finds you well.\n\nI am [pengirim] from BrandCore, a digital PR agency in Indonesia. We are also developing CorePR, a tool that helps PR teams manage their work on one platform: writing press releases, approvals, distribution, recaps, monitoring, and reporting.\n\nMay I ask what tools the PR team at [perusahaan] currently uses for day-to-day PR operations? If you are interested, I would be happy to show you a demo account.\n\nIf someone else handles this, could you point me to the right colleague?\n\nThank you! 😊` },
+    body: `Hello [nama], nice to meet you. I am [pengirim] from BrandCore, a digital PR agency with a network of 2,000+ media in Indonesia.\n\nPR teams often lose time contacting media one by one and compiling the coverage afterwards. That is why we built CorePR, a tool where press releases, approvals, media orders, and coverage reports are handled in one place.\n\nMay I send a short video for the PR team at [perusahaan]? It is only 40 seconds.\n\nIf someone else handles this, please feel free to point me to the right colleague. Thank you! 😊` },
   { id: "tindak-lanjut", name: "Tindak lanjut pertama", status: "dihubungi", subject: "Menyambung pesan sebelumnya, [perusahaan]",
-    body: `Halo [sapaan], ini [pengirim] dari BrandCore, mau menyambung pesan sebelumnya ya.\n\nBarangkali [anda] sempat, penjelasan singkat soal CorePR ada di sini:\nhttps://www.brandcore.id/products/corepr\n\nKalau mau lihat-lihat fiturnya langsung, saya bisa tunjukkan akun demo. Atau kalau [perusahaan] sedang ada rencana publikasi, boleh cerita ke saya juga.\n\n${THANKS}` },
+    body: `Halo [sapaan], ini [pengirim] dari BrandCore, menyambung pesan sebelumnya ya.\n\nKalau lebih enak lihat langsung, saya bisa siapkan akun demo CorePR untuk tim [perusahaan]. Isinya data contoh, jadi bebas dicoba-coba.\n\nMau saya kirim undangannya? Penjelasan singkatnya juga ada di sini:\nhttps://www.brandcore.id/products/corepr\n\nTerima kasih! 😊` },
   { id: "tindak-lanjut-akhir", name: "Tindak lanjut terakhir", status: "dihubungi", subject: "Pesan terakhir dari BrandCore untuk [perusahaan]",
-    body: `Halo [sapaan], ini [pengirim] dari BrandCore. Ini pesan terakhir dari saya ya, supaya tidak mengganggu.\n\nKalau suatu saat [perusahaan] butuh tools PR atau bantuan publikasi, silakan balas pesan ini kapan saja. Dengan senang hati saya bantu.\n\nTerima kasih, semoga lancar pekerjaannya! 😊` },
+    body: `Halo [sapaan], ini [pengirim] dari BrandCore. Saya tidak akan kirim pesan lagi setelah ini, supaya tidak mengganggu.\n\nKalau suatu saat [perusahaan] butuh bantuan publikasi atau tools untuk tim PR, balas saja pesan ini. Dengan senang hati saya bantu.\n\nSemoga lancar pekerjaannya! 😊` },
   { id: "setelah-demo", name: "Setelah demo", status: "demo", subject: "Terima kasih sudah melihat demo CorePR",
-    body: `Halo [sapaan], terima kasih sudah meluangkan waktu untuk lihat demo CorePR ya!\n\nKalau boleh tahu, fitur mana yang paling kepakai untuk tim [perusahaan]? Kalau ada yang masih membingungkan, tanya saja, nanti saya bantu jelaskan.\n\nKalau sudah cocok, saya siapkan penawarannya ya.\n\n${THANKS}` },
+    body: `Halo [sapaan], terima kasih sudah meluangkan waktu untuk lihat demo CorePR ya!\n\nDari yang sudah dilihat, bagian mana yang paling membantu kerja tim [perusahaan]? Nanti saya siapkan penawaran yang sesuai kebutuhannya.\n\nTerima kasih! 😊` },
   { id: "tindak-lanjut-penawaran", name: "Tindak lanjut penawaran", status: "penawaran", subject: "Penawaran BrandCore untuk [perusahaan]",
-    body: `Halo [sapaan], ini [pengirim] dari BrandCore. Mau memastikan, penawaran untuk [perusahaan] sudah bisa dibuka ya?\n\nKalau ada yang mau disesuaikan atau ditanyakan, kabari saya saja. Kalau sudah cocok, saya siapkan langkah berikutnya.\n\n${THANKS}` },
+    body: `Halo [sapaan], ini [pengirim] dari BrandCore, mau menyambung soal penawaran untuk [perusahaan].\n\nAda bagian yang mau disesuaikan, misalnya paket atau pilihan medianya? Kabari saya saja, nanti saya perbarui penawarannya.\n\nTerima kasih! 😊` },
   { id: "testimoni", name: "Terima kasih dan minta testimoni", status: "deal", subject: "Terima kasih dari BrandCore",
-    body: `Halo [sapaan], terima kasih banyak sudah bekerja sama dengan BrandCore!\n\nKalau berkenan, boleh minta satu atau dua kalimat soal pengalaman [anda]? Saya akan izin dulu sebelum menampilkannya di website kami.\n\n${THANKS}` },
+    body: `Halo [sapaan], terima kasih banyak sudah bekerja sama dengan BrandCore!\n\nKalau berkenan, boleh minta satu atau dua kalimat soal pengalaman [anda]? Saya akan izin dulu sebelum menampilkannya di website kami.\n\nTerima kasih! 😊` },
   { id: "menyapa-lagi", name: "Menyapa lagi", status: "gagal", subject: "Apa kabar, [perusahaan]?",
-    body: `Halo [sapaan], apa kabar? Ini [pengirim] dari BrandCore.\n\nDulu kita sempat ngobrol soal publikasi [perusahaan]. Kalau sekarang ada rencana publikasi lagi, atau sedang cari tools untuk tim PR, saya senang bantu.\n\n${THANKS}` }
+    body: `Halo [sapaan], apa kabar? Ini [pengirim] dari BrandCore.\n\nDulu kita sempat ngobrol soal publikasi [perusahaan]. Kalau sekarang ada rencana publikasi lagi, atau sedang cari tools untuk tim PR, saya senang bantu.\n\nTerima kasih! 😊` }
 ];
 
 export type SegmentId = "umum" | "agensi" | "instansi" | "hotel" | "kesehatan" | "pendidikan" | "brand" | "keuangan";
 export const SEGMENTS: { id: SegmentId; name: string; match: RegExp; body: string }[] = [
-  { id: "agensi", name: "Agensi", match: /agensi|agency/i, body: "Kalau pegang beberapa klien, pekerjaan tiap klien juga tersimpan di tempatnya masing-masing." },
-  { id: "instansi", name: "Instansi, BUMN, asosiasi", match: /bumn|bumd|instansi|pemerintah|dinas|kementerian|asosiasi|komunitas/i, body: "Cocok juga untuk publikasi program dan laporan ke pimpinan." },
-  { id: "hotel", name: "Hotel dan wisata", match: /hotel|wisata|resort|resor\b|rekreasi/i, body: "Cocok juga untuk publikasi acara, promo, dan program terbaru." },
-  { id: "kesehatan", name: "Klinik, rumah sakit, farmasi", match: /klinik|rumah sakit|kesehatan|farmasi|healthcare/i, body: "Cocok juga untuk publikasi layanan baru dan edukasi kesehatan." },
-  { id: "pendidikan", name: "Kampus dan sekolah", match: /kampus|sekolah|pendidikan|universitas/i, body: "Cocok juga untuk publikasi prestasi, penerimaan siswa atau mahasiswa baru, dan kegiatan kampus." },
-  { id: "keuangan", name: "Keuangan dan teknologi", match: /bank|keuangan|fintech|asuransi|teknologi|telekomunikasi|startup|ventura|logistik/i, body: "Cocok juga untuk tim komunikasi yang perlu merangkum pemberitaan dalam satu laporan." },
-  { id: "brand", name: "Kuliner, ritel, kecantikan, fashion", match: /kuliner|kopi|resto|ritel|kecantikan|kosmetik|parfum|fashion|fesyen|fmcg|makanan|minuman/i, body: "Cocok juga untuk publikasi produk baru, promo, dan pembukaan gerai." },
-  { id: "umum", name: "Perusahaan lainnya", match: /$^/, body: "Cocok juga untuk perusahaan yang rutin mengirim siaran pers." }
+  { id: "agensi", name: "Agensi", match: /agensi|agency/i, body: "Kalau memegang beberapa klien, yang sering menyita waktu itu memesan media satu per satu, lalu menyusun laporan untuk tiap klien." },
+  { id: "instansi", name: "Instansi, BUMN, asosiasi", match: /bumn|bumd|instansi|pemerintah|dinas|kementerian|asosiasi|komunitas/i, body: "Kegiatan humas biasanya padat. Yang sering menyita waktu itu menghubungi media satu per satu, lalu merekap beritanya untuk laporan ke pimpinan." },
+  { id: "hotel", name: "Hotel dan wisata", match: /hotel|wisata|resort|resor\b|rekreasi/i, body: "Hotel dan tempat wisata biasanya punya banyak kabar, dari acara sampai promo. Yang sering menyita waktu itu menghubungi media satu per satu, lalu merekap hasil tayangnya." },
+  { id: "kesehatan", name: "Klinik, rumah sakit, farmasi", match: /klinik|rumah sakit|kesehatan|farmasi|healthcare/i, body: "Kabar layanan baru dan edukasi kesehatan biasanya perlu disetujui dulu sebelum tayang. Yang sering menyita waktu itu menunggu approval, menghubungi media, lalu merekap hasil tayangnya." },
+  { id: "pendidikan", name: "Kampus dan sekolah", match: /kampus|sekolah|pendidikan|universitas/i, body: "Kampus dan sekolah biasanya punya banyak kabar, dari prestasi sampai penerimaan siswa baru. Yang sering menyita waktu itu menghubungi media satu per satu, lalu merekap hasil tayangnya." },
+  { id: "keuangan", name: "Keuangan dan teknologi", match: /bank|keuangan|fintech|asuransi|teknologi|telekomunikasi|startup|ventura|logistik/i, body: "Siaran pers biasanya perlu melewati beberapa approval dulu. Yang sering menyita waktu itu menunggu persetujuan, menghubungi media, lalu merekap hasil tayangnya." },
+  { id: "brand", name: "Kuliner, ritel, kecantikan, fashion", match: /kuliner|kopi|resto|ritel|kecantikan|kosmetik|parfum|fashion|fesyen|fmcg|makanan|minuman/i, body: "Produk baru, promo, dan pembukaan gerai biasanya perlu cepat dikabarkan. Yang sering menyita waktu itu menghubungi media satu per satu, lalu merekap hasil tayangnya." },
+  { id: "umum", name: "Perusahaan lainnya", match: /$^/, body: "Yang sering menyita waktu tim PR itu menghubungi media satu per satu, lalu merekap hasil tayangnya untuk laporan." }
 ];
 /** Dibaca dari baris "Segmen:" di catatan; kalau tidak ada, dari nama perusahaan. */
 export function segmentOf(l: Pick<Lead, "notes" | "company">): SegmentId {

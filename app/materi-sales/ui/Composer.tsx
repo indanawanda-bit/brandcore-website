@@ -10,6 +10,8 @@ import { Err, useDesk } from "./parts";
 
 type Props = { lead: Lead; channel: Channel; activities: Activity[] | null; loadError: string; onLogged: (a: Activity[]) => void };
 
+const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "end" });
+
 /** Menunggu riwayat dulu: template awal bergantung pada berapa kali lead sudah dihubungi. */
 export default function Composer(p: Props) {
   if (p.loadError) return <Err>{p.loadError}</Err>;
@@ -73,7 +75,7 @@ function Editor({ lead, channel, activities, onLogged }: Props & { activities: A
         : <><a className="btn btn-primary btn-sm" href={gmailLink(lead.email, msg.subject, msg.body)} target="_blank" rel="noopener noreferrer" onClick={() => setSent(true)}><Mail size={17} aria-hidden="true" /> Buka di Gmail</a>
           <a className="btn btn-secondary btn-sm" href={mailLink(lead.email, msg.subject, msg.body)} onClick={() => setSent(true)}>Aplikasi email lain</a></>}
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => navigator.clipboard.writeText(msg.body).then(() => { setState({ copied: true }); setSent(true); }, () => {})}><CopyIcon size={16} aria-hidden="true" /> {state.copied ? "Tersalin" : "Salin pesan"}</button></div>
-    {sent ? <section className="sw-sent" aria-live="polite"><h3>Pesannya sudah terkirim?</h3>
+    {sent ? <section className="sw-sent" aria-live="polite" ref={reveal}><h3>Pesannya sudah terkirim?</h3>
       {future && <label className="sw-check"><input type="checkbox" checked={remind} onChange={e => setRemind(e.target.checked)} /> Ingatkan follow-up {shortDate(next, today)}</label>}
       <Err>{state.error}</Err>
       <div className="sw-submit"><button type="button" className="btn btn-primary btn-sm" disabled={state.busy} onClick={log}>{state.busy ? "Mencatat..." : "Catat sebagai kegiatan"}</button><button type="button" className="btn btn-secondary btn-sm" onClick={() => setSent(false)}>Belum dikirim</button></div></section>
