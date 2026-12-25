@@ -62,7 +62,7 @@ export function toDay(v: Cell): string | null {
 }
 
 const toStatus = (v: string): Status => /deal|won|menang|closed won/.test(v) ? "deal" : /gagal|lost|batal|tolak/.test(v) ? "gagal" : /penawaran|proposal|quot/.test(v) ? "penawaran" : /demo|meeting/.test(v) ? "demo" : /^(sudah )?(di)?hubungi|^contacted|follow/.test(v) ? "dihubungi" : "baru";
-const toSource = (v: string): Source => /linked/.test(v) ? "linkedin" : /wa\b|whats/.test(v) ? "wa" : /refer|kenalan/.test(v) ? "referral" : "lainnya";
+const toSource = (v: string): Source => /linked/.test(v) ? "linkedin" : /wa\b|whats/.test(v) ? "wa" : /refer|kenalan/.test(v) ? "referral" : /web|asha/.test(v) ? "website" : "lainnya";
 
 /** Judul kolom dikenali dari namanya, jadi urutan dan bahasanya bebas. */
 export function toRows(table: Cell[][]): { rows: ImportRow[]; used: string[]; ignored: string[] } | null {

@@ -1,5 +1,5 @@
 export type Status = "baru" | "dihubungi" | "demo" | "penawaran" | "deal" | "gagal";
-export type Source = "linkedin" | "wa" | "referral" | "lainnya";
+export type Source = "linkedin" | "wa" | "referral" | "website" | "lainnya";
 export type ActivityType = "chat" | "telepon" | "email" | "demo" | "penawaran" | "catatan" | "status";
 export type Member = { id: string; name: string; email: string | null; role: "admin" | "sales"; active: boolean; ready: boolean; last_login_at: string | null };
 export type Lead = {
@@ -18,7 +18,7 @@ export type Result<T> = { data: T; error?: undefined; signedOut?: undefined } | 
 
 export const STATUS: Record<Status, string> = { baru: "Baru", dihubungi: "Dihubungi", demo: "Demo", penawaran: "Penawaran", deal: "Deal", gagal: "Gagal" };
 export const STATUSES = Object.keys(STATUS) as Status[];
-export const SOURCE: Record<Source, string> = { linkedin: "LinkedIn", wa: "WhatsApp", referral: "Referral", lainnya: "Lainnya" };
+export const SOURCE: Record<Source, string> = { linkedin: "LinkedIn", wa: "WhatsApp", referral: "Referral", website: "Website", lainnya: "Lainnya" };
 export const SOURCES = Object.keys(SOURCE) as Source[];
 export const ACTIVITY: Record<ActivityType, string> = { chat: "Chat", telepon: "Telepon", email: "Email", demo: "Demo", penawaran: "Kirim penawaran", catatan: "Catatan", status: "Ubah status" };
 export const METRICS: { key: keyof Numbers; label: string }[] = [
