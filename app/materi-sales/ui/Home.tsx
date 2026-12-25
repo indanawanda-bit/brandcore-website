@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { ACTIVITY, METRICS, SOURCE, SOURCES, STATUS, addDays, dayOf, isComplete, isDue, isOpen, isStale, leadName, monthName, relativeDay, rupiah, shortDate, staleDays, type BoardRow, type Lead, type Numbers, type Recent, type Status } from "../types";
 import type { Go } from "./SalesBar";
 import { AreaChart, Bars, Segmented, type Point } from "./charts";
-import { FollowUp, StatusPill, WaButton, WhoSelect, useDesk } from "./parts";
+import { ContactIcons, FollowUp, StatusPill, WhoSelect, useDesk } from "./parts";
 
 const ZERO: Numbers = { leads: 0, contacted: 0, demos: 0, deals: 0 };
 const sum = (rows: Numbers[]) => rows.reduce((a, r) => ({ leads: a.leads + r.leads, contacted: a.contacted + r.contacted, demos: a.demos + r.demos, deals: a.deals + r.deals }), ZERO);
@@ -27,7 +27,7 @@ function LeadRows({ leads, side, today }: { leads: Lead[]; side: (l: Lead) => Re
       <button type="button" className="sw-row" onClick={() => open(l.id)}>
         <span className="sw-row-main"><b>{leadName(l)}</b><small>{[l.name && l.company, admin && !who && data.members.find(m => m.id === l.owner_id)?.name].filter(Boolean).join(", ") || (l.last_touch_at ? `Terakhir ${relativeDay(dayOf(l.last_touch_at), today)}` : "Belum dihubungi")}</small></span>
         <StatusPill status={l.status} /><span className="sw-row-side">{side(l)}</span>
-      </button><WaButton lead={l} />
+      </button><ContactIcons lead={l} />
     </li>)}</ul>
     {leads.length > 5 && <button type="button" className="sw-more" onClick={() => setAll(!all)}>{all ? "Tampilkan lebih sedikit" : `Lihat semua (${leads.length})`}</button>}
   </>;

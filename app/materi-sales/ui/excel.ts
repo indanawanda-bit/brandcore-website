@@ -3,7 +3,7 @@ import { SOURCE, STATUS, dayOf, digits, showPhone, type Lead, type Source, type 
 export type ImportRow = { name: string; company: string; title: string; phone: string; email: string; source: Source; status: Status; notes: string; value: number | null; next_follow_up: string | null; created: string | null };
 type Cell = string | number | boolean | Date | null;
 
-export const COLUMNS = ["Nama PIC", "Jabatan", "Nama perusahaan", "WhatsApp", "Email", "Sumber", "Status", "Perkiraan nilai", "Follow-up berikutnya", "Tanggal masuk", "Catatan"];
+export const COLUMNS = ["Nama PIC", "Jabatan", "Nama perusahaan", "Nomor telepon", "Email", "Sumber", "Status", "Perkiraan nilai", "Follow-up berikutnya", "Tanggal masuk", "Catatan"];
 const WIDTHS = [24, 26, 30, 18, 28, 12, 13, 17, 21, 15, 44];
 const head = (titles: string[]) => titles.map(value => ({ value, fontWeight: "bold" as const, backgroundColor: "#92283a", textColor: "#ffffff" }));
 const text = (value: string) => ({ value, type: String });

@@ -1,8 +1,8 @@
 "use client";
-import { X } from "lucide-react";
+import { Check, Copy as CopyIcon, Mail, Phone, X } from "lucide-react";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { WhatsApp } from "../../components/Icons";
-import { STATUS, daysBetween, isDue, isOpen, leadName, shortDate, type Lead, type Result, type Status, type Workspace } from "../types";
+import { STATUS, contactsOf, daysBetween, isDue, isOpen, leadName, shortDate, type Contact, type Lead, type Result, type Status, type Workspace } from "../types";
 
 export type Desk = {
   data: Workspace;
@@ -47,11 +47,35 @@ export function Drawer({ title, sub, onClose, children }: { title: string; sub?:
 
 export const StatusPill = ({ status }: { status: Status }) => <span className={`sw-pill sw-${status}`}>{STATUS[status]}</span>;
 
-export function WaButton({ lead, full }: { lead: Lead; full?: boolean }) {
-  if (!lead.phone) return null;
-  return <a className={`sw-wa${full ? " sw-wa-full" : ""}`} href={`https://wa.me/${lead.phone}`} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} aria-label={`Chat WhatsApp ${leadName(lead)}`}>
-    <WhatsApp size={18} />{full && "WhatsApp"}</a>;
+const ICON = { wa: <WhatsApp size={18} />, telepon: <Phone size={17} aria-hidden="true" />, email: <Mail size={17} aria-hidden="true" /> };
+const newTab = (c: Contact) => c.kind === "wa" ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
+/** Ikon kontak: WhatsApp untuk nomor HP, telepon untuk nomor kantor, amplop untuk email. */
+function ContactLink({ lead, contact: c }: { lead: Lead; contact: Contact }) {
+  return <a className={`sw-link sw-link-${c.kind}`} href={c.href} {...newTab(c)} onClick={e => e.stopPropagation()} title={`${c.label}: ${c.text}`} aria-label={`${c.label} ${leadName(lead)}`}>{ICON[c.kind]}</a>;
 }
+
+function Copy({ text }: { text: string }) {
+  const [done, setDone] = useState(false);
+  useEffect(() => { if (!done) return; const t = setTimeout(() => setDone(false), 1600); return () => clearTimeout(t); }, [done]);
+  return <button type="button" className={`sw-copy${done ? " sw-copied" : ""}`} title={done ? "Tersalin" : "Salin"} aria-label={done ? "Tersalin" : `Salin ${text}`}
+    onClick={async e => { e.stopPropagation(); try { await navigator.clipboard.writeText(text); setDone(true); } catch { /* peramban menolak akses papan klip */ } }}>
+    {done ? <Check size={16} aria-hidden="true" /> : <CopyIcon size={15} aria-hidden="true" />}</button>;
+}
+
+/** Hanya ikon, untuk kartu Papan dan daftar di Beranda. */
+export const ContactIcons = ({ lead }: { lead: Lead }) => <span className="sw-links">{contactsOf(lead).map(c => <ContactLink key={c.kind} lead={lead} contact={c} />)}</span>;
+
+/** Ikon, isi kontak, dan tombol salin, untuk tabel Leads. */
+export function ContactLines({ lead }: { lead: Lead }) {
+  const list = contactsOf(lead);
+  if (!list.length) return <span className="sw-mute">Belum ada</span>;
+  return <>{list.map(c => <span key={c.kind} className="sw-line"><ContactLink lead={lead} contact={c} /><span title={c.text}>{c.kind === "email" ? <>{c.text.split("@")[0]}@<wbr />{c.text.split("@")[1]}</> : c.text}</span><Copy text={c.text} /></span>)}</>;
+}
+
+/** Tombol besar di panel lead. */
+export const ContactButtons = ({ lead }: { lead: Lead }) => <div className="sw-contact">{contactsOf(lead).map(c => <span key={c.kind} className="sw-line">
+  <a className={c.kind === "wa" ? "sw-wa-full" : "btn btn-secondary btn-sm"} href={c.href} {...newTab(c)} title={c.label} aria-label={`${c.label} ${c.text}`}>{ICON[c.kind]}<span>{c.text}</span></a><Copy text={c.text} /></span>)}</div>;
 
 export function FollowUp({ lead, today }: { lead: Lead; today: string }) {
   if (!isOpen(lead)) return <span className="sw-mute">Selesai</span>;

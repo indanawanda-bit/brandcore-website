@@ -49,4 +49,22 @@ export const isDue = (l: Lead, today: string) => isOpen(l) && !!l.next_follow_up
 
 export const rupiah = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
 export const digits = (s: string) => s.replace(/\D/g, "");
-export const showPhone = (p: string) => p.startsWith("62") ? `0${p.slice(2)}`.replace(/(\d{4})(\d{4})(\d+)/, "$1 $2 $3") : p;
+/** Kode area dua angka (021, 022, 024, 031, 061); kode area lain tiga angka. */
+const SHORT_AREA = /^(21|22|24|31|61)/;
+export const showPhone = (p: string) => {
+  if (!p.startsWith("62")) return p;
+  const n = `0${p.slice(2)}`, area = SHORT_AREA.test(p.slice(2)) ? 3 : 4, rest = n.slice(area), cut = rest.length < 7 ? 3 : 4;
+  return [n.slice(0, area), rest.slice(0, cut), rest.slice(cut)].filter(Boolean).join(" ");
+};
+export type Contact = { kind: "wa" | "telepon" | "email"; label: string; text: string; href: string };
+/** Satu-satunya tempat yang menentukan jenis nomor. WhatsApp hanya untuk nomor HP Indonesia (0811 sampai 0899); 0800 dan nomor kantor cuma bisa ditelepon. */
+export function contactsOf(l: Pick<Lead, "phone" | "email">): Contact[] {
+  const list: Contact[] = [];
+  if (/^628[1-9]\d{7,10}$/.test(l.phone)) list.push({ kind: "wa", label: "Chat WhatsApp", text: showPhone(l.phone), href: `https://wa.me/${l.phone}` });
+  else if (l.phone) {
+    const special = /^6280/.test(l.phone);
+    list.push({ kind: "telepon", label: /^62800/.test(l.phone) ? "Telepon bebas pulsa" : special ? "Telepon layanan" : /^62[2-79]/.test(l.phone) ? "Telepon kantor" : "Telepon", text: showPhone(l.phone), href: special ? `tel:0${l.phone.slice(2)}` : `tel:+${l.phone}` });
+  }
+  if (l.email) list.push({ kind: "email", label: "Kirim email", text: l.email, href: `mailto:${l.email}` });
+  return list;
+}
