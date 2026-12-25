@@ -173,6 +173,13 @@ create or replace function sales.board(p_month date, p_me sales.members) returns
   from s where p_me.role = 'admin' or s.id = p_me.id
 $$;
 
+-- Jumlah kegiatan per hari dan per pemilik lead, 12 minggu terakhir (untuk grafik di Beranda).
+create or replace function sales.activity_days(p_me sales.members) returns jsonb language sql stable set search_path = '' as $$
+  select coalesce(jsonb_agg(jsonb_build_object('day', q.day, 'owner_id', q.owner_id, 'n', q.n) order by q.day), '[]'::jsonb) from (
+    select (a.happened_at at time zone 'Asia/Jakarta')::date as day, a.owner_id, count(*)::int as n from sales.activities a
+    where a.type <> 'status' and a.happened_at >= now() - interval '86 days' and (p_me.role = 'admin' or a.owner_id = p_me.id) group by 1, 2) q
+$$;
+
 create or replace function sales.own_lead(p_id uuid, p_me sales.members) returns sales.leads language plpgsql set search_path = '' as $$
 declare l sales.leads;
 begin
@@ -252,7 +259,7 @@ begin
     v_month := date_trunc('month', coalesce((d->>'month')::date, sales.today()))::date;
     if p_action = 'board' then return jsonb_build_object('month', v_month, 'board', sales.board(v_month, me)); end if;
     return jsonb_build_object(
-      'me', sales.member_json(me), 'today', sales.today(), 'month', v_month, 'board', sales.board(v_month, me),
+      'me', sales.member_json(me), 'today', sales.today(), 'month', v_month, 'board', sales.board(v_month, me), 'activity_days', sales.activity_days(me),
       'members', (select coalesce(jsonb_agg(sales.member_json(x) order by x.active desc, x.name), '[]'::jsonb) from sales.members x where me.role = 'admin' or x.id = me.id),
       'leads', (select coalesce(jsonb_agg(sales.lead_json(x) order by x.created_at desc), '[]'::jsonb) from sales.leads x where me.role = 'admin' or x.owner_id = me.id),
       'recent', (select coalesce(jsonb_agg(q.j order by q.created_at desc), '[]'::jsonb) from (

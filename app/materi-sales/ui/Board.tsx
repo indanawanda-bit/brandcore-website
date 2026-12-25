@@ -76,7 +76,7 @@ export default function Board() {
 
   const face = (l: Lead) => <>
     <button type="button" className="sw-kard-name">{leadName(l)}</button>
-    {l.name && l.company && <small>{l.company}</small>}
+    {l.name && <small>{[l.title, l.company].filter(Boolean).join(", ")}</small>}
     <div className="sw-kard-meta">{isOpen(l) && l.next_follow_up && <FollowUp lead={l} today={data.today} />}{l.value ? <span>{rupiah(l.value)}</span> : null}{admin && !who && <span className="sw-mute">{data.members.find(m => m.id === l.owner_id)?.name}</span>}</div>
   </>;
 
