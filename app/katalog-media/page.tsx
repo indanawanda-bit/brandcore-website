@@ -19,7 +19,7 @@ export default async function KatalogMediaPage() {
     <section className="page-hero mk-hero"><div className="shell">
       <Breadcrumbs path="katalog-media" />
       <div><h1><Write now text="Katalog media dan harga publikasi" /></h1>
-      <p className="lead">Bandingkan Traffic, DA/DR, dan harga Press Release atau Advertorial. Klik Beli, lalu selesaikan pesanan di CorePR.</p></div>
+      <p className="lead"><strong className="lead-line">Urusan PR, seperti belanja di marketplace.</strong> Bandingkan Traffic, DA/DR, dan harga Press Release atau Advertorial. Klik Beli, lalu bayar dan pantau pesanannya di CorePR.</p></div>
       <div className="ss-actor"><WallFace /></div>
     </div></section>
     <section className="section mk-section" aria-label="Daftar media"><div className="shell">

@@ -1,4 +1,5 @@
 import Write from "../../components/Write";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { pageMetadata, pageLd, SITE_URL as SITE, WA_URL } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
@@ -8,8 +9,8 @@ import FareBoard from "../../components/FareBoard";
 import Closing from "../../components/Closing";
 import PageStory from "../../components/PageStory";
 import { ChatFace } from "../../components/StoryFaces";
-import { ArrowUpRight, Plus } from "../../components/Icons";
-import { Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays, Leaf } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Plus } from "../../components/Icons";
+import { Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays, Leaf, Newspaper, ReceiptText, ShoppingCart, FileCheck2 } from "lucide-react";
 
 const FEATURE_ICONS = [Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays];
 
@@ -25,6 +26,14 @@ const features = [
   ["Monitoring keyword", "Pantau artikel berdasarkan keyword organisasi atau klien dan tinjau hasil pencocokan."],
   ["Aktivitas & kalender PR", "Catat aktivitas PR, rencanakan agenda, dan kelola pekerjaan komunikasi dalam satu alur."]
 ];
+
+/* Hanya alur yang benar ada di aplikasi (dicek 25 Des 2026). Jangan menulis "satu-satunya" atau "terbesar". */
+const shopping = [
+  [Newspaper, "Pilih media", "Cari media online atau akun Homeless Media, lalu bandingkan sesuai target Anda."],
+  [ReceiptText, "Harga terlihat di depan", "Harga layanan tampil di katalog sebelum Anda memesan."],
+  [ShoppingCart, "Masukkan keranjang, bayar", "Pesan beberapa media sekaligus. Bayar dengan Kredit Layanan, transfer BCA, atau QRIS."],
+  [FileCheck2, "Pantau sampai tayang", "Lihat status tiap media di Pesanan Saya, lalu unduh laporannya."]
+] as const;
 
 const steps = [
   ["Pilih campaign", "Hubungkan publikasi dengan press release atau campaign yang relevan."],
@@ -65,6 +74,14 @@ export default function CorePRPage() {
         </div>
         <AppDemo script="distribution" caption="Ilustrasi CorePR dengan data contoh: pilih media, bayar, pantau status tayang, lalu unduh laporan." />
       </div></section>
+
+      <section className="section" aria-labelledby="belanja-title">
+        <div className="shell">
+          <div className="section-head center" data-reveal><h2 className="section-title" id="belanja-title"><Write text="Urusan PR, seperti belanja di marketplace" /></h2><p>Tidak perlu bertanya harga ke media satu per satu. Semuanya dipesan dan dipantau dari CorePR.</p></div>
+          <ul className="features features-4 stagger" data-reveal>{shopping.map(([I, t, d]) => <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>)}</ul>
+          <p className="center-link"><Link className="textlink" href="/katalog-media">Lihat katalog media <ArrowRight size={16} aria-hidden="true" /></Link></p>
+        </div>
+      </section>
 
       <section className="section section-tint" aria-labelledby="otomatis-title">
         <div className="shell split">

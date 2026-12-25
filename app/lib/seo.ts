@@ -24,7 +24,7 @@ export type PageSeo = {
 export const SEO: Record<string, PageSeo> = {
   "": {
     title: "Digital PR Agency & Agency PR Indonesia",
-    description: "BrandCore adalah Digital PR Agency dan agency PR di Indonesia: jasa press release, distribusi media online, media monitoring, SEO, dan manajemen reputasi untuk perusahaan, instansi pemerintah, dan agensi.",
+    description: "Digital PR Agency dan agency PR di Indonesia. Urusan PR, seperti belanja di marketplace: pilih media, lihat harga, pesan press release, dan pantau sampai tayang.",
     keyword: "Digital PR Agency",
     name: "Beranda"
   },
@@ -58,7 +58,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "katalog-media": {
     title: "Katalog Media Online: Harga Press Release & Advertorial",
-    description: "Daftar media online lengkap dengan Traffic, DA/DR, serta harga Press Release dan Advertorial. Pilih media sendiri, bandingkan, lalu pesan langsung lewat CorePR.",
+    description: "Belanja media seperti di marketplace: bandingkan Traffic, DA/DR, serta harga Press Release dan Advertorial, lalu pesan langsung lewat CorePR.",
     keyword: "harga press release media online",
     name: "Katalog Media",
     faq: [
@@ -142,7 +142,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "products/corepr": {
     title: "CorePR: Aplikasi Manajemen PR & Distribusi Media",
-    description: "CorePR adalah aplikasi manajemen PR dari BrandCore: pesan distribusi media, kelola publikasi, pantau berita, dan buat laporan PR dalam satu dasbor.",
+    description: "CorePR adalah aplikasi manajemen PR dari BrandCore: pesan media seperti belanja di marketplace, pantau berita, dan buat laporan PR dalam satu dasbor.",
     keyword: "aplikasi manajemen PR",
     name: "CorePR"
   },
