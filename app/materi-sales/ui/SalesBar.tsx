@@ -38,7 +38,7 @@ export default function SalesBar({ name, admin, active, go, onPassword }: { name
       {name ? <>
         <button type="button" className="sw-user-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}><b aria-hidden="true">{name.slice(0, 1).toUpperCase()}</b><span>{name}<small>{admin ? "Admin" : "Sales"}</small></span></button>
         {menu && <div className="sw-menu">
-          {onPassword && <button type="button" onClick={() => { setMenu(false); setSide(false); onPassword(); }}><KeyRound size={17} aria-hidden="true" /> Ganti password</button>}
+          {onPassword && <button type="button" onClick={() => { setMenu(false); setSide(false); onPassword(); }}><KeyRound size={17} aria-hidden="true" /> Nama dan password</button>}
           <form action={logout}><button type="submit"><LogOut size={17} aria-hidden="true" /> Keluar</button></form>
         </div>}
       </> : <form action={logout}><button className="btn btn-secondary btn-sm" type="submit">Masuk dengan akun</button></form>}

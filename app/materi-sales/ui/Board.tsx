@@ -35,7 +35,7 @@ export default function Board() {
   };
 
   const down = (e: PointerEvent<HTMLElement>, lead: Lead) => {
-    if (e.button !== 0 || (e.target as HTMLElement).closest("select,a")) return;
+    if (e.button !== 0 || (e.target as HTMLElement).closest("select,a,.sw-ci")) return;
     const card = e.currentTarget, touch = e.pointerType !== "mouse", x0 = e.clientX, y0 = e.clientY, box = card.getBoundingClientRect();
     let last = { x: x0, y: y0 }, frame = 0, timer = 0;
     skipClick.current = false;
@@ -89,7 +89,7 @@ export default function Board() {
         const all = leads.filter(l => statusOf(l) === s), limit = shown[s] || PAGE, value = all.reduce((a, l) => a + (l.value || 0), 0);
         return <section key={s} data-status={s} className={`sw-col${drag?.over === s ? " sw-over" : ""}`} aria-label={`${STATUS[s]}, ${all.length} leads`}>
           <header><span className={`sw-pill sw-${s}`}>{STATUS[s]}</span><b>{all.length}</b>{value > 0 && <small>{rupiah(value)}</small>}</header>
-          <ul>{all.slice(0, limit).map(l => <li key={l.id} className={`sw-kard${drag?.id === l.id ? " sw-gone" : ""}${moved[l.id] ? " sw-saving" : ""}`} onPointerDown={e => down(e, l)} onClick={e => { if (!(e.target as HTMLElement).closest("select,a") && (e.detail === 0 || !skipClick.current)) open(l.id); }} onContextMenu={e => { if (live.current) e.preventDefault(); }}>
+          <ul>{all.slice(0, limit).map(l => <li key={l.id} className={`sw-kard${drag?.id === l.id ? " sw-gone" : ""}${moved[l.id] ? " sw-saving" : ""}`} onPointerDown={e => down(e, l)} onClick={e => { if (!(e.target as HTMLElement).closest("select,a,.sw-ci") && (e.detail === 0 || !skipClick.current)) open(l.id); }} onContextMenu={e => { if (live.current) e.preventDefault(); }}>
             {face(l)}
             <div className="sw-kard-foot"><select value={statusOf(l)} disabled={!!moved[l.id]} aria-label={`Status ${leadName(l)}`} onChange={e => move(l, e.target.value as Status)}>{STATUSES.map(x => <option key={x} value={x}>{STATUS[x]}</option>)}</select><ContactIcons lead={l} /></div>
           </li>)}</ul>

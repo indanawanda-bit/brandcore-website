@@ -81,7 +81,7 @@ export async function logout() {
 
 /** Hak akses tiap perintah diperiksa di database; daftar ini hanya menutup perintah masuk/aktivasi. */
 const ALLOWED = new Set(["load", "board", "lead_get", "lead_save", "lead_status", "lead_delete", "activity_add", "activity_delete", "leads_import",
-  "password", "member_active", "member_transfer", "target_save"]);
+  "password", "name_save", "template_save", "member_active", "member_transfer", "target_save"]);
 
 export async function sales<T>(action: string, data: Record<string, unknown> = {}): Promise<Result<T>> {
   if (!ALLOWED.has(action)) return { error: "Perintah tidak dikenal." };

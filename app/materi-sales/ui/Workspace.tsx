@@ -2,6 +2,7 @@
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sales } from "../actions";
+import type { Channel } from "../pesan";
 import type { LeadDetail, Result, Workspace as Data } from "../types";
 import Board from "./Board";
 import Home from "./Home";
@@ -21,6 +22,8 @@ export default function Workspace({ initial }: { initial: Data }) {
   const wanted = params.get("tab");
   const tab: Tab = wanted === "leads" || wanted === "papan" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
   const panel = params.get("panel");
+  const wantsText = params.get("tulis");
+  const write: Channel | null = wantsText === "wa" || wantsText === "email" ? wantsText : null;
   const seen = params.get("lihat");
   const focus: Focus | undefined = tab === "leads" && (seen === "due" || seen === "kurang") ? seen : undefined;
   const here = tabHref(tab, focus);
@@ -50,9 +53,10 @@ export default function Workspace({ initial }: { initial: Data }) {
   }, [refresh]);
 
   const go: Go = (t, focus) => { history.pushState(null, "", tabHref(t, focus)); pushed.current = false; scrollTo(0, 0); };
-  const open = (id: string) => {
+  const open = (id: string, write?: Channel) => {
     const q = new URLSearchParams(here.split("?")[1]);
     q.set("panel", id);
+    if (write) q.set("tulis", write);
     if (panel) history.replaceState(null, "", `?${q}`);
     else { history.pushState(null, "", `?${q}`); pushed.current = true; }
   };
@@ -74,7 +78,7 @@ export default function Workspace({ initial }: { initial: Data }) {
         {tab === "papan" && <Board />}
         {tab === "tim" && <Team />}
       </main>
-      {panel === "impor" ? <ImportDrawer /> : panel === "password" ? <PasswordDrawer /> : panel ? <LeadDrawer key={panel} id={panel} /> : null}
+      {panel === "impor" ? <ImportDrawer /> : panel === "password" ? <PasswordDrawer /> : panel ? <LeadDrawer key={panel} id={panel} write={write} /> : null}
     </div>
   </DeskProvider>;
 }

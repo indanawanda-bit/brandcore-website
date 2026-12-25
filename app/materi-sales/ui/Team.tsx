@@ -5,6 +5,7 @@ import { WhatsApp } from "../../components/Icons";
 import { invite } from "../actions";
 import { METRICS, addDays, dayOf, isOpen, monthName, relativeDay, rupiah, type BoardRow, type Member } from "../types";
 import { Progress } from "./Home";
+import Templates from "./Templates";
 import { Drawer, Err, useDesk } from "./parts";
 
 const hasScore = (b: BoardRow) => b.leads + b.contacted + b.demos + b.deals > 0;
@@ -44,6 +45,8 @@ export default function Team() {
         <span className="sw-row-main"><b>{m.name}{m.id === data.me.id && " (saya)"}</b><small>{m.email}</small></span>
         <span className={`sw-pill ${!m.active ? "sw-gagal" : m.ready ? "sw-deal" : "sw-penawaran"}`}>{!m.active ? "Nonaktif" : !m.ready ? "Belum buat password" : m.role === "admin" ? "Admin" : "Aktif"}</span>
         <span className="sw-row-side">{m.last_login_at ? `Masuk ${relativeDay(dayOf(m.last_login_at), data.today)}` : "Belum pernah masuk"}</span></button></li>)}</ul></section>
+
+    <Templates />
 
     {panel === "baru" && <NewMember onClose={() => setPanel(null)} refresh={refresh} />}
     {panel && panel !== "baru" && <MemberPanel member={data.members.find(m => m.id === panel.id) || panel} onClose={() => setPanel(null)} />}
@@ -112,7 +115,7 @@ function MemberPanel({ member, onClose }: { member: Member; onClose: () => void 
   const act = async (fn: () => Promise<{ error?: string }>, ok: string) => { setBusy(true); setError(""); setDone(""); const r = await fn(); setBusy(false); if (r.error) setError(r.error); else setDone(ok); };
   return <Drawer title={member.name} sub={member.email} onClose={onClose}>
     {link ? <ShareLink link={link} /> : <>
-      {self ? <p>Ini akun Anda. Password bisa diganti dari menu nama di kanan atas.</p> : member.active && <section className="sw-block"><h3>{member.ready ? "Lupa password" : "Belum membuat password"}</h3>
+      {self ? <p>Ini akun Anda. Nama dan password bisa diganti dari menu nama Anda di kiri bawah.</p> : member.active && <section className="sw-block"><h3>{member.ready ? "Lupa password" : "Belum membuat password"}</h3>
         <p>{member.ready ? "Buat tautan baru supaya bisa mengganti password sendiri. Password lama tetap berlaku sampai tautannya dipakai." : "Tautan sebelumnya hilang atau kedaluwarsa? Buat yang baru."}</p>
         <button type="button" className="btn btn-secondary btn-sm" disabled={busy} onClick={async () => { setBusy(true); setError(""); const r = await invite({ id: member.id }); setBusy(false); if (r.data) setLink({ name: member.name, url: linkOf(r.data.code) }); else setError(r.error || ""); }}>Buat tautan password</button></section>}
       <section className="sw-block"><h3>Leads yang masih berjalan: {openLeads}</h3>

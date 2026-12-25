@@ -2,6 +2,7 @@
 import { Check, Copy as CopyIcon, Mail, Phone, X } from "lucide-react";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { WhatsApp } from "../../components/Icons";
+import type { Channel } from "../pesan";
 import { STATUS, contactsOf, daysBetween, isDue, isOpen, leadName, shortDate, type Contact, type Lead, type Result, type Status, type Workspace } from "../types";
 
 export type Desk = {
@@ -10,7 +11,8 @@ export type Desk = {
   /** Pilihan admin: id sales yang sedang dilihat, atau "" untuk semua. */
   who: string;
   setWho: (id: string) => void;
-  open: (lead: string) => void;
+  /** `write` langsung membuka pesan yang sudah terisi. */
+  open: (lead: string, write?: Channel) => void;
   close: () => void;
   run: <T>(action: string, input?: Record<string, unknown>) => Promise<Result<T>>;
   refresh: () => Promise<void>;
@@ -48,14 +50,16 @@ export function Drawer({ title, sub, onClose, children }: { title: string; sub?:
 export const StatusPill = ({ status }: { status: Status }) => <span className={`sw-pill sw-${status}`}>{STATUS[status]}</span>;
 
 const ICON = { wa: <WhatsApp size={18} />, telepon: <Phone size={17} aria-hidden="true" />, email: <Mail size={17} aria-hidden="true" /> };
-const newTab = (c: Contact) => c.kind === "wa" ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
-/** Ikon kontak: WhatsApp untuk nomor HP, telepon untuk nomor kantor, amplop untuk email. */
+/** Ikon kontak: WhatsApp untuk nomor HP dan amplop untuk email membuka pesan yang sudah terisi; nomor kantor langsung ditelepon. */
 function ContactLink({ lead, contact: c }: { lead: Lead; contact: Contact }) {
-  return <a className={`sw-link sw-link-${c.kind}`} href={c.href} {...newTab(c)} onClick={e => e.stopPropagation()} title={`${c.label}: ${c.text}`} aria-label={`${c.label} ${leadName(lead)}`}>{ICON[c.kind]}</a>;
+  const { open } = useDesk();
+  const kind = c.kind, common = { className: `sw-ci sw-ci-${kind}`, title: `${c.label}: ${c.text}`, "aria-label": `${c.label} ${leadName(lead)}` };
+  return kind === "telepon" ? <a {...common} href={c.href} onClick={e => e.stopPropagation()}>{ICON[kind]}</a>
+    : <button {...common} type="button" onClick={e => { e.stopPropagation(); open(lead.id, kind); }}>{ICON[kind]}</button>;
 }
 
-function Copy({ text }: { text: string }) {
+export function Copy({ text }: { text: string }) {
   const [done, setDone] = useState(false);
   useEffect(() => { if (!done) return; const t = setTimeout(() => setDone(false), 1600); return () => clearTimeout(t); }, [done]);
   return <button type="button" className={`sw-copy${done ? " sw-copied" : ""}`} title={done ? "Tersalin" : "Salin"} aria-label={done ? "Tersalin" : `Salin ${text}`}
@@ -74,8 +78,13 @@ export function ContactLines({ lead }: { lead: Lead }) {
 }
 
 /** Tombol besar di panel lead. */
-export const ContactButtons = ({ lead }: { lead: Lead }) => <div className="sw-contact">{contactsOf(lead).map(c => <span key={c.kind} className="sw-line">
-  <a className={c.kind === "wa" ? "sw-wa-full" : "btn btn-secondary btn-sm"} href={c.href} {...newTab(c)} title={c.label} aria-label={`${c.label} ${c.text}`}>{ICON[c.kind]}<span>{c.text}</span></a><Copy text={c.text} /></span>)}</div>;
+export function ContactButtons({ lead }: { lead: Lead }) {
+  const { open } = useDesk();
+  return <div className="sw-contact">{contactsOf(lead).map(c => {
+    const kind = c.kind, common = { className: kind === "wa" ? "sw-wa-full" : "btn btn-secondary btn-sm", title: c.label, "aria-label": `${c.label} ${c.text}` }, inner = <>{ICON[kind]}<span>{c.text}</span></>;
+    return <span key={kind} className="sw-line">{kind === "telepon" ? <a {...common} href={c.href}>{inner}</a> : <button {...common} type="button" onClick={() => open(lead.id, kind)}>{inner}</button>}<Copy text={c.text} /></span>;
+  })}</div>;
+}
 
 export function FollowUp({ lead, today }: { lead: Lead; today: string }) {
   if (!isOpen(lead)) return <span className="sw-mute">Selesai</span>;
