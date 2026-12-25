@@ -2,7 +2,7 @@
  * Daftar materi sales di /materi-sales (halaman berpassword).
  *
  * Repo ini publik, jadi berkasnya TIDAK disimpan di sini, melainkan di Vercel Blob privat.
- * Mengganti versi: unggah berkas baru ke Blob dengan nama baru (mis. deck/CorePR-Deck-Sales-v11.pdf),
+ * Mengganti versi: unggah berkas baru ke Blob dengan nama baru (mis. deck/CorePR-Deck-Sales-v12.pdf),
  * lalu ubah pathname, version, updated, dan bytes di bawah. Lihat README bagian "Materi sales".
  */
 export type SalesFile = { id: string; label: string; pathname: string; bytes: number };
@@ -52,23 +52,23 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Presentasi CorePR",
         description: "Slide untuk calon klien agensi, perusahaan, dan pemerintah. Ke klien, kirim yang PDF, karena file PowerPoint berisi catatan pembicara.",
-        version: "v10", updated: "2026-12-25", pages: "29 slide", coverShape: "wide",
+        version: "v11", updated: "2026-12-25", pages: "29 slide", coverShape: "wide",
         cover: { id: "sampul-deck", label: "sampul", pathname: "sampul/deck-v9.jpg", bytes: 0 },
         preview: "deck-pdf",
         files: [
-          { id: "deck-pdf", label: "PDF", pathname: "deck/CorePR-Deck-Sales-v10.pdf", bytes: 1530801 },
-          { id: "deck-pptx", label: "PowerPoint", pathname: "deck/CorePR-Deck-Sales-v10.pptx", bytes: 4812788 }
+          { id: "deck-pdf", label: "PDF", pathname: "deck/CorePR-Deck-Sales-v11.pdf", bytes: 1530436 },
+          { id: "deck-pptx", label: "PowerPoint", pathname: "deck/CorePR-Deck-Sales-v11.pptx", bytes: 4813109 }
         ]
       },
       {
         title: "Ringkasan 1 halaman",
         description: "Fitur, harga paket, dan biaya media dalam satu halaman. Versi gambar enak dikirim lewat WhatsApp.",
-        version: "v3", updated: "2026-12-25", pages: "1 halaman", coverShape: "tall",
-        cover: { id: "sampul-ringkasan", label: "sampul", pathname: "sampul/ringkasan-v3.jpg", bytes: 0 },
+        version: "v4", updated: "2026-12-25", pages: "1 halaman", coverShape: "tall",
+        cover: { id: "sampul-ringkasan", label: "sampul", pathname: "sampul/ringkasan-v4.jpg", bytes: 0 },
         preview: "ringkasan-pdf",
         files: [
-          { id: "ringkasan-pdf", label: "PDF", pathname: "ringkas/Ringkasan-CorePR-v3.pdf", bytes: 37357 },
-          { id: "ringkasan-jpg", label: "gambar", pathname: "ringkas/Ringkasan-CorePR-v3.jpg", bytes: 337530 }
+          { id: "ringkasan-pdf", label: "PDF", pathname: "ringkas/Ringkasan-CorePR-v4.pdf", bytes: 37619 },
+          { id: "ringkasan-jpg", label: "gambar", pathname: "ringkas/Ringkasan-CorePR-v4.jpg", bytes: 361918 }
         ]
       },
       {
@@ -193,23 +193,23 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Panduan presentasi",
         description: "Kalimat siap ucap per slide, pembagian waktu, dan jawaban untuk pertanyaan calon klien.",
-        version: "v3", updated: "2026-12-25", pages: "12 halaman", internal: true, coverShape: "tall",
+        version: "v4", updated: "2026-12-25", pages: "12 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-panduan", label: "sampul", pathname: "sampul/panduan-v1.jpg", bytes: 0 },
         preview: "panduan-pdf",
         files: [
-          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v3.pdf", bytes: 998381 },
-          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v3.docx", bytes: 570250 }
+          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v4.pdf", bytes: 988879 },
+          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v4.docx", bytes: 977905 }
         ]
       },
       {
         title: "Skrip chat WhatsApp",
-        description: "19 pesan siap salin, dari membuka obrolan sampai follow-up.",
-        version: "v2", updated: "2026-12-24", pages: "4 halaman", internal: true, coverShape: "tall",
-        cover: { id: "sampul-whatsapp", label: "sampul", pathname: "sampul/whatsapp-v2.jpg", bytes: 0 },
+        description: "20 pesan siap salin, dari membuka obrolan sampai follow-up.",
+        version: "v3", updated: "2026-12-25", pages: "4 halaman", internal: true, coverShape: "tall",
+        cover: { id: "sampul-whatsapp", label: "sampul", pathname: "sampul/whatsapp-v3.jpg", bytes: 0 },
         preview: "whatsapp-pdf",
         files: [
-          { id: "whatsapp-docx", label: "Word", pathname: "panduan/Skrip-WhatsApp-v2.docx", bytes: 48656 },
-          { id: "whatsapp-pdf", label: "PDF", pathname: "panduan/Skrip-WhatsApp-v2.pdf", bytes: 53951 }
+          { id: "whatsapp-docx", label: "Word", pathname: "panduan/Skrip-WhatsApp-v3.docx", bytes: 48784 },
+          { id: "whatsapp-pdf", label: "PDF", pathname: "panduan/Skrip-WhatsApp-v3.pdf", bytes: 55730 }
         ]
       },
       {
