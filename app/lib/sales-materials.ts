@@ -2,7 +2,7 @@
  * Daftar materi sales di /materi-sales (halaman berpassword).
  *
  * Repo ini publik, jadi berkasnya TIDAK disimpan di sini, melainkan di Vercel Blob privat.
- * Mengganti versi: unggah berkas baru ke Blob dengan nama baru (mis. deck/CorePR-Deck-Sales-v10.pdf),
+ * Mengganti versi: unggah berkas baru ke Blob dengan nama baru (mis. deck/CorePR-Deck-Sales-v11.pdf),
  * lalu ubah pathname, version, updated, dan bytes di bawah. Lihat README bagian "Materi sales".
  */
 export type SalesFile = { id: string; label: string; pathname: string; bytes: number };
@@ -52,23 +52,23 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Presentasi CorePR",
         description: "Slide untuk calon klien agensi, perusahaan, dan pemerintah. Ke klien, kirim yang PDF, karena file PowerPoint berisi catatan pembicara.",
-        version: "v9", updated: "2026-12-24", pages: "29 slide", coverShape: "wide",
+        version: "v10", updated: "2026-12-25", pages: "29 slide", coverShape: "wide",
         cover: { id: "sampul-deck", label: "sampul", pathname: "sampul/deck-v9.jpg", bytes: 0 },
         preview: "deck-pdf",
         files: [
-          { id: "deck-pdf", label: "PDF", pathname: "deck/CorePR-Deck-Sales-v9.pdf", bytes: 1529648 },
-          { id: "deck-pptx", label: "PowerPoint", pathname: "deck/CorePR-Deck-Sales-v9.pptx", bytes: 4680957 }
+          { id: "deck-pdf", label: "PDF", pathname: "deck/CorePR-Deck-Sales-v10.pdf", bytes: 1530801 },
+          { id: "deck-pptx", label: "PowerPoint", pathname: "deck/CorePR-Deck-Sales-v10.pptx", bytes: 4812788 }
         ]
       },
       {
         title: "Ringkasan 1 halaman",
         description: "Fitur, harga paket, dan biaya media dalam satu halaman. Versi gambar enak dikirim lewat WhatsApp.",
-        version: "v2", updated: "2026-12-24", pages: "1 halaman", coverShape: "tall",
-        cover: { id: "sampul-ringkasan", label: "sampul", pathname: "sampul/ringkasan-v2.jpg", bytes: 0 },
+        version: "v3", updated: "2026-12-25", pages: "1 halaman", coverShape: "tall",
+        cover: { id: "sampul-ringkasan", label: "sampul", pathname: "sampul/ringkasan-v3.jpg", bytes: 0 },
         preview: "ringkasan-pdf",
         files: [
-          { id: "ringkasan-pdf", label: "PDF", pathname: "ringkas/Ringkasan-CorePR-v2.pdf", bytes: 36813 },
-          { id: "ringkasan-jpg", label: "gambar", pathname: "ringkas/Ringkasan-CorePR-v2.jpg", bytes: 322692 }
+          { id: "ringkasan-pdf", label: "PDF", pathname: "ringkas/Ringkasan-CorePR-v3.pdf", bytes: 37357 },
+          { id: "ringkasan-jpg", label: "gambar", pathname: "ringkas/Ringkasan-CorePR-v3.jpg", bytes: 337530 }
         ]
       },
       {
@@ -193,12 +193,12 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Panduan presentasi",
         description: "Kalimat siap ucap per slide, pembagian waktu, dan jawaban untuk pertanyaan calon klien.",
-        version: "v2", updated: "2026-12-24", pages: "12 halaman", internal: true, coverShape: "tall",
+        version: "v3", updated: "2026-12-25", pages: "12 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-panduan", label: "sampul", pathname: "sampul/panduan-v1.jpg", bytes: 0 },
         preview: "panduan-pdf",
         files: [
-          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v2.pdf", bytes: 997034 },
-          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v2.docx", bytes: 568294 }
+          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v3.pdf", bytes: 998381 },
+          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v3.docx", bytes: 570250 }
         ]
       },
       {
@@ -214,13 +214,13 @@ export const SALES_GROUPS: SalesGroup[] = [
       },
       {
         title: "Tanya jawab klien",
-        description: "23 jawaban siap pakai, termasuk soal PPN, termin, dan kontrak.",
-        version: "v2", updated: "2026-12-24", pages: "3 halaman", internal: true, coverShape: "tall",
+        description: "24 jawaban siap pakai, termasuk soal PPN, termin, kontrak, dan ESG.",
+        version: "v3", updated: "2026-12-25", pages: "3 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-tanya", label: "sampul", pathname: "sampul/tanya-v2.jpg", bytes: 0 },
         preview: "tanya-pdf",
         files: [
-          { id: "tanya-pdf", label: "PDF", pathname: "panduan/Tanya-Jawab-Klien-v2.pdf", bytes: 55168 },
-          { id: "tanya-docx", label: "Word", pathname: "panduan/Tanya-Jawab-Klien-v2.docx", bytes: 48646 }
+          { id: "tanya-pdf", label: "PDF", pathname: "panduan/Tanya-Jawab-Klien-v3.pdf", bytes: 56596 },
+          { id: "tanya-docx", label: "Word", pathname: "panduan/Tanya-Jawab-Klien-v3.docx", bytes: 48815 }
         ]
       },
       {
@@ -236,10 +236,10 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Manual book CorePR",
         description: "Panduan kerja admin dan pengetahuan produk: fitur, harga, dan tanya jawab.",
-        version: "v1", updated: "2026-12-20", pages: "29 halaman", internal: true, coverShape: "tall",
+        version: "v2", updated: "2026-12-25", pages: "29 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-manual", label: "sampul", pathname: "sampul/manual-v1.jpg", bytes: 0 },
         preview: "manual-pdf",
-        files: [{ id: "manual-pdf", label: "PDF", pathname: "manual/Buku-Panduan-CorePR-v1.pdf", bytes: 3260495 }]
+        files: [{ id: "manual-pdf", label: "PDF", pathname: "manual/Buku-Panduan-CorePR-v2.pdf", bytes: 3424530 }]
       }
     ]
   }
