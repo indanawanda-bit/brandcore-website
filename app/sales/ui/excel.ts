@@ -1,4 +1,4 @@
-import { SOURCE, STATUS, dayOf, digits, showPhone, type Lead, type Source, type Status } from "../types";
+import { SOURCE, STATUS, attendanceLabel, clock, dayOf, digits, fullDay, monthName, showPhone, type Lead, type Recap, type Source, type Status } from "../types";
 
 export type ImportRow = { name: string; company: string; title: string; phone: string; email: string; source: Source; status: Status; notes: string; value: number | null; next_follow_up: string | null; created: string | null };
 type Cell = string | number | boolean | Date | null;
@@ -17,6 +17,23 @@ export function exportLeads(leads: Lead[], owner: (id: string) => string) {
   const rows = leads.map(l => [text(l.name), text(l.title), text(l.company), text(showPhone(l.phone).replace(/ /g, "")), text(l.email), text(SOURCE[l.source]), text(STATUS[l.status]),
     l.value ? { value: l.value, type: Number, format: "#,##0" } : null, text(l.next_follow_up || ""), text(dayOf(l.created_at)), text(l.notes), text(owner(l.owner_id))]);
   return write([head([...COLUMNS, "Sales"]), ...rows] as never, [...WIDTHS, 18], `Leads-BrandCore-${dayOf(new Date().toISOString())}.xlsx`);
+}
+
+/** Dua lembar: rekap per orang dan rincian per hari, termasuk hari tanpa kabar. */
+export async function exportAttendance(month: string, list: Recap[]) {
+  const { default: writeXlsx } = await import("write-excel-file/browser");
+  const num = (value: number) => ({ value, type: Number });
+  const total = list.map(r => [text(r.person.name), ...[r.hadir, r.late, r.dinas, r.izin, r.sakit, r.missed.length, r.noOut, r.touched, r.fresh].map(num)]);
+  const days = list.flatMap(r => [
+    ...r.rows.map(a => ({ day: a.day, name: r.person.name, cells: [attendanceLabel(a), clock(a.check_in), clock(a.check_out)], touched: a.touched, fresh: a.fresh, note: a.note, fix: a.fix ? `${a.fix.by}: ${a.fix.reason}` : "" })),
+    ...r.missed.map(day => ({ day, name: r.person.name, cells: ["Tanpa kabar", "", ""], touched: 0, fresh: 0, note: "", fix: "" }))
+  ]).sort((a, b) => a.day.localeCompare(b.day) || a.name.localeCompare(b.name));
+  const sheet = (name: string, titles: string[], rows: unknown[][], widths: number[]) => ({ sheet: name, data: [head(titles), ...rows], columns: widths.map(width => ({ width })), stickyRowsCount: 1 });
+  await writeXlsx([
+    sheet("Rekap", ["Nama", "Hadir", "Di antaranya terlambat", "Dinas luar", "Izin", "Sakit", "Tanpa kabar", "Lupa absen pulang", "Leads diperbarui", "Leads baru"], total, [24, 10, 23, 12, 10, 10, 14, 19, 17, 12]),
+    sheet("Harian", ["Tanggal", "Hari", "Nama", "Status", "Masuk", "Pulang", "Leads diperbarui", "Leads baru", "Catatan", "Koreksi admin"],
+      days.map(d => [text(d.day), text(fullDay(d.day).split(",")[0]), text(d.name), ...d.cells.map(text), num(d.touched), num(d.fresh), text(d.note), text(d.fix)]), [13, 10, 24, 13, 9, 9, 17, 12, 44, 36])
+  ] as never).toFile(`Absensi-Sales-${monthName(month).replace(" ", "-")}.xlsx`);
 }
 
 export const downloadTemplate = () => write([head(COLUMNS), [text("Contoh: Rina Putri"), text("Manajer Humas"), text("PT Contoh Sejahtera"), text("081234567890"), text("rina@contoh.co.id"), text("LinkedIn"), text("Baru"),

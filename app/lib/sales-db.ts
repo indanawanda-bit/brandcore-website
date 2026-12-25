@@ -7,7 +7,7 @@ import { cookies } from "next/headers";
  * Datanya terpisah dari aplikasi CorePR dan hanya bisa dibuka lewat fungsi sales_api
  * dengan kunci server SALES_API_KEY ditambah token sesi sales yang sedang masuk.
  */
-const PATH = "/materi-sales";
+const PATH = "/sales";
 const COOKIE = "bc_sales";
 const MAX_AGE = 60 * 60 * 24 * 30;
 

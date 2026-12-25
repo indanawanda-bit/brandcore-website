@@ -1,4 +1,4 @@
--- Ruang kerja tim sales (brandcore.id/materi-sales).
+-- Ruang kerja tim sales (brandcore.id/sales).
 --
 -- Semua data ada di schema `sales`, terpisah dari tabel aplikasi CorePR dan tidak dibuka lewat API Supabase.
 -- Satu-satunya pintu adalah fungsi public.sales_api, yang meminta dua hal:
@@ -16,7 +16,7 @@ create table if not exists sales.config (
   api_key_hash text not null
 );
 
--- Teks template pesan yang diubah admin; yang tidak ada di sini memakai teks awal dari kode (app/materi-sales/pesan.ts).
+-- Teks template pesan yang diubah admin; yang tidak ada di sini memakai teks awal dari kode (app/sales/pesan.ts).
 alter table sales.config add column if not exists templates jsonb not null default '{}'::jsonb;
 
 create table if not exists sales.members (
@@ -89,6 +89,39 @@ create table if not exists sales.targets (
   primary key (member_id, month)
 );
 
+-- Absensi sales: satu baris per orang per hari (tanggal Jakarta). Jam selalu dari server; hanya admin yang bisa mengoreksi, dengan alasan.
+alter table sales.config add column if not exists late_after time not null default '09:00';
+alter table sales.config add column if not exists attendance_since date not null default (now() at time zone 'Asia/Jakarta')::date;
+
+create table if not exists sales.attendance (
+  member_id uuid not null references sales.members(id) on delete cascade,
+  day date not null,
+  status text not null check (status in ('hadir','dinas','izin','sakit')),
+  check_in timestamptz,
+  check_out timestamptz,
+  late_after time, -- jam batas yang berlaku saat itu; kosong = tidak dinilai (akhir pekan). Mengubah jam batas tidak mengubah hari yang sudah lewat.
+  note text not null default '' check (char_length(note) <= 500),
+  created_at timestamptz not null default now(),
+  primary key (member_id, day),
+  check (check_out is null or check_out >= check_in),
+  check (case when status in ('hadir','dinas') then check_in is not null else check_in is null and check_out is null end)
+);
+create index if not exists attendance_day_idx on sales.attendance (day);
+
+-- Jejak koreksi admin: isi sebelum dan sesudahnya tidak pernah ditimpa.
+create table if not exists sales.attendance_fixes (
+  id uuid primary key default gen_random_uuid(),
+  member_id uuid not null references sales.members(id) on delete cascade,
+  day date not null,
+  admin_id uuid not null references sales.members(id),
+  reason text not null check (char_length(reason) between 3 and 300),
+  before jsonb,
+  after jsonb not null,
+  created_at timestamptz not null default now()
+);
+create index if not exists attendance_fixes_idx on sales.attendance_fixes (member_id, day, created_at desc);
+create index if not exists attendance_fixes_admin_idx on sales.attendance_fixes (admin_id);
+
 -- Lapis kedua: RLS aktif tanpa kebijakan = tertutup untuk semua peran API.
 alter table sales.config enable row level security;
 alter table sales.members enable row level security;
@@ -96,6 +129,8 @@ alter table sales.sessions enable row level security;
 alter table sales.leads enable row level security;
 alter table sales.activities enable row level security;
 alter table sales.targets enable row level security;
+alter table sales.attendance enable row level security;
+alter table sales.attendance_fixes enable row level security;
 revoke all on all tables in schema sales from public, anon, authenticated;
 
 create or replace function sales.sha(p text) returns text language sql immutable set search_path = '' as
@@ -183,6 +218,113 @@ create or replace function sales.activity_days(p_me sales.members) returns jsonb
     where a.type <> 'status' and a.happened_at >= now() - interval '86 days' and (p_me.role = 'admin' or a.owner_id = p_me.id) group by 1, 2) q
 $$;
 
+---------- Absensi ----------
+-- Senin sampai Jumat memakai jam batas; akhir pekan tidak dinilai terlambat.
+create or replace function sales.late_limit(p_day date) returns time language sql stable set search_path = '' as
+$$ select case when extract(isodow from p_day) < 6 then (select c.late_after from sales.config c) end $$;
+
+-- `touched` = lead berbeda yang dicatat kegiatannya oleh orang itu pada hari itu; `fresh` = lead baru miliknya.
+create or replace function sales.attendance_rows(p_from date, p_to date, p_me sales.members) returns jsonb language sql stable set search_path = '' as $$
+  with b as (select (p_from::timestamp at time zone 'Asia/Jakarta') a, ((p_to + 1)::timestamp at time zone 'Asia/Jakarta') z),
+  t as (
+    select a.member_id, (a.created_at at time zone 'Asia/Jakarta')::date as day, count(distinct a.lead_id)::int n
+    from sales.activities a, b where a.created_at >= b.a and a.created_at < b.z group by 1, 2
+  ), f as (
+    select l.owner_id, (l.created_at at time zone 'Asia/Jakarta')::date as day, count(*)::int n
+    from sales.leads l, b where l.created_at >= b.a and l.created_at < b.z group by 1, 2
+  )
+  select coalesce(jsonb_agg(jsonb_build_object('member_id', x.member_id, 'day', x.day, 'status', x.status, 'check_in', x.check_in, 'check_out', x.check_out,
+    'late', x.status = 'hadir' and x.late_after is not null and date_trunc('minute', x.check_in at time zone 'Asia/Jakarta')::time > x.late_after,
+    'note', x.note, 'touched', coalesce(t.n, 0), 'fresh', coalesce(f.n, 0),
+    'fix', (select jsonb_build_object('by', m.name, 'reason', q.reason, 'at', q.created_at) from sales.attendance_fixes q join sales.members m on m.id = q.admin_id
+      where q.member_id = x.member_id and q.day = x.day order by q.created_at desc limit 1)) order by x.day desc, x.check_in), '[]'::jsonb)
+  from sales.attendance x left join t on t.member_id = x.member_id and t.day = x.day left join f on f.owner_id = x.member_id and f.day = x.day
+  where x.day between p_from and p_to and (p_me.role = 'admin' or x.member_id = p_me.id)
+$$;
+
+create or replace function sales.attendance_today(p_me sales.members) returns jsonb language sql stable set search_path = '' as $$
+  select jsonb_build_object('late_after', to_char(c.late_after, 'HH24:MI'), 'since', c.attendance_since, 'rows', sales.attendance_rows(sales.today(), sales.today(), p_me)) from sales.config c
+$$;
+
+create or replace function sales.attendance_api(p_action text, d jsonb, me sales.members) returns jsonb language plpgsql set search_path = '' as $$
+declare
+  x sales.attendance; m sales.members; v_day date := sales.today(); v_month date; v_status text; v_note text; v_in timestamptz; v_out timestamptz; v_before jsonb;
+begin
+  if p_action = 'attendance_month' then
+    v_month := date_trunc('month', coalesce((d->>'month')::date, v_day))::date;
+    return jsonb_build_object('month', v_month, 'rows', sales.attendance_rows(v_month, (v_month + interval '1 month')::date - 1, me),
+      'people', (select coalesce(jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name, 'active', p.active, 'joined', (p.created_at at time zone 'Asia/Jakarta')::date) order by p.active desc, p.name), '[]'::jsonb)
+        from sales.members p where p.role = 'sales' and (me.role = 'admin' or p.id = me.id)));
+  end if;
+
+  if p_action = 'attendance_mark' then
+    if me.role <> 'sales' then perform sales.fail('Absensi hanya untuk akun sales.'); end if;
+    v_status := d->>'status';
+    v_note := left(trim(coalesce(d->>'note', '')), 500);
+    if v_status is null or v_status not in ('hadir','dinas','izin','sakit') then perform sales.fail('Pilihan absen tidak dikenal.'); end if;
+    if v_status = 'izin' and v_note = '' then perform sales.fail('Tulis alasan izinnya dulu.'); end if;
+    v_in := case when v_status in ('hadir','dinas') then now() end;
+    insert into sales.attendance (member_id, day, status, check_in, late_after, note) values (me.id, v_day, v_status, v_in, sales.late_limit(v_day), v_note)
+      on conflict (member_id, day) do nothing returning * into x;
+    if x.member_id is null then
+      -- Yang sudah telanjur izin atau sakit boleh absen masuk; yang sudah masuk tidak bisa mengulang jamnya.
+      update sales.attendance a set status = v_status, check_in = v_in, note = case when v_note <> '' then v_note else a.note end
+        where a.member_id = me.id and a.day = v_day and a.check_in is null returning * into x;
+      if x.member_id is null then perform sales.fail('Absen masuk hari ini sudah tercatat. Kalau ada yang keliru, minta admin mengoreksi.'); end if;
+    end if;
+    return sales.attendance_today(me);
+  end if;
+
+  if p_action = 'attendance_out' then
+    update sales.attendance a set check_out = now(), note = coalesce(left(trim(d->>'note'), 500), a.note)
+      where a.member_id = me.id and a.day = v_day and a.check_in is not null and a.check_out is null returning * into x;
+    if x.member_id is null then perform sales.fail('Absen pulang belum bisa dicatat: hari ini belum absen masuk, atau sudah absen pulang.'); end if;
+    return sales.attendance_today(me);
+  end if;
+
+  if p_action = 'attendance_note' then
+    update sales.attendance a set note = left(trim(coalesce(d->>'note', '')), 500) where a.member_id = me.id and a.day = v_day returning * into x;
+    if x.member_id is null then perform sales.fail('Absen masuk dulu, baru tulis catatan.'); end if;
+    return sales.attendance_today(me);
+  end if;
+
+  if me.role <> 'admin' then perform sales.fail('Hanya admin yang bisa melakukan ini.'); end if;
+
+  if p_action = 'attendance_limit' then
+    if coalesce(d->>'late_after', '') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then perform sales.fail('Isi jam batas, misalnya 09:00.'); end if;
+    update sales.config set late_after = (d->>'late_after')::time where only_row;
+    return sales.attendance_today(me);
+  end if;
+
+  if p_action = 'attendance_fix' then
+    select * into m from sales.members where id = (d->>'member_id')::uuid and role = 'sales';
+    if m.id is null then perform sales.fail('Akun sales ini tidak ditemukan.'); end if;
+    v_day := (d->>'day')::date;
+    v_status := d->>'status';
+    if v_day is null or v_day > sales.today() then perform sales.fail('Tanggalnya belum lewat, jadi belum bisa dikoreksi.'); end if;
+    if v_status is null or v_status not in ('hadir','dinas','izin','sakit') then perform sales.fail('Pilih status dulu.'); end if;
+    if char_length(trim(coalesce(d->>'reason', ''))) < 3 then perform sales.fail('Tulis alasan koreksinya.'); end if;
+    if v_status in ('hadir','dinas') then
+      if coalesce(d->>'in', '') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then perform sales.fail('Isi jam masuk.'); end if;
+      if coalesce(d->>'out', '') !~ '^(([01][0-9]|2[0-3]):[0-5][0-9])?$' then perform sales.fail('Jam pulang belum benar.'); end if;
+      v_in := (v_day + (d->>'in')::time) at time zone 'Asia/Jakarta';
+      v_out := (v_day + nullif(d->>'out', '')::time) at time zone 'Asia/Jakarta';
+      if v_out < v_in then perform sales.fail('Jam pulang harus setelah jam masuk.'); end if;
+      if greatest(v_in, v_out) > now() then perform sales.fail('Jamnya belum lewat. Periksa lagi jam masuk dan pulang.'); end if;
+    end if;
+    select * into x from sales.attendance a where a.member_id = m.id and a.day = v_day for update;
+    if found then v_before := jsonb_build_object('status', x.status, 'check_in', x.check_in, 'check_out', x.check_out); end if;
+    insert into sales.attendance (member_id, day, status, check_in, check_out, late_after) values (m.id, v_day, v_status, v_in, v_out, sales.late_limit(v_day))
+      on conflict (member_id, day) do update set status = excluded.status, check_in = excluded.check_in, check_out = excluded.check_out;
+    insert into sales.attendance_fixes (member_id, day, admin_id, reason, before, after)
+      values (m.id, v_day, me.id, left(trim(d->>'reason'), 300), v_before, jsonb_build_object('status', v_status, 'check_in', v_in, 'check_out', v_out));
+    return sales.attendance_today(me);
+  end if;
+
+  perform sales.fail('Perintah tidak dikenal.');
+  return null;
+end $$;
+
 create or replace function sales.own_lead(p_id uuid, p_me sales.members) returns sales.leads language plpgsql set search_path = '' as $$
 declare l sales.leads;
 begin
@@ -268,7 +410,7 @@ begin
     v_month := date_trunc('month', coalesce((d->>'month')::date, sales.today()))::date;
     if p_action = 'board' then return jsonb_build_object('month', v_month, 'board', sales.board(v_month, me)); end if;
     return jsonb_build_object(
-      'me', sales.member_json(me), 'today', sales.today(), 'month', v_month, 'board', sales.board(v_month, me), 'activity_days', sales.activity_days(me), 'templates', (select c.templates from sales.config c),
+      'me', sales.member_json(me), 'today', sales.today(), 'month', v_month, 'board', sales.board(v_month, me), 'activity_days', sales.activity_days(me), 'templates', (select c.templates from sales.config c), 'attendance', sales.attendance_today(me),
       'members', (select coalesce(jsonb_agg(sales.member_json(x) order by x.active desc, x.name), '[]'::jsonb) from sales.members x where me.role = 'admin' or x.id = me.id),
       'leads', (select coalesce(jsonb_agg(sales.lead_json(x) order by x.created_at desc), '[]'::jsonb) from sales.leads x where me.role = 'admin' or x.owner_id = me.id),
       'recent', (select coalesce(jsonb_agg(q.j order by q.created_at desc), '[]'::jsonb) from (
@@ -277,6 +419,8 @@ begin
         from sales.activities a join sales.leads x on x.id = a.lead_id join sales.members mm on mm.id = a.member_id
         where me.role = 'admin' or x.owner_id = me.id order by a.created_at desc limit 10) q));
   end if;
+
+  if p_action like 'attendance%' then return sales.attendance_api(p_action, d, me); end if;
 
   if p_action = 'lead_get' then
     l := sales.own_lead((d->>'id')::uuid, me);
