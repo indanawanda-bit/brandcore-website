@@ -1,6 +1,7 @@
 import { issueSignedToken, presignUrl, type IssuedSignedToken } from "@vercel/blob";
 import { NextResponse, type NextRequest } from "next/server";
 import { findSalesFile } from "../../../lib/sales-materials";
+import { currentMember } from "../../../lib/sales-db";
 import { SALES_PATH, hasSession } from "../../../lib/sales-session";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +17,7 @@ async function signer() {
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" };
-  if (!(await hasSession())) return new NextResponse(null, { status: 303, headers: { ...headers, Location: SALES_PATH } });
+  if (!(await hasSession()) && !(await currentMember().catch(() => null))) return new NextResponse(null, { status: 303, headers: { ...headers, Location: SALES_PATH } });
 
   const file = findSalesFile((await params).id);
   if (!file) return new NextResponse("Berkas tidak ditemukan", { status: 404, headers });
