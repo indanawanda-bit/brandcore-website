@@ -1,5 +1,5 @@
 /**
- * Daftar materi sales di /materi-sales (halaman berpassword).
+ * Daftar materi sales di /sales (halaman berpassword).
  *
  * Repo ini publik, jadi berkasnya TIDAK disimpan di sini, melainkan di Vercel Blob privat.
  * Mengganti versi: unggah berkas baru ke Blob dengan nama baru (mis. deck/CorePR-Deck-Sales-v12.pdf),

@@ -10,9 +10,18 @@ export type Activity = { id: string; type: ActivityType; to_status: Status | nul
 export type Recent = { id: string; lead_id: string; type: ActivityType; to_status: Status | null; note: string; happened_at: string; created_at: string; member: string; lead: string };
 export type Numbers = { leads: number; contacted: number; demos: number; deals: number };
 export type BoardRow = Numbers & { member_id: string; name: string; active: boolean; deal_value: number; activities: number; rank: number; of: number; target: Numbers };
-export type Workspace = { me: Member; today: string; month: string; board: BoardRow[]; members: Member[]; leads: Lead[]; recent: Recent[]; activity_days: { day: string; owner_id: string; n: number }[]; templates: Overrides };
+export type Workspace = { me: Member; today: string; month: string; board: BoardRow[]; members: Member[]; leads: Lead[]; recent: Recent[]; activity_days: { day: string; owner_id: string; n: number }[]; templates: Overrides; attendance?: AttendanceToday };
 /** Teks template yang sudah diubah admin. Kunci: `t:<template>` atau `s:<jenis klien>`. */
 export type Overrides = Record<string, { body: string; subject: string }>;
+export type AttendanceStatus = "hadir" | "dinas" | "izin" | "sakit";
+export type AttendanceRow = {
+  member_id: string; day: string; status: AttendanceStatus; check_in: string | null; check_out: string | null; late: boolean; note: string;
+  /** Lead yang dicatat kegiatannya dan lead baru pada hari itu. */
+  touched: number; fresh: number; fix: { by: string; reason: string; at: string } | null;
+};
+export type AttendanceToday = { late_after: string; since: string; rows: AttendanceRow[] };
+export type AttendancePerson = { id: string; name: string; active: boolean; joined: string };
+export type AttendanceMonth = { month: string; rows: AttendanceRow[]; people: AttendancePerson[] };
 export type LeadDetail = { lead: Lead; activities: Activity[] };
 export type Result<T> = { data: T; error?: undefined; signedOut?: undefined } | { data?: undefined; error: string; signedOut?: boolean };
 
@@ -43,6 +52,29 @@ export function relativeDay(day: string, today: string) {
   const n = daysBetween(day, today);
   return n === 0 ? "hari ini" : n === 1 ? "kemarin" : n > 1 && n < 30 ? `${n} hari lalu` : shortDate(day, today);
 }
+export const clock = (iso: string | null) => iso ? new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) : "";
+export const fullDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+export const isWeekend = (day: string) => [0, 6].includes(new Date(`${day}T00:00:00Z`).getUTCDay());
+
+/* ---------- Absensi ---------- */
+export const ATTENDANCE: Record<AttendanceStatus, string> = { hadir: "Hadir", dinas: "Dinas luar", izin: "Izin", sakit: "Sakit" };
+export const ATTENDANCES = Object.keys(ATTENDANCE) as AttendanceStatus[];
+export const attendanceLabel = (r: Pick<AttendanceRow, "status" | "late">) => r.late ? "Terlambat" : ATTENDANCE[r.status];
+/** Hari kerja (Senin sampai Jumat) yang sudah lewat tanpa absen sama sekali, sejak absensi berjalan atau akunnya dibuat. */
+export function missedDays(p: AttendancePerson, rows: AttendanceRow[], month: string, since: string, today: string) {
+  if (!p.active) return [];
+  const have = new Set(rows.filter(r => r.member_id === p.id).map(r => r.day)), list: string[] = [];
+  for (let d = [month, since, p.joined].sort().at(-1)!; d < today && d.slice(0, 7) === month.slice(0, 7); d = addDays(d, 1)) if (!isWeekend(d) && !have.has(d)) list.push(d);
+  return list;
+}
+export function recap(p: AttendancePerson, rows: AttendanceRow[], month: string, since: string, today: string) {
+  const mine = rows.filter(r => r.member_id === p.id), n = (s: AttendanceStatus) => mine.filter(r => r.status === s).length;
+  return { person: p, rows: mine, hadir: n("hadir"), late: mine.filter(r => r.late).length, dinas: n("dinas"), izin: n("izin"), sakit: n("sakit"),
+    missed: missedDays(p, rows, month, since, today), noOut: mine.filter(r => r.check_in && !r.check_out && r.day < today).length,
+    touched: mine.reduce((a, r) => a + r.touched, 0), fresh: mine.reduce((a, r) => a + r.fresh, 0) };
+}
+export type Recap = ReturnType<typeof recap>;
+
 export const STALE_DAYS = 7;
 /** Lead terbuka yang tidak disentuh 7 hari atau lebih dan belum punya jadwal follow-up. */
 export const staleDays = (l: Lead, today: string) => isOpen(l) && !l.next_follow_up ? daysBetween(dayOf(l.last_touch_at || l.created_at), today) : 0;

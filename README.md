@@ -28,16 +28,18 @@ npm run dev
 
 The contact form is intentionally not connected yet; it does not collect or transmit visitor data.
 
-## Ruang kerja sales (`/materi-sales`)
+## Ruang kerja sales (`/sales`)
 Halaman khusus tim, tidak ditautkan dari menu dan tidak masuk mesin pencari. Isinya beranda, database leads, catatan kegiatan, papan alur, target dan peringkat, akun tim, dan tab Materi.
 
 - Data ada di Supabase, schema `sales` yang tertutup dari API dan terpisah dari tabel aplikasi CorePR. Pintu satu-satunya fungsi `public.sales_api`; struktur dan aturan aksesnya di `supabase/ruang-kerja-sales.sql` (aman dijalankan ulang).
 - Fungsi itu meminta kunci server (`SALES_API_KEY`, di database hanya disimpan SHA-256-nya di `sales.config`) dan token sesi. Sales hanya bisa membuka leads miliknya, admin semuanya. Jangan memindahkan pemeriksaan ini ke browser.
-- Akun dibuat admin di menu Tim. Orangnya membuat password sendiri lewat tautan sekali pakai (`/materi-sales/aktivasi#kode`, 7 hari). Lupa password memakai tautan yang sama.
+- Akun dibuat admin di menu Tim. Orangnya membuat password sendiri lewat tautan sekali pakai (`/sales/aktivasi#kode`, 7 hari). Lupa password memakai tautan yang sama.
+- Absensi: sales menekan Masuk dan Pulang; jamnya dari server (WIB) dan tidak bisa diulang. Hanya admin yang bisa mengoreksi, wajib dengan alasan, dan isi lamanya tersimpan di `sales.attendance_fixes`. Sengaja tanpa GPS dan foto.
+- Alamat lama `/materi-sales` diarahkan permanen ke `/sales` lewat `app/materi-sales`.
 - Environment variable (production): `SALES_SUPABASE_URL`, `SALES_SUPABASE_ANON_KEY`, `SALES_API_KEY`.
 - Repo ini publik: jangan pernah menyimpan data leads, kunci, atau kode undangan di sini.
 
-### Tab Materi (`/materi-sales/materi`)
+### Tab Materi (`/sales/materi`)
 Bisa dibuka dengan akun, atau dengan password bersama yang lama (hanya tab ini).
 
 - Berkas disimpan di Vercel Blob **privat** (terhubung ke project ini), bukan di repo karena repo ini publik.

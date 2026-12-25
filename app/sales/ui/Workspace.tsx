@@ -3,7 +3,8 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sales } from "../actions";
 import type { Channel } from "../pesan";
-import type { LeadDetail, Result, Workspace as Data } from "../types";
+import type { AttendanceToday, LeadDetail, Result, Workspace as Data } from "../types";
+import Attendance from "./Attendance";
 import Board from "./Board";
 import Home from "./Home";
 import ImportDrawer from "./ImportDrawer";
@@ -20,7 +21,7 @@ export default function Workspace({ initial }: { initial: Data }) {
   const params = useSearchParams();
   const admin = data.me.role === "admin";
   const wanted = params.get("tab");
-  const tab: Tab = wanted === "leads" || wanted === "papan" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
+  const tab: Tab = wanted === "leads" || wanted === "papan" || wanted === "absensi" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
   const panel = params.get("panel");
   const wantsText = params.get("tulis");
   const write: Channel | null = wantsText === "wa" || wantsText === "email" ? wantsText : null;
@@ -48,7 +49,8 @@ export default function Workspace({ initial }: { initial: Data }) {
     if (r.signedOut) { location.reload(); return r; }
     const lead = (r.data as Partial<LeadDetail> | undefined)?.lead;
     if (lead) setData(d => ({ ...d, leads: d.leads.some(l => l.id === lead.id) ? d.leads.map(l => l.id === lead.id ? lead : l) : [lead, ...d.leads] }));
-    if (!r.error && action !== "lead_get" && action !== "board") void refresh();
+    if (r.data && action.startsWith("attendance_") && action !== "attendance_month") setData(d => ({ ...d, attendance: r.data as unknown as AttendanceToday }));
+    if (!r.error && action !== "lead_get" && action !== "board" && action !== "attendance_month") void refresh();
     return r;
   }, [refresh]);
 
@@ -76,6 +78,7 @@ export default function Workspace({ initial }: { initial: Data }) {
         {tab === "beranda" && <Home go={go} />}
         {tab === "leads" && <Leads focus={focus || null} />}
         {tab === "papan" && <Board />}
+        {tab === "absensi" && <Attendance />}
         {tab === "tim" && <Team />}
       </main>
       {panel === "impor" ? <ImportDrawer /> : panel === "password" ? <PasswordDrawer /> : panel ? <LeadDrawer key={panel} id={panel} write={write} /> : null}

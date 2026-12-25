@@ -3,7 +3,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   async headers() {
     // Halaman berpassword untuk tim: jangan pernah masuk mesin pencari. Sengaja tidak disebut di robots.txt atau sitemap.
-    return [{ source: "/materi-sales/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] }];
+    return [{ source: "/sales/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] }];
   },
   async redirects() {
     return [

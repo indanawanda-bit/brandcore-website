@@ -1,9 +1,9 @@
 "use client";
-import { BookOpen, Columns3, KeyRound, LayoutDashboard, LogOut, Menu, UserRound, Users, X } from "lucide-react";
+import { BookOpen, CalendarCheck, Columns3, KeyRound, LayoutDashboard, LogOut, Menu, UserRound, Users, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { logout } from "../actions";
 
-export type Tab = "beranda" | "leads" | "papan" | "tim";
+export type Tab = "beranda" | "leads" | "papan" | "absensi" | "tim";
 /** Saringan awal saat Leads dibuka dari angka di Beranda. */
 export type Focus = "due" | "kurang";
 export type Go = (tab: Tab, focus?: Focus) => void;
@@ -11,11 +11,12 @@ const TABS = [
   { id: "beranda", label: "Beranda", icon: LayoutDashboard },
   { id: "leads", label: "Leads", icon: UserRound },
   { id: "papan", label: "Papan", icon: Columns3 },
+  { id: "absensi", label: "Absensi", icon: CalendarCheck },
   { id: "tim", label: "Tim", icon: Users, admin: true },
   { id: "materi", label: "Materi", icon: BookOpen }
 ] as const;
 
-export const tabHref = (id: string, focus?: Focus) => id === "materi" ? "/materi-sales/materi" : id === "beranda" ? "/materi-sales" : `/materi-sales?tab=${id}${focus ? `&lihat=${focus}` : ""}`;
+export const tabHref = (id: string, focus?: Focus) => id === "materi" ? "/sales/materi" : id === "beranda" ? "/sales" : `/sales?tab=${id}${focus ? `&lihat=${focus}` : ""}`;
 
 /** Menu samping seperti CorePR; di HP dibuka dan ditutup lewat tombol menu. `name` kosong = masuk dengan password lama (hanya Materi). */
 export default function SalesBar({ name, admin, active, go, onPassword }: { name?: string; admin?: boolean; active: Tab | "materi"; go?: Go; onPassword?: () => void }) {

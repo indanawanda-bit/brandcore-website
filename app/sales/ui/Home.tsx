@@ -3,6 +3,7 @@ import { CalendarCheck, FileSpreadsheet, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ACTIVITY, METRICS, SOURCE, SOURCES, STATUS, addDays, dayOf, isComplete, isDue, isOpen, isStale, leadName, monthName, relativeDay, rupiah, shortDate, staleDays, type BoardRow, type Lead, type Numbers, type Recent, type Status } from "../types";
 import type { Go } from "./SalesBar";
+import { ClockCard, TodayCard } from "./Attendance";
 import { AreaChart, Bars, Segmented, type Point } from "./charts";
 import { ContactIcons, FollowUp, StatusPill, WhoSelect, useDesk } from "./parts";
 
@@ -126,6 +127,8 @@ export default function Home({ go }: { go: Go }) {
   return <>
     <div className="sw-head"><div><h1>Halo, {me.name.split(" ")[0]}</h1><p>{dayName}</p></div>
       <div className="sw-head-actions"><WhoSelect /><button type="button" className="btn btn-primary btn-sm" onClick={() => open("baru")}><Plus size={18} aria-hidden="true" /> Tambah lead</button></div></div>
+
+    {data.attendance && (admin ? <TodayCard go={go} /> : <ClockCard />)}
 
     {data.leads.length === 0 && <section className="sw-card sw-start"><h2>Mulai dari leads pertama</h2>
       <p>Setelah leads masuk, halaman ini menunjukkan siapa yang harus dihubungi hari ini dan sejauh mana target bulan ini tercapai.</p>

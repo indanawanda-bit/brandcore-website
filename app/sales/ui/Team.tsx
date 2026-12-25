@@ -69,7 +69,7 @@ function TargetForm({ row, month, onClose, onSaved }: { row: BoardRow; month: st
     <div className="sw-submit"><button className="btn btn-primary btn-sm" disabled={busy}>{busy ? "Menyimpan..." : "Simpan target"}</button><button type="button" className="btn btn-secondary btn-sm" onClick={onClose}>Batal</button></div><Err>{error}</Err></form>;
 }
 
-const linkOf = (code: string) => `${location.origin}/materi-sales/aktivasi#${code}`;
+const linkOf = (code: string) => `${location.origin}/sales/aktivasi#${code}`;
 
 function ShareLink({ link }: { link: Link }) {
   const [copied, setCopied] = useState(false);

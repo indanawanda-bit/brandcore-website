@@ -20,7 +20,7 @@ export default function ActivateForm() {
       .catch(() => setProblem("Koneksi terputus. Muat ulang halaman ini."));
   }, []);
 
-  if (problem) return <div className="form ms-login"><h1>Tautan tidak bisa dipakai</h1><p>{problem}</p><a className="btn btn-primary" href="/materi-sales">Ke halaman masuk</a></div>;
+  if (problem) return <div className="form ms-login"><h1>Tautan tidak bisa dipakai</h1><p>{problem}</p><a className="btn btn-primary" href="/sales">Ke halaman masuk</a></div>;
   if (!who) return <div className="form ms-login"><h1>Memeriksa tautan...</h1></div>;
   return <form className="form ms-login" action={action}>
     <h1>Buat password</h1>
