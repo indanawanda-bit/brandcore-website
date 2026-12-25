@@ -65,7 +65,7 @@ export default async function Home() {
       <div className="shell hero-grid">
         <div className="hero-copy">
           <h1 id="hero-title"><Write now text="Digital PR Agency untuk membangun" of={9} /> <span className="accent"><Write now text="reputasi dan visibilitas brand." from={5} of={9} /></span></h1>
-          <p className="lead">BrandCore membantu perusahaan, brand, dan instansi tampil di media, dipercaya publik, dan mudah ditemukan di Google. Dari press release dan distribusi ke 5.000+ media sampai media monitoring dan SEO, semuanya terukur.</p>
+          <p className="lead"><strong className="lead-line">Urusan PR, seperti belanja di marketplace.</strong> Pilih media, lihat harganya, bayar, lalu pantau sampai tayang. Butuh dibantu? Tim BrandCore mengerjakan press release, media monitoring, sampai SEO.</p>
           <div className="actions">
             <a className="btn btn-primary btn-lg" href={WA_CONSULT} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
             <a className="btn btn-secondary btn-lg" href="https://apps.brandcore.id/register">Pesan lewat CorePR <ArrowUpRight size={18} aria-hidden="true" /></a>
@@ -112,7 +112,7 @@ export default async function Home() {
       <div className="shell">
         <div className="section-head center" data-reveal>
           <h2 id="katalog-title" className="section-title"><Write text="Pilih media, bandingkan, lalu beli" /></h2>
-          <p>Lihat Traffic, DA, dan harga tiap media, lalu pesan langsung lewat CorePR.</p>
+          <p>Seperti di marketplace: Traffic, DA, dan harga terlihat di depan. Masukkan ke keranjang CorePR, bayar, lalu pantau sampai tayang.</p>
         </div>
         <MediaShelf media={topMedia} passing={passingMedia}><Link className="btn btn-secondary" href="/katalog-media">Lihat semua {catalog.length.toLocaleString("id-ID")} media <ArrowRight size={17} aria-hidden="true" /></Link></MediaShelf>
       </div>
@@ -189,7 +189,7 @@ export default async function Home() {
     <section className="section section-tint"><div className="shell"><FaqSection faq={HOME_FAQ} title="Pertanyaan seputar Digital PR Agency" aside={<ChatFace />} /></div></section>
     </> },
     { id: "kontak", label: "Kontak", chapter: "Mulai cerita Anda", fall: true, tone: "plain", content: <>
-    <Closing title="Ada kabar yang ingin diketahui publik?" text="Ceritakan kebutuhan Anda. Konsultasi awal gratis, biasanya kami balas di hari kerja yang sama." href={WA_CONSULT} />
+    <Closing title="Urusan PR, seperti belanja di marketplace." text="Pilih medianya sendiri lewat CorePR, atau ceritakan kebutuhan Anda ke tim kami. Konsultasi awal gratis, biasanya kami balas di hari kerja yang sama." href={WA_CONSULT} />
     <SiteFooter />
     </> },
   ];

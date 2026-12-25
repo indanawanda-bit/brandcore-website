@@ -24,6 +24,8 @@ const LINK = {
 const OWN: Doc[] = [
   { title: "Apa itu CorePR", keys: "corepr aplikasi tools fitur dashboard dasbor platform", link: LINK.corepr,
     text: "CorePR adalah aplikasi manajemen PR milik BrandCore. Isinya: menulis dan mengatur siaran pers, memesan publikasi di media, memantau status tayang, mencatat berita yang sudah tayang dari link artikel, memantau pemberitaan brand di media online (menu Reputasi), mengatur klien dan tim, serta mengunduh laporan PDF. Dipakai lewat browser." },
+  { title: "Pesan media seperti belanja di marketplace", keys: "marketplace belanja toko keranjang cara pesan order media", link: LINK.katalog,
+    text: "Di CorePR, urusan PR jadi seperti belanja di marketplace: pilih media, lihat harganya di depan, masukkan ke keranjang, bayar, lalu pantau statusnya sampai tayang dan unduh laporannya." },
   { title: "Cara bayar di CorePR", keys: "bayar pembayaran transfer qris bca kartu kredit cicil metode payment dana ovo gopay", link: LINK.katalog,
     text: "Pesanan media di CorePR dibayar dengan Transfer BCA, QRIS, atau saldo Kredit Layanan. Untuk Transfer BCA dan QRIS, unggah bukti bayar, lalu admin memeriksanya." },
   { title: "Akun demo CorePR", keys: "demo coba trial percobaan uji akun contoh presentasi lihat dulu",
