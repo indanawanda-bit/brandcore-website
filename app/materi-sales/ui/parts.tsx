@@ -60,6 +60,8 @@ export function FollowUp({ lead, today }: { lead: Lead; today: string }) {
   return <span className={isDue(lead, today) ? late ? "sw-late" : "sw-now" : undefined}>{lead.next_follow_up === today ? "Hari ini" : late ? `Terlambat ${daysBetween(lead.next_follow_up, today)} hari` : shortDate(lead.next_follow_up, today)}</span>;
 }
 
+export const Missing = ({ what }: { what: string }) => <span className="sw-missing">{what} belum diisi</span>;
+
 export const Err = ({ children }: { children?: string | null }) => children ? <p className="ms-error" role="alert">{children}</p> : null;
 
 /** Pilihan sales di atas halaman, hanya untuk admin. */

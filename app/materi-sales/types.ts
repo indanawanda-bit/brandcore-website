@@ -10,7 +10,7 @@ export type Activity = { id: string; type: ActivityType; to_status: Status | nul
 export type Recent = { id: string; lead_id: string; type: ActivityType; to_status: Status | null; note: string; happened_at: string; created_at: string; member: string; lead: string };
 export type Numbers = { leads: number; contacted: number; demos: number; deals: number };
 export type BoardRow = Numbers & { member_id: string; name: string; active: boolean; deal_value: number; activities: number; rank: number; of: number; target: Numbers };
-export type Workspace = { me: Member; today: string; month: string; board: BoardRow[]; members: Member[]; leads: Lead[]; recent: Recent[] };
+export type Workspace = { me: Member; today: string; month: string; board: BoardRow[]; members: Member[]; leads: Lead[]; recent: Recent[]; activity_days: { day: string; owner_id: string; n: number }[] };
 export type LeadDetail = { lead: Lead; activities: Activity[] };
 export type Result<T> = { data: T; error?: undefined; signedOut?: undefined } | { data?: undefined; error: string; signedOut?: boolean };
 
@@ -25,6 +25,10 @@ export const METRICS: { key: keyof Numbers; label: string }[] = [
 
 export const isOpen = (l: Lead) => l.status !== "deal" && l.status !== "gagal";
 export const leadName = (l: Pick<Lead, "name" | "company">) => l.name || l.company;
+
+/** PIC, jabatan, dan perusahaan wajib ada supaya lead bisa dihubungi dengan benar. */
+export const missingData = (l: Pick<Lead, "name" | "title" | "company">) => [!l.name.trim() && "nama PIC", !l.title.trim() && "jabatan", !l.company.trim() && "nama perusahaan"].filter(Boolean) as string[];
+export const isComplete = (l: Lead) => !missingData(l).length;
 
 /* ---------- Tanggal: selalu waktu Jakarta, format YYYY-MM-DD ---------- */
 export const dayOf = (iso: string) => new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Jakarta" });

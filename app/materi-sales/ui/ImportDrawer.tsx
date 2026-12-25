@@ -1,7 +1,7 @@
 "use client";
 import { FileSpreadsheet } from "lucide-react";
 import { useState } from "react";
-import { STATUS, leadName } from "../types";
+import { STATUS, leadName, missingData } from "../types";
 import { downloadTemplate, readFile, type ImportRow } from "./excel";
 import { Drawer, Err, useDesk } from "./parts";
 
@@ -16,6 +16,8 @@ export default function ImportDrawer() {
   const [sent, setSent] = useState<number | null>(null);
   const [total, setTotal] = useState<Total | null>(null);
   const [owner, setOwner] = useState(who || data.me.id);
+
+  const incomplete = parsed?.rows.filter(r => missingData(r).length).length || 0;
 
   const pick = async (file?: File) => {
     if (!file) return;
@@ -58,6 +60,7 @@ export default function ImportDrawer() {
         {parsed && <>
           <h3>{parsed.rows.length.toLocaleString("id-ID")} baris siap masuk</h3>
           <ul className="sw-preview">{parsed.rows.slice(0, 4).map((r, i) => <li key={i}><b>{leadName(r) || "Tanpa nama"}</b><span>{[r.name && r.company, r.phone || r.email, STATUS[r.status]].filter(Boolean).join(", ")}</span></li>)}</ul>
+          {incomplete > 0 && <p className="sw-hint">{incomplete.toLocaleString("id-ID")} baris belum punya PIC, jabatan, atau perusahaan. Tetap bisa masuk, lalu dilengkapi lewat saringan Data belum lengkap.</p>}
           {parsed.ignored.length > 0 && <p className="sw-hint">Kolom yang tidak dipakai: {parsed.ignored.join(", ")}.</p>}
           <p className="sw-hint">Tanpa kolom Tanggal masuk, leads dihitung masuk hari ini dan ikut target bulan ini.</p>
           {admin && <div className="sw-form"><label htmlFor="im-owner">Ditangani oleh</label><select id="im-owner" value={owner} onChange={e => setOwner(e.target.value)}>{data.members.filter(m => m.active).map(m => <option key={m.id} value={m.id}>{m.name}{m.id === data.me.id ? " (saya)" : ""}</option>)}</select></div>}

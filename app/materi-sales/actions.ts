@@ -3,7 +3,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { SalesError, clearSalesCookie, newToken, salesApi, salesToken, setSalesCookie } from "../lib/sales-db";
 import { SALES_PATH, endSession, passwordMatches, startSession } from "../lib/sales-session";
-import type { Result } from "./types";
+import { missingData, type Result } from "./types";
 
 /** Pembatas sederhana per server: 10 kali salah dalam 10 menit, lalu tunggu. Akun juga dikunci sendiri di database. */
 const WINDOW = 10 * 60 * 1000;
@@ -85,6 +85,10 @@ const ALLOWED = new Set(["load", "board", "lead_get", "lead_save", "lead_status"
 
 export async function sales<T>(action: string, data: Record<string, unknown> = {}): Promise<Result<T>> {
   if (!ALLOWED.has(action)) return { error: "Perintah tidak dikenal." };
+  if (action === "lead_save") {
+    const missing = missingData({ name: String(data.name || ""), title: String(data.title || ""), company: String(data.company || "") });
+    if (missing.length) return { error: `Lengkapi dulu ${missing.join(", ")}.` };
+  }
   return run<T>(action, data);
 }
 

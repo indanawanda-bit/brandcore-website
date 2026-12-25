@@ -3,8 +3,8 @@ import { SOURCE, STATUS, dayOf, digits, showPhone, type Lead, type Source, type 
 export type ImportRow = { name: string; company: string; title: string; phone: string; email: string; source: Source; status: Status; notes: string; value: number | null; next_follow_up: string | null; created: string | null };
 type Cell = string | number | boolean | Date | null;
 
-export const COLUMNS = ["Nama", "Perusahaan", "Jabatan", "WhatsApp", "Email", "Sumber", "Status", "Perkiraan nilai", "Follow-up berikutnya", "Tanggal masuk", "Catatan"];
-const WIDTHS = [24, 28, 22, 18, 28, 12, 13, 17, 21, 15, 44];
+export const COLUMNS = ["Nama PIC", "Jabatan", "Nama perusahaan", "WhatsApp", "Email", "Sumber", "Status", "Perkiraan nilai", "Follow-up berikutnya", "Tanggal masuk", "Catatan"];
+const WIDTHS = [24, 26, 30, 18, 28, 12, 13, 17, 21, 15, 44];
 const head = (titles: string[]) => titles.map(value => ({ value, fontWeight: "bold" as const, backgroundColor: "#92283a", textColor: "#ffffff" }));
 const text = (value: string) => ({ value, type: String });
 
@@ -14,12 +14,12 @@ async function write(rows: Parameters<typeof import("write-excel-file/browser")[
 }
 
 export function exportLeads(leads: Lead[], owner: (id: string) => string) {
-  const rows = leads.map(l => [text(l.name), text(l.company), text(l.title), text(showPhone(l.phone).replace(/ /g, "")), text(l.email), text(SOURCE[l.source]), text(STATUS[l.status]),
+  const rows = leads.map(l => [text(l.name), text(l.title), text(l.company), text(showPhone(l.phone).replace(/ /g, "")), text(l.email), text(SOURCE[l.source]), text(STATUS[l.status]),
     l.value ? { value: l.value, type: Number, format: "#,##0" } : null, text(l.next_follow_up || ""), text(dayOf(l.created_at)), text(l.notes), text(owner(l.owner_id))]);
   return write([head([...COLUMNS, "Sales"]), ...rows] as never, [...WIDTHS, 18], `Leads-BrandCore-${dayOf(new Date().toISOString())}.xlsx`);
 }
 
-export const downloadTemplate = () => write([head(COLUMNS), [text("Contoh: Rina Putri"), text("PT Contoh Sejahtera"), text("Manajer Humas"), text("081234567890"), text("rina@contoh.co.id"), text("LinkedIn"), text("Baru"),
+export const downloadTemplate = () => write([head(COLUMNS), [text("Contoh: Rina Putri"), text("Manajer Humas"), text("PT Contoh Sejahtera"), text("081234567890"), text("rina@contoh.co.id"), text("LinkedIn"), text("Baru"),
   { value: 15000000, type: Number, format: "#,##0" }, text("2027-01-15"), text(""), text("Hapus baris contoh ini sebelum diimpor")]] as never, WIDTHS, "Contoh-Impor-Leads.xlsx");
 
 /** CSV dengan pemisah koma, titik koma, atau tab; tanda kutip didukung. */
@@ -45,7 +45,7 @@ export function parseCsv(source: string): Cell[][] {
 const ALIASES: [keyof ImportRow, RegExp][] = [
   ["company", /perusahaan|company|instansi|organisasi|organization|kantor|brand/], ["title", /jabatan|posisi|position|title|role/],
   ["phone", /whats|\bwa\b|telepon|telp|phone|nomor|\bhp\b|mobile|kontak/], ["email", /e-?mail/], ["source", /sumber|source|asal/], ["status", /status|tahap|stage/],
-  ["value", /nilai|value|budget|anggaran/], ["next_follow_up", /follow/], ["created", /tanggal|masuk|date|created/], ["notes", /catatan|notes?|keterangan|remark/], ["name", /nama|name/]
+  ["value", /nilai|value|budget|anggaran/], ["next_follow_up", /follow/], ["created", /tanggal|masuk|date|created/], ["notes", /catatan|notes?|keterangan|remark/], ["name", /nama|name|\bpic\b/]
 ];
 
 const MONTHS = ["jan", "feb", "mar", "apr", "mei|may", "jun", "jul", "agu|aug", "sep", "okt|oct", "nov", "des|dec"];

@@ -9,7 +9,7 @@ import ImportDrawer from "./ImportDrawer";
 import LeadDrawer from "./LeadDrawer";
 import Leads from "./Leads";
 import PasswordDrawer from "./PasswordDrawer";
-import SalesBar, { tabHref, type Tab } from "./SalesBar";
+import SalesBar, { tabHref, type Focus, type Go, type Tab } from "./SalesBar";
 import Team from "./Team";
 import { DeskProvider, type Desk } from "./parts";
 
@@ -21,6 +21,9 @@ export default function Workspace({ initial }: { initial: Data }) {
   const wanted = params.get("tab");
   const tab: Tab = wanted === "leads" || wanted === "papan" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
   const panel = params.get("panel");
+  const seen = params.get("lihat");
+  const focus: Focus | undefined = tab === "leads" && (seen === "due" || seen === "kurang") ? seen : undefined;
+  const here = tabHref(tab, focus);
   const pushed = useRef(false);
   const loadedAt = useRef(Date.now());
 
@@ -46,28 +49,28 @@ export default function Workspace({ initial }: { initial: Data }) {
     return r;
   }, [refresh]);
 
-  const go = (t: Tab) => { history.pushState(null, "", tabHref(t)); pushed.current = false; scrollTo(0, 0); };
+  const go: Go = (t, focus) => { history.pushState(null, "", tabHref(t, focus)); pushed.current = false; scrollTo(0, 0); };
   const open = (id: string) => {
-    const q = new URLSearchParams(tab === "beranda" ? {} : { tab });
+    const q = new URLSearchParams(here.split("?")[1]);
     q.set("panel", id);
     if (panel) history.replaceState(null, "", `?${q}`);
     else { history.pushState(null, "", `?${q}`); pushed.current = true; }
   };
   const close = () => {
     if (pushed.current) { pushed.current = false; history.back(); }
-    else history.replaceState(null, "", tabHref(tab));
+    else history.replaceState(null, "", here);
   };
 
   const desk = useMemo<Desk>(() => ({ data, admin, who, setWho, open, close, run, refresh }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [data, admin, who, run, refresh, tab, panel]);
+    [data, admin, who, run, refresh, here, panel]);
 
   return <DeskProvider value={desk}>
     <div className="sw">
       <SalesBar name={data.me.name} admin={admin} active={tab} go={go} onPassword={() => open("password")} />
-      <main className="sw-wrap sw-main" key={tab}>
+      <main className="sw-wrap sw-main" key={here}>
         {tab === "beranda" && <Home go={go} />}
-        {tab === "leads" && <Leads />}
+        {tab === "leads" && <Leads focus={focus || null} />}
         {tab === "papan" && <Board />}
         {tab === "tim" && <Team />}
       </main>
