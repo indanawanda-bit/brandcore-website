@@ -2,12 +2,14 @@
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ACTIVITY, SOURCE, SOURCES, STATUS, STATUSES, addDays, dayOf, digits, isOpen, leadName, missingData, relativeDay, rupiah, shortDate, showPhone, type Activity, type ActivityType, type Lead, type LeadDetail, type Status } from "../types";
+import type { Channel } from "../pesan";
+import Composer from "./Composer";
 import { recentText } from "./Home";
 import { ContactButtons, Drawer, Err, FollowUp, StatusPill, useDesk } from "./parts";
 
 const values = (e: FormEvent<HTMLFormElement>) => Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
 
-export default function LeadDrawer({ id }: { id: string }) {
+export default function LeadDrawer({ id, write }: { id: string; write: Channel | null }) {
   const { data, close, open, run } = useDesk();
   const lead = data.leads.find(l => l.id === id);
   const [activities, setActivities] = useState<Activity[] | null>(null);
@@ -22,8 +24,9 @@ export default function LeadDrawer({ id }: { id: string }) {
   if (id === "baru") return <Drawer title="Tambah lead" onClose={close}><LeadForm onSaved={d => open(d.lead.id)} /></Drawer>;
   if (!lead) return <Drawer title="Lead" onClose={close}>{error ? <Err>{error}</Err> : <p className="sw-mute">Membuka...</p>}</Drawer>;
 
-  return <Drawer title={leadName(lead)} sub={lead.name && lead.company} onClose={close}>
-    {editing ? <LeadForm lead={lead} onCancel={() => setEditing(false)} onSaved={d => { setActivities(d.activities); setEditing(false); }} />
+  return <Drawer title={leadName(lead)} sub={[write && lead.title, lead.name && lead.company].filter(Boolean).join(", ")} onClose={close}>
+    {write ? <Composer key={write} lead={lead} channel={write} activities={activities} loadError={error} onLogged={setActivities} />
+      : editing ? <LeadForm lead={lead} onCancel={() => setEditing(false)} onSaved={d => { setActivities(d.activities); setEditing(false); }} />
       : <Detail lead={lead} activities={activities} setActivities={setActivities} edit={() => setEditing(true)} loadError={error} />}
   </Drawer>;
 }

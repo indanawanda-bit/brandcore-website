@@ -16,6 +16,9 @@ create table if not exists sales.config (
   api_key_hash text not null
 );
 
+-- Teks template pesan yang diubah admin; yang tidak ada di sini memakai teks awal dari kode (app/materi-sales/pesan.ts).
+alter table sales.config add column if not exists templates jsonb not null default '{}'::jsonb;
+
 create table if not exists sales.members (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 1 and 80),
@@ -255,11 +258,17 @@ begin
     return '{"ok":true}';
   end if;
 
+  if p_action = 'name_save' then
+    if trim(coalesce(d->>'name', '')) = '' then perform sales.fail('Isi nama dulu.'); end if;
+    update sales.members set name = left(trim(d->>'name'), 80) where id = me.id returning * into me;
+    return sales.member_json(me);
+  end if;
+
   if p_action in ('load', 'board') then
     v_month := date_trunc('month', coalesce((d->>'month')::date, sales.today()))::date;
     if p_action = 'board' then return jsonb_build_object('month', v_month, 'board', sales.board(v_month, me)); end if;
     return jsonb_build_object(
-      'me', sales.member_json(me), 'today', sales.today(), 'month', v_month, 'board', sales.board(v_month, me), 'activity_days', sales.activity_days(me),
+      'me', sales.member_json(me), 'today', sales.today(), 'month', v_month, 'board', sales.board(v_month, me), 'activity_days', sales.activity_days(me), 'templates', (select c.templates from sales.config c),
       'members', (select coalesce(jsonb_agg(sales.member_json(x) order by x.active desc, x.name), '[]'::jsonb) from sales.members x where me.role = 'admin' or x.id = me.id),
       'leads', (select coalesce(jsonb_agg(sales.lead_json(x) order by x.created_at desc), '[]'::jsonb) from sales.leads x where me.role = 'admin' or x.owner_id = me.id),
       'recent', (select coalesce(jsonb_agg(q.j order by q.created_at desc), '[]'::jsonb) from (
@@ -417,6 +426,17 @@ begin
     update sales.leads set owner_id = (d->>'to')::uuid, updated_at = now() where owner_id = (d->>'from')::uuid and status not in ('deal','gagal');
     get diagnostics v_n = row_count;
     return jsonb_build_object('moved', v_n);
+  end if;
+
+  if p_action = 'template_save' then
+    if coalesce(d->>'key', '') !~ '^[ts]:[a-z-]{2,30}$' then perform sales.fail('Template tidak dikenal.'); end if;
+    if d->>'body' is null then update sales.config set templates = templates - (d->>'key') where only_row;
+    else
+      if trim(d->>'body') = '' then perform sales.fail('Isi pesannya masih kosong.'); end if;
+      if char_length(d->>'body') > 3000 or char_length(coalesce(d->>'subject', '')) > 200 then perform sales.fail('Pesannya terlalu panjang.'); end if;
+      update sales.config set templates = templates || jsonb_build_object(d->>'key', jsonb_build_object('body', trim(d->>'body'), 'subject', trim(coalesce(d->>'subject', '')))) where only_row;
+    end if;
+    return (select templates from sales.config);
   end if;
 
   if p_action = 'target_save' then

@@ -10,7 +10,9 @@ export type Activity = { id: string; type: ActivityType; to_status: Status | nul
 export type Recent = { id: string; lead_id: string; type: ActivityType; to_status: Status | null; note: string; happened_at: string; created_at: string; member: string; lead: string };
 export type Numbers = { leads: number; contacted: number; demos: number; deals: number };
 export type BoardRow = Numbers & { member_id: string; name: string; active: boolean; deal_value: number; activities: number; rank: number; of: number; target: Numbers };
-export type Workspace = { me: Member; today: string; month: string; board: BoardRow[]; members: Member[]; leads: Lead[]; recent: Recent[]; activity_days: { day: string; owner_id: string; n: number }[] };
+export type Workspace = { me: Member; today: string; month: string; board: BoardRow[]; members: Member[]; leads: Lead[]; recent: Recent[]; activity_days: { day: string; owner_id: string; n: number }[]; templates: Overrides };
+/** Teks template yang sudah diubah admin. Kunci: `t:<template>` atau `s:<jenis klien>`. */
+export type Overrides = Record<string, { body: string; subject: string }>;
 export type LeadDetail = { lead: Lead; activities: Activity[] };
 export type Result<T> = { data: T; error?: undefined; signedOut?: undefined } | { data?: undefined; error: string; signedOut?: boolean };
 
