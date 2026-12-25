@@ -1,6 +1,7 @@
 "use client";
 import type { ReactNode } from "react";
 import { Activity, AlertTriangle, Bell, CalendarDays, CheckCircle2, ChevronDown, Contact, Download, FileText, Globe, LayoutDashboard, Link2, Megaphone, Search, Send, ShoppingCart, TrendingUp, Users } from "lucide-react";
+import { rupiah } from "../../lib/catalog";
 
 export const STAGE_W = 880;
 export const STAGE_H = 520;
@@ -10,15 +11,15 @@ type Script = { label: string; init: DemoState; poster: DemoState; steps: Step[]
 
 const fav = (d: string) => `https://www.google.com/s2/favicons?domain=${d}&sz=64`;
 
-/* Data contoh. Nama dan logo media asli; angka dan harga hanya ilustrasi. */
+/* Tier, DA, dan harga Press Release sama dengan katalog CorePR per 25 Desember 2026. Kalau harga di katalog berubah, samakan di sini. */
 const MEDIA = [
-  { n: "Kompas.com", d: "kompas.com", tier: "Tier 1", da: 93, pr: "Rp12.500.000" },
-  { n: "Detik.com", d: "detik.com", tier: "Tier 1", da: 92, pr: "Rp11.000.000" },
-  { n: "CNBC Indonesia", d: "cnbcindonesia.com", tier: "Tier 1", da: 88, pr: "Rp9.500.000" },
-  { n: "Bisnis.com", d: "bisnis.com", tier: "Tier 2", da: 84, pr: "Rp6.000.000" },
-  { n: "ANTARA", d: "antaranews.com", tier: "Tier 1", da: 90, pr: "Rp7.500.000" },
-  { n: "Kontan", d: "kontan.co.id", tier: "Tier 2", da: 81, pr: "Rp5.500.000" },
-  { n: "IDN Times", d: "idntimes.com", tier: "Tier 2", da: 85, pr: "Rp4.500.000" }
+  { n: "Kompas.com", d: "kompas.com", tier: "Tier 1", da: 93, pr: 3000000 },
+  { n: "Detik.com", d: "detik.com", tier: "Tier 1", da: 93, pr: 3000000 },
+  { n: "CNBC Indonesia", d: "cnbcindonesia.com", tier: "Tier 1", da: 58, pr: 2300000 },
+  { n: "Bisnis.com", d: "bisnis.com", tier: "Tier 1", da: 64, pr: 1500000 },
+  { n: "ANTARA", d: "antaranews.com", tier: "Tier 1", da: 76, pr: 1000000 },
+  { n: "Kontan", d: "kontan.co.id", tier: "Tier 1", da: 61, pr: 1050000 },
+  { n: "IDN Times", d: "idntimes.com", tier: "Tier 1", da: 77, pr: 1150000 }
 ];
 
 /* ---------- Kerangka aplikasi CorePR ---------- */
@@ -54,13 +55,13 @@ const Toast = ({ text }: { text?: string }) => text ? <div className="cp-toast">
 function Catalog({ s }: { s: DemoState }) {
   const rows = MEDIA.filter(m => !s.search || m.n.toLowerCase().includes(String(s.search).toLowerCase()) || s.search.length < 3);
   return <>
-    <div className="cp-head"><div><h4>Distribusi Media</h4><p>Pilih media, lihat harga, lalu pesan langsung.</p></div><span className="cp-btn ghost">Pesanan Saya</span></div>
+    <div className="cp-head"><div><h4>Media Online</h4><p>Pilih media, lihat harga, lalu pesan langsung.</p></div><span className="cp-btn ghost">Pesanan Saya</span></div>
     <div className="cp-tabs">{["Semua", "Tier 1", "Tier 2", "Tier 3"].map((t, i) => <span key={t} className={i === 0 ? "on" : ""}>{t}</span>)}</div>
     <div className="cp-tool"><span className="cp-search" data-t="search"><Search size={13} />{s.search || <i>Cari nama atau domain media…</i>}</span><span className="cp-select">Semua Wilayah <ChevronDown size={11} /></span></div>
     <table className="cp-table">
       <thead><tr><th>Media</th><th>Tier</th><th className="r">DA</th><th className="r">Press Release</th><th /></tr></thead>
       <tbody>{rows.slice(0, 6).map((m, i) => { const on = (s.picked || []).includes(i); return <tr key={m.d} className={on ? "sel" : ""}>
-        <td><span className="cp-media"><Logo d={m.d} n={m.n} />{m.n}</span></td><td><span className="cp-tier">{m.tier}</span></td><td className="r">{m.da}</td><td className="r">{m.pr}</td>
+        <td><span className="cp-media"><Logo d={m.d} n={m.n} />{m.n}</span></td><td><span className="cp-tier">{m.tier}</span></td><td className="r">{m.da}</td><td className="r">{rupiah(m.pr)}</td>
         <td className="r"><span data-t={"pick-" + i} className={"cp-pick" + (on ? " on" : "")}>{on ? "Dipilih" : "Pilih"}</span></td>
       </tr>; })}</tbody>
     </table>
@@ -71,12 +72,12 @@ function Cart({ s }: { s: DemoState }) {
   return <>
     <div className="cp-head"><div><h4>Keranjang Belanja</h4><p>{items.length} media dipilih · layanan Press Release</p></div></div>
     <div className="cp-cart">
-      <div className="cp-card">{items.map((m: typeof MEDIA[number]) => <div className="cp-line" key={m.d}><span className="cp-media"><Logo d={m.d} n={m.n} />{m.n}</span><span className="cp-muted">Press Release</span><b>{m.pr}</b></div>)}</div>
+      <div className="cp-card">{items.map((m: typeof MEDIA[number]) => <div className="cp-line" key={m.d}><span className="cp-media"><Logo d={m.d} n={m.n} />{m.n}</span><span className="cp-muted">Press Release</span><b>{rupiah(m.pr)}</b></div>)}</div>
       <div className="cp-card cp-pay">
         <b>Pilih cara bayar</b>
         <span data-t="qris" className={"cp-opt" + (s.method === "qris" ? " on" : "")}>QRIS</span>
         <span className={"cp-opt" + (s.method === "bca" ? " on" : "")}>Transfer Bank BCA</span>
-        <div className="cp-total"><span>Total pembayaran</span><b>Rp28.500.000</b></div>
+        <div className="cp-total"><span>Total pembayaran</span><b>{rupiah(items.reduce((sum: number, m: typeof MEDIA[number]) => sum + m.pr, 0))}</b></div>
         <span data-t="pay" className="cp-btn">Lanjutkan Pembayaran</span>
       </div>
     </div>
@@ -228,7 +229,7 @@ const distribution: Script = {
   ],
   render: s => {
     const map: Record<string, [string, string, ReactNode]> = {
-      catalog: ["PR Management", "Distribusi Media", <Catalog s={s} />],
+      catalog: ["PR Management", "Marketplace Media", <Catalog s={s} />],
       cart: ["PR Management", "Keranjang", <Cart s={s} />],
       orders: ["PR Monitoring", "Status Publikasi", <Orders s={s} />],
       report: ["Reports", "Reports", <Report s={s} />]
@@ -250,7 +251,7 @@ const pressRelease: Script = {
     { at: "nav-PR Monitoring", click: true, set: { screen: "orders" }, wait: 600 }, { set: { live: 1 }, wait: 600 }, { set: { live: 2 }, wait: 600 }, { set: { live: 3 }, wait: 1200 }
   ],
   render: s => s.screen === "editor" ? <Shell active="PR Management" crumb="Press Release Baru"><Editor s={s} /></Shell>
-    : s.screen === "catalog" ? <Shell active="PR Management" crumb="Distribusi Media" cart={s.picked.length}><Catalog s={s} /></Shell>
+    : s.screen === "catalog" ? <Shell active="PR Management" crumb="Marketplace Media" cart={s.picked.length}><Catalog s={s} /></Shell>
     : <Shell active="PR Monitoring" crumb="Status Publikasi"><Orders s={s} /></Shell>
 };
 const monitoring: Script = {
