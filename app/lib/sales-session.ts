@@ -2,7 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 
-/** Sesi halaman /materi-sales. Password dan kunci hanya ada di environment variable Vercel. */
+/** Password bersama yang lama: hanya membuka tab Materi, bukan data leads (lihat sales-db.ts). Password dan kunci hanya ada di environment variable Vercel. */
 export const SALES_PATH = "/materi-sales";
 const COOKIE = "bc_materi_sales";
 const MAX_AGE = 60 * 60 * 24 * 30;

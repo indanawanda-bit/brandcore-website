@@ -1,0 +1,75 @@
+"use client";
+import { useSearchParams } from "next/navigation";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { sales } from "../actions";
+import type { LeadDetail, Result, Workspace as Data } from "../types";
+import Home from "./Home";
+import ImportDrawer from "./ImportDrawer";
+import LeadDrawer from "./LeadDrawer";
+import Leads from "./Leads";
+import PasswordDrawer from "./PasswordDrawer";
+import SalesBar, { tabHref, type Tab } from "./SalesBar";
+import Team from "./Team";
+import { DeskProvider, type Desk } from "./parts";
+
+export default function Workspace({ initial }: { initial: Data }) {
+  const [data, setData] = useState(initial);
+  const [who, setWho] = useState("");
+  const params = useSearchParams();
+  const admin = data.me.role === "admin";
+  const wanted = params.get("tab");
+  const tab: Tab = wanted === "leads" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
+  const panel = params.get("panel");
+  const pushed = useRef(false);
+  const loadedAt = useRef(Date.now());
+
+  const refresh = useCallback(async () => {
+    const r = await sales<Data>("load");
+    if (r.signedOut) return location.reload();
+    if (r.data) { setData(r.data); loadedAt.current = Date.now(); }
+  }, []);
+
+  // Kembali ke tab ini setelah lama: ambil data terbaru.
+  useEffect(() => {
+    const back = () => { if (document.visibilityState === "visible" && Date.now() - loadedAt.current > 60_000) refresh(); };
+    document.addEventListener("visibilitychange", back);
+    return () => document.removeEventListener("visibilitychange", back);
+  }, [refresh]);
+
+  const run = useCallback(async <T,>(action: string, input: Record<string, unknown> = {}): Promise<Result<T>> => {
+    const r = await sales<T>(action, input).catch((): Result<T> => ({ error: "Koneksi terputus. Periksa internet, lalu coba lagi." }));
+    if (r.signedOut) { location.reload(); return r; }
+    const lead = (r.data as Partial<LeadDetail> | undefined)?.lead;
+    if (lead) setData(d => ({ ...d, leads: d.leads.some(l => l.id === lead.id) ? d.leads.map(l => l.id === lead.id ? lead : l) : [lead, ...d.leads] }));
+    if (!r.error && action !== "lead_get" && action !== "board") void refresh();
+    return r;
+  }, [refresh]);
+
+  const go = (t: Tab) => { history.pushState(null, "", tabHref(t)); pushed.current = false; scrollTo(0, 0); };
+  const open = (id: string) => {
+    const q = new URLSearchParams(tab === "beranda" ? {} : { tab });
+    q.set("panel", id);
+    if (panel) history.replaceState(null, "", `?${q}`);
+    else { history.pushState(null, "", `?${q}`); pushed.current = true; }
+  };
+  const close = () => {
+    if (pushed.current) { pushed.current = false; history.back(); }
+    else history.replaceState(null, "", tabHref(tab));
+  };
+
+  const desk = useMemo<Desk>(() => ({ data, admin, who, setWho, open, close, run, refresh }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [data, admin, who, run, refresh, tab, panel]);
+
+  return <DeskProvider value={desk}>
+    <div className="sw">
+      <SalesBar name={data.me.name} admin={admin} active={tab} go={go} onPassword={() => open("password")} />
+      <main className="sw-wrap sw-main" key={tab}>
+        {tab === "beranda" && <Home go={go} />}
+        {tab === "leads" && <Leads />}
+        {tab === "tim" && <Team />}
+      </main>
+      {panel === "impor" ? <ImportDrawer /> : panel === "password" ? <PasswordDrawer /> : panel ? <LeadDrawer key={panel} id={panel} /> : null}
+    </div>
+  </DeskProvider>;
+}
