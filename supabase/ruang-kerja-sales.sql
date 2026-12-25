@@ -50,7 +50,7 @@ create table if not exists sales.leads (
   title text not null default '' check (char_length(title) <= 120),
   phone text not null default '' check (phone ~ '^[0-9]{0,18}$'),
   email text not null default '' check (char_length(email) <= 160),
-  source text not null default 'lainnya' check (source in ('linkedin','wa','referral','lainnya')),
+  source text not null default 'lainnya' check (source in ('linkedin','wa','referral','website','lainnya')),
   status text not null default 'baru' check (status in ('baru','dihubungi','demo','penawaran','deal','gagal')),
   notes text not null default '' check (char_length(notes) <= 4000),
   value bigint check (value between 0 and 1000000000000),

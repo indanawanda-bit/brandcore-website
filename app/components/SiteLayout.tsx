@@ -1,5 +1,6 @@
 import Link from "next/link";
 import FloatingWhatsApp from "./FloatingWhatsApp";
+import AshaChat from "./asha/AshaChat";
 import MobileMenu from "./MobileMenu";
 import { ArrowRight, ServiceIcon, WhatsApp } from "./Icons";
 import { SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
@@ -58,6 +59,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     </div></header>
     <div id="isi">{children}</div>
     <SiteFooter />
+    <AshaChat />
     <FloatingWhatsApp />
   </>;
 }
