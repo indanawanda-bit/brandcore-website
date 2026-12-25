@@ -22,7 +22,7 @@ function Editor({ lead, channel, activities, onLogged }: Props & { activities: A
   const { me, today, templates } = data;
   const [first] = useState(() => {
     const segment = segmentOf(lead);
-    return { segment, greeting: greetingOf(lead, segment), template: suggest(lead, segment, channel, activities.filter(a => a.type === "chat" || a.type === "email").length).id };
+    return { segment, greeting: greetingOf(lead), template: suggest(lead, segment, channel, activities.filter(a => a.type === "chat" || a.type === "email").length).id };
   });
   const write = (o: Partial<{ segment: SegmentId; greeting: Greeting; template: string; sender: string }>) =>
     compose(TEMPLATES.find(t => t.id === (o.template ?? pick.template))!, lead, { greeting: o.greeting ?? pick.greeting, segment: o.segment ?? pick.segment, sender: o.sender ?? me.name, overrides: templates }, channel);
