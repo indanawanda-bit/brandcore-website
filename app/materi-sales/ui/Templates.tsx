@@ -18,8 +18,8 @@ export default function Templates() {
       <section className="sw-card" aria-labelledby="tp-t"><div className="sw-card-head"><h2 id="tp-t">Template pesan</h2></div>
         <p className="sw-hint">Dipakai saat sales menekan tombol WhatsApp atau email di lead.</p>
         <ul className="sw-rows">{TEMPLATES.map(t => row({ key: `t:${t.id}`, name: t.name, subject: t.subject, body: t.body }, <StatusPill status={t.status} />))}</ul></section>
-      <section className="sw-card" aria-labelledby="tp-s"><div className="sw-card-head"><h2 id="tp-s">Kalimat per jenis klien</h2></div>
-        <p className="sw-hint">Hanya muncul kalau template memuat bagian [manfaat]. Jenis klien dibaca dari catatan lead.</p>
+      <section className="sw-card" aria-labelledby="tp-s"><div className="sw-card-head"><h2 id="tp-s">Publikasi per jenis klien</h2></div>
+        <p className="sw-hint">Mengisi bagian [manfaat], misalnya "merapikan alur publikasi [manfaat]". Jenis klien dibaca dari catatan lead.</p>
         <ul className="sw-rows">{SEGMENTS.map(s => row({ key: `s:${s.id}`, name: s.name, body: s.body, segment: s.id }, null))}</ul></section>
     </div>
     {item && <Panel key={item.key} item={item} onClose={() => setItem(null)} />}
@@ -49,7 +49,7 @@ function Panel({ item, onClose }: { item: Item; onClose: () => void }) {
   return <Drawer title={item.name} sub={template ? `Template untuk status ${STATUS[template.status]}` : "Kalimat untuk jenis klien ini"} onClose={onClose}>
     <form className="sw-form" onSubmit={e => { e.preventDefault(); void save(false); }}>
       {template && <><label htmlFor="tp-subject">Subjek email</label><input id="tp-subject" value={subject} maxLength={200} required onChange={e => setSubject(e.target.value)} /></>}
-      <label htmlFor="tp-body">{template ? "Isi pesan" : "Kalimat"}</label><textarea id="tp-body" ref={area} rows={template ? 11 : 4} value={body} maxLength={3000} required onChange={e => setBody(e.target.value)} />
+      <label htmlFor="tp-body">{template ? "Isi pesan" : "Yang biasa dipublikasikan"}</label><textarea id="tp-body" ref={area} rows={template ? 11 : 4} value={body} maxLength={3000} required onChange={e => setBody(e.target.value)} />
       {template && <><p className="sw-hint">Klik untuk menyisipkan bagian yang terisi otomatis. Kalau jabatan kosong, kalimat yang memakai [jabatan] tidak ikut dikirim.</p>
         <div className="sw-keys">{PLACEHOLDERS.map(p => <button key={p.key} type="button" title={p.label} onClick={() => insert(p.key)}>{p.key}</button>)}</div></>}
       <h3>Contoh hasilnya</h3><p className="sw-preview-msg">{preview}</p>
