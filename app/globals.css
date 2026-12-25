@@ -188,6 +188,9 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
 .plan-dash{flex:none;width:15px;text-align:center}
 .pricing-note{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink-3);font-size:15px}
 .pricing-note svg{color:var(--brand)}
+.addon-note{display:flex;justify-content:center;gap:10px;max-width:760px;margin:32px auto 0;color:var(--ink-2,var(--ink-3));font-size:16px;line-height:1.6}
+.addon-note svg{flex:none;margin-top:4px;color:var(--brand)}
+.addon-note b{color:var(--ink)}
 
 .media-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .media-grid li{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);font-weight:500;font-size:15.5px}
