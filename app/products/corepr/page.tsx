@@ -9,7 +9,7 @@ import Closing from "../../components/Closing";
 import PageStory from "../../components/PageStory";
 import { ChatFace } from "../../components/StoryFaces";
 import { ArrowUpRight, Plus } from "../../components/Icons";
-import { Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays } from "lucide-react";
+import { Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays, Leaf } from "lucide-react";
 
 const FEATURE_ICONS = [Link2, Database, Smile, FolderKanban, Users, ClipboardList, ScanSearch, CalendarDays];
 
@@ -43,6 +43,7 @@ const faq = [
   ["Bagaimana input publikasi otomatis bekerja?", "Pengguna menempelkan URL artikel, satu URL per baris. CorePR mencoba mengekstrak judul, tanggal, dan identitas media, lalu mencocokkan domain dengan Media Database. Hasilnya dapat diperiksa dan diperbaiki sebelum disimpan."],
   ["Apakah CorePR dapat memproses banyak URL sekaligus?", "Modul publikasi saat ini mendukung hingga 100 URL dalam satu batch. URL diproses bertahap dan hasil ekstraksi ditampilkan untuk ditinjau."],
   ["Apakah sentimen artikel otomatis dianalisis?", "CorePR memiliki alur analisis sentimen berbantuan AI untuk artikel yang berhasil diproses. Hasil yang gagal, tidak lengkap, atau perlu verifikasi tetap membutuhkan pemeriksaan pengguna."],
+  ["Apakah CorePR bisa mencatat program CSR dan ESG?", "Bisa, sebagai fitur tambahan. Semua paket bisa mencatat program lingkungan, sosial, dan tata kelola. Mulai paket Business ada daftar aturan terkait, hal yang belum terpenuhi, dan laporan ESG PDF. Hasilnya panduan awal, jadi tetap konfirmasikan ke konsultan hukum."],
   ["Siapa yang dapat menggunakan CorePR?", "CorePR dirancang untuk PR agency, tim corporate communication, dan organisasi atau institusi yang mengelola publikasi serta aktivitas komunikasi."],
   ["Apakah data antarorganisasi terpisah?", "CorePR menggunakan struktur workspace organisasi dan kontrol akses berbasis keanggotaan. Konfigurasi database dan kebijakan keamanan tetap perlu diaktifkan dan diuji sebelum penggunaan produksi."]
 ];
@@ -90,6 +91,7 @@ export default function CorePRPage() {
         <div className="shell">
           <div className="section-head center" data-reveal><h2 className="section-title" id="fitur-title"><Write text="Semua kebutuhan kerja PR dalam satu workspace" /></h2><p>Dari input publikasi sampai laporan, supaya waktu tim lebih banyak untuk analisis dan strategi.</p></div>
           <ul className="features features-4 stagger" data-reveal>{features.map(([t, d], i) => { const I = FEATURE_ICONS[i]; return <li key={t}><span className="icon-badge"><I size={22} strokeWidth={1.75} aria-hidden="true" /></span><h3>{t}</h3><p>{d}</p></li>; })}</ul>
+          <p className="addon-note"><Leaf size={18} aria-hidden="true" /><span><b>Fitur tambahan: ESG.</b> Catat program lingkungan, sosial (termasuk CSR), dan tata kelola. Mulai paket Business, Anda juga bisa melihat aturan terkait dan mengunduh laporan ESG.</span></p>
         </div>
       </section>
 
