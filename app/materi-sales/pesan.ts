@@ -4,22 +4,26 @@ import type { Lead, Overrides, Status } from "./types";
 export type Channel = "wa" | "email";
 export const PLACEHOLDERS = [
   { key: "[sapaan]", label: "Kak Rina, atau Bapak/Ibu Rina Putri" }, { key: "[nama]", label: "Nama lengkap PIC" }, { key: "[anda]", label: "Kakak, atau Bapak/Ibu" }, { key: "[jabatan]", label: "Jabatan PIC" },
-  { key: "[perusahaan]", label: "Nama perusahaan" }, { key: "[manfaat]", label: "Kalimat sesuai jenis klien" }, { key: "[pengirim]", label: "Nama sales yang mengirim" }
+  { key: "[perusahaan]", label: "Nama perusahaan" }, { key: "[manfaat]", label: "Kalimat sesuai jenis klien" }, { key: "[pengirim]", label: "Nama sales yang mengirim" }, { key: "[waktu]", label: "pagi, siang, sore, atau malam (WIB)" }
 ];
 
 export type Template = { id: string; name: string; status: Status; subject: string; body: string };
-const HELLO = "Halo [sapaan], salam kenal. Saya [pengirim] dari BrandCore.";
+// Angka media dicek di database CorePR 25 Des 2026: 1.682 media online dan 440 Homeless Media. Jangan memakai klaim seperti "terbesar" atau "nomor satu",
+// dan jangan menyiratkan kita mengamati orangnya ("saya lihat", "di data kami", menyebut jabatan seperti membaca profil).
+const HELLO = "Halo [sapaan], selamat [waktu]. Saya [pengirim] dari BrandCore.";
+const ABOUT = "tampil di 2.000+ media online dan Homeless Media lewat satu platform bernama CorePR, lengkap dengan laporan hasil tayang otomatis.";
+const OTHER = "Kalau bukan [anda] yang menangani, boleh diarahkan ke rekan yang tepat?";
 export const TEMPLATES: Template[] = [
   { id: "perkenalan", name: "Perkenalan", status: "baru", subject: "Salam kenal dari BrandCore untuk [perusahaan]",
-    body: `${HELLO}\n\nSaya lihat [anda] menjabat sebagai [jabatan] di [perusahaan]. [manfaat]\n\nBoleh saya tahu, selama ini publikasi [perusahaan] diurus tim sendiri atau lewat agensi?` },
+    body: `${HELLO}\n\nBrandCore adalah Digital PR Agency yang membantu perusahaan dan instansi ${ABOUT}\n\nSaya menghubungi tim humas/PR [perusahaan] karena mungkin ini bisa meringankan kerja publikasi. [manfaat]\n\n${OTHER} Kalau berkenan, saya kirimkan contoh laporannya.` },
   { id: "perkenalan-agensi", name: "Perkenalan untuk agensi", status: "baru", subject: "Salam kenal dari BrandCore untuk [perusahaan]",
-    body: `${HELLO}\n\n[manfaat]\n\nBoleh saya tahu, sekarang [perusahaan] biasanya memesan media dan membuat laporan klien pakai apa?` },
+    body: `${HELLO}\n\nBrandCore adalah Digital PR Agency yang membantu perusahaan dan agensi ${ABOUT}\n\nSaya menghubungi [perusahaan] karena mungkin ini bisa meringankan kerja tim. [manfaat]\n\n${OTHER} Kalau berkenan, saya kirimkan contoh laporannya.` },
   { id: "undangan-demo", name: "Perkenalan dan undangan demo", status: "baru", subject: "Undangan melihat demo CorePR untuk [perusahaan]",
-    body: `${HELLO}\n\nKami punya aplikasi bernama CorePR. Siaran pers, pesanan media, dan laporannya jadi satu tempat.\n\nKalau [anda] berkenan, saya kirim undangan akun demo. Isinya data contoh, jadi aman dicoba. Apakah [anda] tertarik melihatnya?` },
+    body: `${HELLO}\n\nBrandCore adalah Digital PR Agency yang membantu perusahaan dan instansi ${ABOUT}\n\nKalau [anda] berkenan, saya kirim undangan akun demo. Isinya data contoh, jadi aman dicoba.\n\n${OTHER}` },
   { id: "sambungkan", name: "Minta disambungkan ke PIC", status: "baru", subject: "Mohon diteruskan ke [sapaan], [perusahaan]",
-    body: "Halo, salam kenal. Saya [pengirim] dari BrandCore.\n\nSaya ingin menghubungi [sapaan] dari [perusahaan] untuk mengenalkan layanan publikasi media. Di data kami, beliau menjabat sebagai [jabatan].\n\nBoleh dibantu disambungkan, atau diberi tahu kontak yang tepat? Terima kasih." },
+    body: `Halo, selamat [waktu]. Saya [pengirim] dari BrandCore.\n\nBrandCore adalah Digital PR Agency yang membantu perusahaan dan instansi ${ABOUT}\n\nSaya ingin mengenalkan layanan ini ke [sapaan], atau ke tim yang mengurus publikasi di [perusahaan]. Boleh dibantu disambungkan, atau diberi tahu kontak yang tepat? Terima kasih.` },
   { id: "perkenalan-inggris", name: "Perkenalan bahasa Inggris", status: "baru", subject: "Introduction from BrandCore",
-    body: "Hello [nama], I am [pengirim] from BrandCore, a PR agency in Indonesia.\n\nWe can help [perusahaan] publish press releases in Indonesian online media and prepare the coverage report.\n\nMay I ask whether your media publications are currently handled in-house or by an agency?" },
+    body: "Hello [nama], I am [pengirim] from BrandCore, a digital PR agency in Indonesia.\n\nBrandCore helps companies get published in 2,000+ Indonesian online media and social media news accounts through one platform called CorePR, with automatic coverage reports.\n\nAre you the right person to speak to about media publications at [perusahaan]? If not, I would be grateful if you could point me to the right colleague." },
   { id: "tindak-lanjut", name: "Tindak lanjut pertama", status: "dihubungi", subject: "Menyambung pesan sebelumnya, [perusahaan]",
     body: "Halo [sapaan], saya [pengirim] dari BrandCore, menyambung pesan sebelumnya.\n\nDi CorePR ada 1.500+ media online yang bisa dipesan untuk Press Release, mulai Rp500.000 per media (belum termasuk PPN). Penjelasan singkatnya ada di sini:\nhttps://www.brandcore.id/products/corepr\n\nKalau [perusahaan] ada rencana publikasi dalam waktu dekat, saya siap bantu." },
   { id: "tindak-lanjut-akhir", name: "Tindak lanjut terakhir", status: "dihubungi", subject: "Pesan terakhir dari BrandCore untuk [perusahaan]",
@@ -37,14 +41,14 @@ export const TEMPLATES: Template[] = [
 export type SegmentId = "umum" | "agensi" | "instansi" | "hotel" | "kesehatan" | "pendidikan" | "brand" | "keuangan";
 /** `formal` menentukan sapaan awal: Bapak/Ibu atau Kak. */
 export const SEGMENTS: { id: SegmentId; name: string; formal: boolean; match: RegExp; body: string }[] = [
-  { id: "agensi", name: "Agensi", formal: false, match: /agensi|agency/i, body: "Kami punya CorePR, aplikasi untuk agensi yang memegang beberapa klien. Siaran pers, pesanan media, dan laporan tiap klien tersimpan di tempatnya masing-masing." },
-  { id: "instansi", name: "Instansi, BUMN, asosiasi", formal: true, match: /bumn|bumd|instansi|pemerintah|dinas|kementerian|asosiasi|komunitas/i, body: "Kami bisa membantu tim humas menayangkan berita program di media dan menyusun laporannya untuk pimpinan." },
-  { id: "hotel", name: "Hotel dan wisata", formal: false, match: /hotel|wisata|resort|resor\b|rekreasi/i, body: "Kami bisa membantu menayangkan kabar acara, promo, dan program terbaru di media online dan Homeless Media." },
-  { id: "kesehatan", name: "Klinik, rumah sakit, farmasi", formal: true, match: /klinik|rumah sakit|kesehatan|farmasi|healthcare/i, body: "Kami bisa membantu menyampaikan kabar layanan baru dan edukasi kesehatan lewat media." },
-  { id: "pendidikan", name: "Kampus dan sekolah", formal: true, match: /kampus|sekolah|pendidikan|universitas/i, body: "Kami bisa membantu menayangkan kabar prestasi, penerimaan siswa atau mahasiswa baru, dan kegiatan kampus di media." },
-  { id: "keuangan", name: "Keuangan dan teknologi", formal: true, match: /bank|keuangan|fintech|asuransi|teknologi|telekomunikasi|startup|ventura|logistik/i, body: "Kami bisa membantu tim komunikasi menayangkan siaran pers di media dan merangkum pemberitaannya dalam satu laporan." },
-  { id: "brand", name: "Kuliner, ritel, kecantikan, fashion", formal: false, match: /kuliner|kopi|resto|ritel|kecantikan|kosmetik|parfum|fashion|fesyen|fmcg|makanan|minuman/i, body: "Kami bisa membantu mengenalkan produk baru, promo, dan pembukaan gerai lewat media online dan Homeless Media." },
-  { id: "umum", name: "Perusahaan lainnya", formal: true, match: /$^/, body: "Kami bisa membantu tim komunikasi mengurus publikasi di media, mulai dari siaran pers sampai laporannya." }
+  { id: "agensi", name: "Agensi", formal: false, match: /agensi|agency/i, body: "Siaran pers, pesanan media, dan laporan tiap klien tersimpan di tempatnya masing-masing." },
+  { id: "instansi", name: "Instansi, BUMN, asosiasi", formal: true, match: /bumn|bumd|instansi|pemerintah|dinas|kementerian|asosiasi|komunitas/i, body: "Misalnya untuk menayangkan berita program dan menyusun laporannya untuk pimpinan." },
+  { id: "hotel", name: "Hotel dan wisata", formal: false, match: /hotel|wisata|resort|resor\b|rekreasi/i, body: "Misalnya untuk kabar acara, promo, dan program terbaru." },
+  { id: "kesehatan", name: "Klinik, rumah sakit, farmasi", formal: true, match: /klinik|rumah sakit|kesehatan|farmasi|healthcare/i, body: "Misalnya untuk kabar layanan baru dan edukasi kesehatan." },
+  { id: "pendidikan", name: "Kampus dan sekolah", formal: true, match: /kampus|sekolah|pendidikan|universitas/i, body: "Misalnya untuk kabar prestasi, penerimaan siswa atau mahasiswa baru, dan kegiatan kampus." },
+  { id: "keuangan", name: "Keuangan dan teknologi", formal: true, match: /bank|keuangan|fintech|asuransi|teknologi|telekomunikasi|startup|ventura|logistik/i, body: "Misalnya untuk menayangkan siaran pers dan merangkum pemberitaannya dalam satu laporan." },
+  { id: "brand", name: "Kuliner, ritel, kecantikan, fashion", formal: false, match: /kuliner|kopi|resto|ritel|kecantikan|kosmetik|parfum|fashion|fesyen|fmcg|makanan|minuman/i, body: "Misalnya untuk mengenalkan produk baru, promo, dan pembukaan gerai." },
+  { id: "umum", name: "Perusahaan lainnya", formal: true, match: /$^/, body: "Misalnya untuk menayangkan siaran pers dan menyusun laporannya." }
 ];
 /** Dibaca dari baris "Segmen:" di catatan; kalau tidak ada, dari nama perusahaan. */
 export function segmentOf(l: Pick<Lead, "notes" | "company">): SegmentId {
@@ -67,6 +71,11 @@ const cleanTitle = (t: string) => /tidak dicantumkan/i.test(t) ? "" : squeeze(t.
 /** Akun yang masih bernama "Admin" tidak disebut sebagai nama orang. */
 export const senderName = (name: string) => /^(admin|administrator|sales|tim|brandcore)$/i.test(name.trim()) ? "" : name.trim();
 
+function dayPart() {
+  const h = Number(new Date().toLocaleString("en-GB", { hour: "2-digit", hour12: false, timeZone: "Asia/Jakarta" })) % 24;
+  return h >= 4 && h < 11 ? "pagi" : h >= 11 && h < 15 ? "siang" : h >= 15 && h < 18 ? "sore" : "malam";
+}
+
 export type Choice = { greeting: Greeting; segment: SegmentId; sender: string; overrides: Overrides };
 export function fill(text: string, l: Pick<Lead, "name" | "title" | "company">, c: Choice) {
   const name = squeeze(l.name.split(",")[0]).replace(DOCTOR, "");
@@ -74,13 +83,13 @@ export function fill(text: string, l: Pick<Lead, "name" | "title" | "company">, 
   const title = cleanTitle(l.title), sender = senderName(c.sender);
   const values: Record<string, string> = {
     "[sapaan]": name ? `${c.greeting} ${c.greeting === "Kak" ? firstName(name) : name}` : c.greeting === "dr." ? "Dokter" : c.greeting,
-    "[nama]": name || you, "[anda]": you, "[jabatan]": title, "[perusahaan]": squeeze(l.company) || `perusahaan ${you}`, "[pengirim]": sender || "tim"
+    "[nama]": name || you, "[anda]": you, "[jabatan]": title, "[perusahaan]": squeeze(l.company) || `perusahaan ${you}`, "[pengirim]": sender || "tim", "[waktu]": dayPart()
   };
   let out = text.split("[manfaat]").join(c.overrides[`s:${c.segment}`]?.body || SEGMENTS.find(s => s.id === c.segment)!.body);
   // Tanpa jabatan, kalimat yang menyebutnya dihilangkan supaya tidak rumpang.
   if (!title) out = out.split("\n").map(line => line.split(/(?<=[.!?])\s+/).filter(s => !s.includes("[jabatan]")).join(" ")).join("\n");
   if (!sender) out = out.split("[pengirim] dari BrandCore").join("dari tim BrandCore").split("[pengirim] from BrandCore").join("with the BrandCore team").split("[pengirim]").join("tim BrandCore");
-  return out.replace(/\[(sapaan|nama|anda|jabatan|perusahaan|pengirim)\]/g, k => values[k]).replace(/\n{3,}/g, "\n\n").trim();
+  return out.replace(/\[(sapaan|nama|anda|jabatan|perusahaan|pengirim|waktu)\]/g, k => values[k]).replace(/\n{3,}/g, "\n\n").trim();
 }
 export const textOf = (t: Template, o: Overrides) => o[`t:${t.id}`] || { subject: t.subject, body: t.body };
 

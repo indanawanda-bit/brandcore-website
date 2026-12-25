@@ -214,7 +214,7 @@ html.sw-lock{overflow:hidden}
 .sw-who-is div:first-child{grid-column:1/-1}
 .sw-write{display:grid;gap:14px}
 .sw-write .sw-form{gap:6px}
-.sw-write textarea{line-height:1.55}
+.sw-write textarea{line-height:1.55;field-sizing:content}
 .sw-write-msg{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .sw-tip-box{padding:10px 14px;border-radius:10px;background:var(--wait-soft);color:var(--wait)}
 .sw-sent{display:grid;gap:10px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#faf8f8}
