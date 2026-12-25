@@ -29,7 +29,7 @@ npm run dev
 The contact form is intentionally not connected yet; it does not collect or transmit visitor data.
 
 ## Ruang kerja sales (`/materi-sales`)
-Halaman khusus tim, tidak ditautkan dari menu dan tidak masuk mesin pencari. Isinya beranda, database leads, catatan kegiatan, target, akun tim, dan tab Materi.
+Halaman khusus tim, tidak ditautkan dari menu dan tidak masuk mesin pencari. Isinya beranda, database leads, catatan kegiatan, papan alur, target dan peringkat, akun tim, dan tab Materi.
 
 - Data ada di Supabase, schema `sales` yang tertutup dari API dan terpisah dari tabel aplikasi CorePR. Pintu satu-satunya fungsi `public.sales_api`; struktur dan aturan aksesnya di `supabase/ruang-kerja-sales.sql` (aman dijalankan ulang).
 - Fungsi itu meminta kunci server (`SALES_API_KEY`, di database hanya disimpan SHA-256-nya di `sales.config`) dan token sesi. Sales hanya bisa membuka leads miliknya, admin semuanya. Jangan memindahkan pemeriksaan ini ke browser.

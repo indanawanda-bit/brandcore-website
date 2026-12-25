@@ -7,6 +7,7 @@ import { METRICS, addDays, dayOf, isOpen, monthName, relativeDay, rupiah, type B
 import { Progress } from "./Home";
 import { Drawer, Err, useDesk } from "./parts";
 
+const hasScore = (b: BoardRow) => b.leads + b.contacted + b.demos + b.deals > 0;
 type Link = { name: string; url: string };
 
 export default function Team() {
@@ -27,15 +28,15 @@ export default function Team() {
   return <>
     <div className="sw-head"><h1>Tim sales</h1><div className="sw-head-actions"><button type="button" className="btn btn-primary btn-sm" onClick={() => setPanel("baru")}><Plus size={18} aria-hidden="true" /> Tambah akun</button></div></div>
 
-    <section className="sw-card" aria-labelledby="tm-target"><div className="sw-card-head"><h2 id="tm-target">Target dan pencapaian</h2>
+    <section className="sw-card" aria-labelledby="tm-target"><div className="sw-card-head"><h2 id="tm-target">Peringkat dan target</h2>
       <div className="sw-month"><button type="button" className="sw-icon" onClick={() => move(-1)} aria-label="Bulan sebelumnya"><ChevronLeft size={19} aria-hidden="true" /></button><b aria-live="polite">{monthName(month)}</b><button type="button" className="sw-icon" onClick={() => move(1)} aria-label="Bulan berikutnya"><ChevronRight size={19} aria-hidden="true" /></button></div></div>
       <Err>{error}</Err>
       {board.length === 0 ? <p className="sw-empty">Belum ada akun sales. Tambahkan akun dulu, lalu atur targetnya di sini.</p>
-        : <ul className="sw-board">{board.map(b => <li key={b.member_id}><div className="sw-board-head"><h3>{b.name}{!b.active && <small> nonaktif</small>}</h3><p>{b.activities} kegiatan{b.deal_value > 0 && `, deal ${rupiah(b.deal_value)}`}</p>
+        : <ul className="sw-board">{board.map(b => <li key={b.member_id}><div className="sw-board-head">{b.active && board.filter(x => x.active).length > 1 && hasScore(b) && <span className={`sw-rank${b.rank === 1 ? " sw-first" : ""}`} aria-label={`Peringkat ${b.rank}`}>{b.rank}</span>}<h3>{b.name}{!b.active && <small> nonaktif</small>}</h3><p>{b.activities} kegiatan{b.deal_value > 0 && `, deal ${rupiah(b.deal_value)}`}</p>
           {editing !== b.member_id && <button type="button" className="textlink" onClick={() => setEditing(b.member_id)}>Atur target</button>}</div>
           {editing === b.member_id ? <TargetForm row={b} month={month} onClose={() => setEditing(null)} onSaved={r => { if (past) setPast(r); setEditing(null); }} />
             : <div className="sw-progresses">{METRICS.map(m => <Progress key={m.key} label={m.label} done={b[m.key]} target={b.target[m.key]} />)}</div>}</li>)}</ul>}
-      <p className="sw-hint">Target berlaku terus ke bulan berikutnya sampai diubah.</p>
+      <p className="sw-hint">Peringkat diurutkan dari Deal terbanyak. Kalau sama, dilihat Demo, lalu Dihubungi, lalu Leads baru. Target berlaku terus ke bulan berikutnya sampai diubah.</p>
     </section>
 
     <section className="sw-card" aria-labelledby="tm-akun"><div className="sw-card-head"><h2 id="tm-akun">Akun</h2></div>

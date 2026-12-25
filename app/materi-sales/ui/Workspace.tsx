@@ -3,6 +3,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sales } from "../actions";
 import type { LeadDetail, Result, Workspace as Data } from "../types";
+import Board from "./Board";
 import Home from "./Home";
 import ImportDrawer from "./ImportDrawer";
 import LeadDrawer from "./LeadDrawer";
@@ -18,7 +19,7 @@ export default function Workspace({ initial }: { initial: Data }) {
   const params = useSearchParams();
   const admin = data.me.role === "admin";
   const wanted = params.get("tab");
-  const tab: Tab = wanted === "leads" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
+  const tab: Tab = wanted === "leads" || wanted === "papan" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
   const panel = params.get("panel");
   const pushed = useRef(false);
   const loadedAt = useRef(Date.now());
@@ -67,6 +68,7 @@ export default function Workspace({ initial }: { initial: Data }) {
       <main className="sw-wrap sw-main" key={tab}>
         {tab === "beranda" && <Home go={go} />}
         {tab === "leads" && <Leads />}
+        {tab === "papan" && <Board />}
         {tab === "tim" && <Team />}
       </main>
       {panel === "impor" ? <ImportDrawer /> : panel === "password" ? <PasswordDrawer /> : panel ? <LeadDrawer key={panel} id={panel} /> : null}

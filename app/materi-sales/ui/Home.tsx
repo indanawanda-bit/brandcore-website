@@ -40,6 +40,9 @@ export default function Home({ go }: { go: (t: Tab) => void }) {
   const rows: BoardRow[] = data.board.filter(b => who ? b.member_id === who : admin ? true : b.member_id === me.id);
   const done = sum(rows), target = sum(rows.map(r => r.target)), hasTarget = METRICS.some(m => target[m.key] > 0);
   const value = rows.reduce((a, r) => a + r.deal_value, 0);
+  // Peringkat baru berarti kalau ada lebih dari satu sales dan orang ini sudah punya angka.
+  const one = rows.length === 1 && (who || !admin) ? rows[0] : null;
+  const mine = one && one.active && one.of > 1 && one.leads + one.contacted + one.demos + one.deals > 0 ? one : null;
   const leads = data.leads.filter(l => !who || l.owner_id === who);
   const due = leads.filter(l => isDue(l, today)).sort((a, b) => a.next_follow_up!.localeCompare(b.next_follow_up!));
   const stale = leads.filter(l => isStale(l, today)).sort((a, b) => staleDays(b, today) - staleDays(a, today));
@@ -56,7 +59,7 @@ export default function Home({ go }: { go: (t: Tab) => void }) {
         {admin && data.members.length === 1 && <button type="button" className="btn btn-secondary btn-sm" onClick={() => go("tim")}>Buat akun sales</button>}</div></section>}
 
     <section className="sw-card" aria-labelledby="sw-target"><div className="sw-card-head"><h2 id="sw-target">Target {monthName(data.month)}</h2>
-      {value > 0 && <p>Nilai deal <b>{rupiah(value)}</b></p>}</div>
+      {(value > 0 || mine) && <p>{value > 0 && <>Nilai deal <b>{rupiah(value)}</b></>}{value > 0 && mine && ", "}{mine && <>peringkat <b>{mine.rank}</b> dari {mine.of} sales</>}</p>}</div>
       <div className="sw-progresses">{METRICS.map(m => <Progress key={m.key} label={m.label} done={done[m.key]} target={target[m.key]} />)}</div>
       {!hasTarget && <p className="sw-hint">{admin ? <>Target belum diisi. <button type="button" className="textlink" onClick={() => go("tim")}>Atur di menu Tim</button></> : "Target bulan ini belum diisi admin."}</p>}
     </section>

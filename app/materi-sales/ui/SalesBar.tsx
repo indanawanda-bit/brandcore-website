@@ -1,12 +1,13 @@
 "use client";
-import { BookOpen, House, KeyRound, LogOut, UserRound, Users } from "lucide-react";
+import { BookOpen, Columns3, House, KeyRound, LogOut, UserRound, Users } from "lucide-react";
 import { useState } from "react";
 import { logout } from "../actions";
 
-export type Tab = "beranda" | "leads" | "tim";
+export type Tab = "beranda" | "leads" | "papan" | "tim";
 const TABS = [
   { id: "beranda", label: "Beranda", icon: House },
   { id: "leads", label: "Leads", icon: UserRound },
+  { id: "papan", label: "Papan", icon: Columns3 },
   { id: "tim", label: "Tim", icon: Users, admin: true },
   { id: "materi", label: "Materi", icon: BookOpen }
 ] as const;
