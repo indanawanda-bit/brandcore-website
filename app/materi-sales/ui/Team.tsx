@@ -73,7 +73,7 @@ function ShareLink({ link }: { link: Link }) {
   const text = `Halo ${link.name}, ini tautan untuk membuat password ruang kerja sales BrandCore. Berlaku 7 hari dan hanya untuk kamu:\n${link.url}`;
   return <div className="sw-link"><h3>Kirim tautan ini ke {link.name}</h3><p>Lewat tautan ini, {link.name} membuat password sendiri. Berlaku 7 hari dan sekali pakai.</p>
     <input readOnly value={link.url} aria-label="Tautan aktivasi" onFocus={e => e.target.select()} />
-    <div className="sw-submit"><a className="sw-wa sw-wa-full" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer"><WhatsApp size={18} /> Kirim lewat WhatsApp</a>
+    <div className="sw-submit"><a className="sw-wa-full" href={`https://wa.me/?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener noreferrer"><WhatsApp size={18} /> Kirim lewat WhatsApp</a>
       <button type="button" className="btn btn-secondary btn-sm" onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true), () => {})}><Copy size={16} aria-hidden="true" /> {copied ? "Tersalin" : "Salin pesan"}</button></div></div>;
 }
 

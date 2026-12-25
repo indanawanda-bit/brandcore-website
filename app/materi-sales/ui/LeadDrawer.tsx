@@ -1,9 +1,9 @@
 "use client";
-import { Mail, Phone, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ACTIVITY, SOURCE, SOURCES, STATUS, STATUSES, addDays, dayOf, digits, isOpen, leadName, missingData, relativeDay, rupiah, shortDate, showPhone, type Activity, type ActivityType, type Lead, type LeadDetail, type Status } from "../types";
 import { recentText } from "./Home";
-import { Drawer, Err, FollowUp, StatusPill, WaButton, useDesk } from "./parts";
+import { ContactButtons, Drawer, Err, FollowUp, StatusPill, useDesk } from "./parts";
 
 const values = (e: FormEvent<HTMLFormElement>) => Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
 
@@ -44,11 +44,7 @@ function Detail({ lead, activities, setActivities, edit, loadError }: { lead: Le
   return <>
     {missing.length > 0 && <div className="sw-lack"><span>Data belum lengkap: {missing.join(", ")}.</span><button type="button" className="btn btn-secondary btn-sm" onClick={edit}>Lengkapi</button></div>}
     <dl className="sw-facts sw-who-is"><div><dt>Nama PIC</dt><dd>{lead.name || "-"}</dd></div><div><dt>Jabatan</dt><dd>{lead.title || "-"}</dd></div><div><dt>Perusahaan</dt><dd>{lead.company || "-"}</dd></div></dl>
-    <div className="sw-contact">
-      <WaButton lead={lead} full />
-      {lead.phone && <a className="btn btn-secondary btn-sm" href={`tel:+${lead.phone}`}><Phone size={17} aria-hidden="true" /> {showPhone(lead.phone)}</a>}
-      {lead.email && <a className="btn btn-secondary btn-sm" href={`mailto:${lead.email}`}><Mail size={17} aria-hidden="true" /> Email</a>}
-    </div>
+    <ContactButtons lead={lead} />
     <dl className="sw-facts">
       <div><dt><label htmlFor="sw-status">Status</label></dt><dd><select id="sw-status" value={lead.status} disabled={busy} onChange={e => act("lead_status", { id: lead.id, status: e.target.value as Status })}>{STATUSES.map(s => <option key={s} value={s}>{STATUS[s]}</option>)}</select></dd></div>
       <div><dt>Follow-up</dt><dd>{isOpen(lead) ? <FollowUp lead={lead} today={today} /> : <StatusPill status={lead.status} />}</dd></div>
@@ -135,7 +131,7 @@ function LeadForm({ lead, onSaved, onCancel }: { lead?: Lead; onSaved: (d: LeadD
     <label htmlFor="lf-name">Nama PIC</label><input id="lf-name" name="name" required defaultValue={lead?.name} maxLength={120} autoFocus={!lead} autoComplete="off" />
     <div className="sw-pair"><div><label htmlFor="lf-title">Jabatan</label><input id="lf-title" name="title" required defaultValue={lead?.title} maxLength={120} autoComplete="off" /></div>
       <div><label htmlFor="lf-company">Nama perusahaan</label><input id="lf-company" name="company" required defaultValue={lead?.company} maxLength={160} autoComplete="off" /></div></div>
-    <div className="sw-pair"><div><label htmlFor="lf-phone">Nomor WhatsApp</label><input id="lf-phone" name="phone" type="tel" defaultValue={lead ? showPhone(lead.phone) : ""} placeholder="0812 3456 7890" autoComplete="off" /></div>
+    <div className="sw-pair"><div><label htmlFor="lf-phone">Nomor HP atau telepon</label><input id="lf-phone" name="phone" type="tel" defaultValue={lead ? showPhone(lead.phone) : ""} placeholder="0812 3456 7890" autoComplete="off" /></div>
       <div><label htmlFor="lf-email">Email</label><input id="lf-email" name="email" type="email" defaultValue={lead?.email} maxLength={160} autoComplete="off" /></div></div>
     <div className="sw-pair"><div><label htmlFor="lf-source">Sumber</label><select id="lf-source" name="source" defaultValue={lead?.source || "linkedin"}>{SOURCES.map(s => <option key={s} value={s}>{SOURCE[s]}</option>)}</select></div>
       <div><label htmlFor="lf-status">Status</label><select id="lf-status" name="status" defaultValue={lead?.status || "baru"}>{STATUSES.map(s => <option key={s} value={s}>{STATUS[s]}</option>)}</select></div></div>

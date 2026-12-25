@@ -1,10 +1,10 @@
 "use client";
 import { FileDown, FileSpreadsheet, Plus, Search } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
-import { SOURCE, SOURCES, STATUS, STATUSES, digits, isComplete, isDue, showPhone, type Source, type Status } from "../types";
+import { SOURCE, SOURCES, STATUS, STATUSES, digits, isComplete, isDue, type Source, type Status } from "../types";
 import type { Focus } from "./SalesBar";
 import { exportLeads } from "./excel";
-import { FollowUp, Missing, StatusPill, WaButton, WhoSelect, useDesk } from "./parts";
+import { ContactLines, FollowUp, Missing, StatusPill, WhoSelect, useDesk } from "./parts";
 
 const PAGE = 50;
 
@@ -56,7 +56,7 @@ export default function Leads({ focus }: { focus: Focus | null }) {
             <td className="sw-t-name"><button type="button" onClick={e => { e.stopPropagation(); open(l.id); }}>{l.name || <Missing what="PIC" />}</button></td>
             <td className="sw-t-title">{l.title || <Missing what="Jabatan" />}</td>
             <td className="sw-t-company">{l.company || <Missing what="Perusahaan" />}</td>
-            <td className="sw-t-contact"><span><WaButton lead={l} /><span title={l.phone ? undefined : l.email}>{l.phone ? showPhone(l.phone) : l.email || <span className="sw-mute">Belum ada</span>}</span></span></td>
+            <td className="sw-t-contact"><ContactLines lead={l} /></td>
             <td className="sw-t-status"><StatusPill status={l.status} /></td>
             <td className="sw-t-next"><FollowUp lead={l} today={today} /></td>
             {admin && <td className="sw-t-owner">{owner(l.owner_id)}</td>}

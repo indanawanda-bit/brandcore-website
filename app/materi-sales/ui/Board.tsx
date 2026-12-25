@@ -2,7 +2,7 @@
 import { Plus } from "lucide-react";
 import { useRef, useState, type PointerEvent } from "react";
 import { STATUS, STATUSES, isOpen, leadName, rupiah, type Lead, type Status } from "../types";
-import { Err, FollowUp, WaButton, WhoSelect, useDesk } from "./parts";
+import { Err, ContactIcons, FollowUp, WhoSelect, useDesk } from "./parts";
 
 const PAGE = 30;
 type Drag = { id: string; x: number; y: number; dx: number; dy: number; width: number; over: Status | null };
@@ -91,7 +91,7 @@ export default function Board() {
           <header><span className={`sw-pill sw-${s}`}>{STATUS[s]}</span><b>{all.length}</b>{value > 0 && <small>{rupiah(value)}</small>}</header>
           <ul>{all.slice(0, limit).map(l => <li key={l.id} className={`sw-kard${drag?.id === l.id ? " sw-gone" : ""}${moved[l.id] ? " sw-saving" : ""}`} onPointerDown={e => down(e, l)} onClick={e => { if (!(e.target as HTMLElement).closest("select,a") && (e.detail === 0 || !skipClick.current)) open(l.id); }} onContextMenu={e => { if (live.current) e.preventDefault(); }}>
             {face(l)}
-            <div className="sw-kard-foot"><select value={statusOf(l)} disabled={!!moved[l.id]} aria-label={`Status ${leadName(l)}`} onChange={e => move(l, e.target.value as Status)}>{STATUSES.map(x => <option key={x} value={x}>{STATUS[x]}</option>)}</select><WaButton lead={l} /></div>
+            <div className="sw-kard-foot"><select value={statusOf(l)} disabled={!!moved[l.id]} aria-label={`Status ${leadName(l)}`} onChange={e => move(l, e.target.value as Status)}>{STATUSES.map(x => <option key={x} value={x}>{STATUS[x]}</option>)}</select><ContactIcons lead={l} /></div>
           </li>)}</ul>
           {all.length > limit && <button type="button" className="sw-more" onClick={() => setShown({ ...shown, [s]: limit + PAGE })}>Tampilkan {Math.min(PAGE, all.length - limit)} lagi</button>}
           {all.length === 0 && <p className="sw-col-empty">Belum ada leads</p>}
