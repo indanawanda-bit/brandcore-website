@@ -19,7 +19,7 @@ export default function Templates() {
         <p className="sw-hint">Dipakai saat sales menekan tombol WhatsApp atau email di lead.</p>
         <ul className="sw-rows">{TEMPLATES.map(t => row({ key: `t:${t.id}`, name: t.name, subject: t.subject, body: t.body }, <StatusPill status={t.status} />))}</ul></section>
       <section className="sw-card" aria-labelledby="tp-s"><div className="sw-card-head"><h2 id="tp-s">Kalimat per jenis klien</h2></div>
-        <p className="sw-hint">Mengisi bagian [manfaat] di template. Jenis klien dibaca dari catatan lead.</p>
+        <p className="sw-hint">Hanya muncul kalau template memuat bagian [manfaat]. Jenis klien dibaca dari catatan lead.</p>
         <ul className="sw-rows">{SEGMENTS.map(s => row({ key: `s:${s.id}`, name: s.name, body: s.body, segment: s.id }, null))}</ul></section>
     </div>
     {item && <Panel key={item.key} item={item} onClose={() => setItem(null)} />}

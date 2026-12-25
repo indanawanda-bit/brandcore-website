@@ -2,7 +2,7 @@
 import { ArrowLeft, Copy as CopyIcon, Mail } from "lucide-react";
 import { useState } from "react";
 import { WhatsApp } from "../../components/Icons";
-import { GREETINGS, SEGMENTS, TEMPLATES, compose, gmailLink, greetingOf, isShared, mailLink, segmentOf, senderName, suggest, waLink, type Channel, type Greeting, type SegmentId } from "../pesan";
+import { GREETINGS, SEGMENTS, TEMPLATES, compose, gmailLink, greetingOf, isShared, mailLink, segmentOf, senderName, suggest, textOf, waLink, type Channel, type Greeting, type SegmentId } from "../pesan";
 import { STATUS, addDays, contactsOf, isOpen, shortDate, type Activity, type Lead, type LeadDetail } from "../types";
 import { NameForm } from "./PasswordDrawer";
 import { Segmented } from "./charts";
@@ -62,7 +62,7 @@ function Editor({ lead, channel, activities, onLogged }: Props & { activities: A
         <optgroup label={`Untuk status ${STATUS[lead.status]}`}>{same.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</optgroup>
         <optgroup label="Lainnya">{others.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}</optgroup></select>
       <div className="sw-pair"><div><label htmlFor="cp-greet">Sapaan</label><select id="cp-greet" value={pick.greeting} onChange={e => change({ greeting: e.target.value as Greeting })}>{GREETINGS.map(g => <option key={g}>{g}</option>)}</select></div>
-        <div><label htmlFor="cp-seg">Jenis klien</label><select id="cp-seg" value={pick.segment} onChange={e => change({ segment: e.target.value as SegmentId })}>{SEGMENTS.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div></div>
+        {textOf(template, templates).body.includes("[manfaat]") && <div><label htmlFor="cp-seg">Jenis klien</label><select id="cp-seg" value={pick.segment} onChange={e => change({ segment: e.target.value as SegmentId })}>{SEGMENTS.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}</select></div>}</div>
       {channel === "email" && <><label htmlFor="cp-subject">Subjek</label><input id="cp-subject" value={msg.subject} maxLength={200} onChange={e => edit({ subject: e.target.value })} /></>}
       <label htmlFor="cp-body">Pesan, boleh diubah dulu</label>
       <textarea id="cp-body" rows={channel === "wa" ? 12 : 14} value={msg.body} maxLength={3000} onChange={e => edit({ body: e.target.value })} />
