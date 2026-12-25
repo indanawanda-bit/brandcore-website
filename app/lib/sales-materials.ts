@@ -236,10 +236,10 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Manual book CorePR",
         description: "Panduan kerja admin dan pengetahuan produk: fitur, harga, dan tanya jawab.",
-        version: "v2", updated: "2026-12-25", pages: "29 halaman", internal: true, coverShape: "tall",
+        version: "v3", updated: "2026-12-25", pages: "29 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-manual", label: "sampul", pathname: "sampul/manual-v1.jpg", bytes: 0 },
         preview: "manual-pdf",
-        files: [{ id: "manual-pdf", label: "PDF", pathname: "manual/Buku-Panduan-CorePR-v2.pdf", bytes: 3424530 }]
+        files: [{ id: "manual-pdf", label: "PDF", pathname: "manual/Buku-Panduan-CorePR-v3.pdf", bytes: 3425149 }]
       }
     ]
   }
