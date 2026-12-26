@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       { source: "/products", destination: "/products/corepr", permanent: true },
       { source: "/industries", destination: "/services", permanent: true },
       { source: "/team", destination: "/about", permanent: true },
-      { source: "/careers", destination: "/contact", permanent: true }
+      { source: "/careers", destination: "/karier", permanent: true }
     ];
   }
 };

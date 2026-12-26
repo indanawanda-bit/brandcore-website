@@ -181,6 +181,12 @@ export const SEO: Record<string, PageSeo> = {
     description: "Hubungi BrandCore lewat WhatsApp atau email untuk konsultasi gratis kebutuhan press release, distribusi media, SEO, dan strategi PR.",
     keyword: "kontak agency PR",
     name: "Kontak"
+  },
+  karier: {
+    title: "Karier di BrandCore: Lowongan Admin Sales",
+    description: "Lowongan kerja di BrandCore, agency digital PR di Indonesia. Posisi yang dibuka: Admin Sales, sistem kerja hybrid.",
+    keyword: "lowongan kerja agency PR",
+    name: "Karier"
   }
 };
 

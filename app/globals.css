@@ -268,6 +268,10 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
 .steps li{counter-increment:step;display:grid;grid-template-columns:36px 1fr;gap:14px;align-items:start;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:12px;color:var(--ink-2)}
 .steps li::before{content:counter(step);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:600;font-size:15px}
 .steps b{color:var(--ink);font-weight:600}
+.job-facts{list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.job-facts li{display:grid;gap:2px;padding:12px 18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.job-facts small{color:var(--ink-3);font-size:14px}
+.job-facts b{font-weight:600}
 .mini-cards{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
 .doc-body .mini-cards{margin-top:0}
 .mini-cards li{display:grid;gap:6px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:12px}
