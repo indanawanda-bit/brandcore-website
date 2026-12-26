@@ -1,6 +1,6 @@
 // Pengetahuan Asha soal Dewan Pers. Isinya sama dengan lib/dewan-pers.ts di repo pr-intelligence-platform.
 /** Pertanyaan soal verifikasi, kredibilitas, atau media abal-abal. */
-export const asksPress = (q: string) => /\b(dewan ?pers|press council|ter?verifikasi|verifikasi|verified|kredibel|kredibilitas|terpercaya|abal(?:-| )?abal|media resmi|sertifikat)\b/i.test(q);
+export const asksPress = (q: string) => /\b(dewan ?pers|press council|ter?verifikasi|verifikasi|verified|kredibel|kredibilitas|terpercaya|abal(?:-| )?abal|media resmi|sertifikat|administratif|faktual)\b(?!\.co)/i.test(q);
 
 /** Pengetahuan Asha soal Dewan Pers. Jumlahnya dihitung dari katalog, jadi ikut berubah saat daftar dicek ulang. */
 export function pressFacts(catalog: { tier: string; dp?: string | null }[]): string {
