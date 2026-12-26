@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Closing from "../components/Closing";
 import KenaliPage, { Block, waLink } from "../components/KenaliPage";
+import { WhatsApp } from "../components/Icons";
 import { pageMetadata } from "../lib/seo";
 
 export const metadata = pageMetadata("kalau-berita-tidak-tayang");
@@ -8,7 +9,13 @@ export const metadata = pageMetadata("kalau-berita-tidak-tayang");
 const CASES: { status: string; tone: "wait" | "brand" | "bad"; title: string; text: string; next: string }[] = [
   { status: "Proses publikasi", tone: "brand", title: "Belum tayang, masih diproses", text: "Setiap media punya jadwal sendiri. Press Release umumnya butuh sekitar 5 hari kerja, Advertorial 1–2 hari kerja.", next: "Pantau di Pesanan Saya. Kalau sudah lewat dari perkiraan, tanyakan ke admin lewat WhatsApp." },
   { status: "Perlu revisi", tone: "wait", title: "Redaksi meminta perubahan", text: "Biasanya soal judul, data yang kurang, atau kalimat yang terlalu promosi.", next: "Baca catatannya di pesanan, lalu kirim perbaikannya. Tim kami membantu bila perlu." },
-  { status: "Ditolak media", tone: "bad", title: "Media tidak bisa memuatnya", text: "Redaksi berhak menolak materi yang tidak sesuai dengan aturan medianya.", next: "Dana untuk media itu kembali sebagai Kredit Layanan dan bisa dipakai memesan media lain, atau dikembalikan ke cara bayar awal sesuai kebijakan BrandCore." }
+  { status: "Ditolak media", tone: "bad", title: "Media tidak bisa memuatnya", text: "Redaksi berhak menolak materi yang tidak sesuai dengan aturan medianya.", next: "Anda yang menentukan: pindah ke media lain, atau dana untuk media itu dikembalikan 100%." }
+];
+/** Kebijakan dari pemilik (26 Des 2026). Ganti media belum ada tombolnya di CorePR, jadi dikerjakan tim. Dana kembali berbentuk Kredit Layanan. */
+const SWAP: [string, string][] = [
+  ["Harganya sama", "Langsung kami proses, tanpa biaya tambahan."],
+  ["Lebih mahal", "Anda cukup menambah selisihnya."],
+  ["Lebih murah", "Sisanya kembali ke Anda sebagai Kredit Layanan."]
 ];
 const AVOID: [string, string][] = [
   ["Judul yang berisi iklan", "Untuk Press Release, tulis kabarnya. Simpan ajakan membeli untuk Advertorial."],
@@ -31,10 +38,19 @@ export default function Page() {
     <div id="keadaan"><Block id="keadaan-title" title="Lihat dulu statusnya di CorePR">
       <ul className="kn-cases">{CASES.map(c => <li key={c.status} data-reveal><span className={`pill pill-${c.tone}`}>{c.status}</span><div><h3>{c.title}</h3><p>{c.text}</p></div><div><h4>Selanjutnya</h4><p>{c.next}</p></div></li>)}</ul>
     </Block></div>
-    <Block tint id="garansi-title" title="Mana yang bergaransi tayang?" lead="Sebagian besar Advertorial di katalog kami bergaransi tayang. Press Release tidak, karena redaksi menilai isinya sebagai berita. Keterangannya tertulis di Detail setiap media sebelum Anda membayar.">
+    <Block tint id="pilihan-title" title="Gagal tayang? Anda punya dua pilihan" lead="Berlaku untuk setiap media di pesanan Anda yang akhirnya tidak memuat berita.">
+      <div className="kn-choices" data-reveal>
+        <section><h3>Pindah ke media lain</h3><p>Pilih sendiri penggantinya dari Katalog Media, atau minta saran kami. Tim BrandCore yang mengurus perpindahannya.</p>
+          <dl>{SWAP.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
+        <section><h3>Dana kembali 100%</h3><p>Seluruh yang Anda bayar untuk media itu masuk lagi ke akun CorePR Anda sebagai Kredit Layanan, tanpa potongan.</p>
+          <p>Kreditnya bisa dipakai untuk memesan layanan BrandCore berikutnya, tetapi tidak bisa ditarik ke rekening.</p></section>
+      </div>
+      <p className="kn-next"><a className="btn btn-primary" href={waLink("Halo BrandCore, berita saya gagal tayang.\n\nNomor pesanan:\nMedia:\nPilihan saya (pindah media / dana kembali):")} target="_blank" rel="noopener noreferrer"><WhatsApp /> Sampaikan pilihan Anda</a></p>
+    </Block>
+    <Block id="garansi-title" title="Mana yang bergaransi tayang?" lead="Sebagian besar Advertorial di katalog kami bergaransi tayang. Press Release tidak, karena redaksi menilai isinya sebagai berita. Keterangannya tertulis di Detail setiap media sebelum Anda membayar.">
       <p><Link className="btn btn-secondary" href="/katalog-media">Cek di Katalog Media</Link></p>
     </Block>
-    <Block id="hindari-title" title="Yang paling sering membuat rilis tertahan">
+    <Block tint id="hindari-title" title="Yang paling sering membuat rilis tertahan">
       <dl className="kn-defs kn-defs-3" data-reveal>{AVOID.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
     </Block>
     <Closing title="Ingin naskahnya dicek dulu?" text="Kirim draf Anda, kami beri tahu bagian yang perlu dirapikan sebelum dipesan." href={waLink("Halo BrandCore, saya ingin naskah saya dicek dulu sebelum memesan media.")} />
