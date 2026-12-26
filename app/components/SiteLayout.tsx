@@ -23,7 +23,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-cols">
         <div><h2>Layanan</h2>{SERVICE_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}</div>
-        <div><h2>BrandCore</h2><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/about">Tentang Kami</Link><Link href="/contact">Kontak</Link></div>
+        <div><h2>BrandCore</h2><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/about">Tentang Kami</Link><Link href="/karier">Karier</Link><Link href="/contact">Kontak</Link></div>
         <div><h2>CorePR</h2><Link href="/katalog-media">Katalog Media</Link><a href="https://apps.brandcore.id/register">Daftar CorePR</a><a href="https://apps.brandcore.id/login">Masuk CorePR</a><Link href="/products/corepr">Fitur & harga</Link></div>
         <div><h2>Legal</h2><Link href="/legal/terms">Syarat & Ketentuan</Link><Link href="/legal/privacy">Kebijakan Privasi</Link><Link href="/legal/disclaimer">Disclaimer</Link><Link href="/legal/cookies">Kebijakan Cookie</Link></div>
       </div>

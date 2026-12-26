@@ -5,7 +5,7 @@ const PATHS: [string, number][] = [
   ["", 1], ["jasa-press-release", 0.95], ["jasa-distribusi-media", 0.95], ["katalog-media", 0.9], ["services", 0.85], ["products/corepr", 0.85],
   ["services/seo", 0.8], ["services/pr-consulting", 0.8], ["services/media-intelligence", 0.8], ["services/reputation-management", 0.8],
   ["services/digital-campaign", 0.75], ["services/digital-intelligence", 0.7], ["industries/corporate", 0.75], ["industries/government", 0.75],
-  ["about", 0.6], ["portfolio", 0.6], ["insights", 0.7], ["contact", 0.6],
+  ["about", 0.6], ["portfolio", 0.6], ["insights", 0.7], ["contact", 0.6], ["karier", 0.5],
   ["legal/terms", 0.2], ["legal/privacy", 0.2], ["legal/disclaimer", 0.2], ["legal/cookies", 0.2]
 ];
 
