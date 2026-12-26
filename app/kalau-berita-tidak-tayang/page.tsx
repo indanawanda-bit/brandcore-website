@@ -11,11 +11,15 @@ const CASES: { status: string; tone: "wait" | "brand" | "bad"; title: string; te
   { status: "Perlu revisi", tone: "wait", title: "Redaksi meminta perubahan", text: "Biasanya soal judul, data yang kurang, atau kalimat yang terlalu promosi.", next: "Baca catatannya di pesanan, lalu kirim perbaikannya. Tim kami membantu bila perlu." },
   { status: "Ditolak media", tone: "bad", title: "Media tidak bisa memuatnya", text: "Redaksi berhak menolak materi yang tidak sesuai dengan aturan medianya.", next: "Anda yang menentukan: pindah ke media lain, atau dana untuk media itu dikembalikan 100%." }
 ];
-/** Kebijakan dari pemilik (26 Des 2026). Klien memilih sendiri di Pesanan Saya (CorePR PR #220). Dana dan sisa selisih ditransfer ke rekening klien. */
+/** Kebijakan dari pemilik (26 Des 2026). Klien memilih sendiri di Pesanan Saya (CorePR PR #220). Dana dan sisa selisih: pesanan BCA/QRIS ke rekening, pesanan Kredit Layanan kembali jadi kredit kecuali klien memilih rekening (PR #221). */
 const SWAP: [string, string][] = [
   ["Harganya sama", "Langsung kami proses, tanpa biaya tambahan."],
   ["Lebih mahal", "Anda cukup membayar selisihnya."],
-  ["Lebih murah", "Sisanya kami transfer ke rekening Anda."]
+  ["Lebih murah", "Sisanya kembali ke Anda."]
+];
+const REFUND: [string, string][] = [
+  ["Transfer BCA atau QRIS", "Kami transfer ke rekening Anda."],
+  ["Kredit Layanan", "Langsung kembali jadi kredit, atau ke rekening kalau Anda memilihnya."]
 ];
 const AVOID: [string, string][] = [
   ["Judul yang berisi iklan", "Untuk Press Release, tulis kabarnya. Simpan ajakan membeli untuk Advertorial."],
@@ -28,7 +32,7 @@ function Status() {
     <div className="kr-sheet-head"><img src="/brandcore-logo.png" alt="" width="138" height="155" /><span><b>Pesanan Saya</b><small>4 media dipesan</small></span></div>
     <ul><li><b>Media A</b><span className="pill pill-ok">Berhasil tayang</span></li><li><b>Media B</b><span className="pill pill-ok">Berhasil tayang</span></li><li><b>Media C</b><span className="pill pill-wait">Perlu revisi</span></li><li><b>Media D</b><span className="pill pill-bad">Ditolak media</span></li></ul>
     <p>Contoh ilustrasi</p>
-  </div><div className="kr-toast"><span><b>Dana Media D kembali</b><small>Ditransfer ke rekening Anda</small></span></div></div>;
+  </div><div className="kr-toast"><span><b>Dana Media D kembali</b><small>100%, tanpa potongan</small></span></div></div>;
 }
 
 export default function Page() {
@@ -42,8 +46,8 @@ export default function Page() {
       <div className="kn-choices" data-reveal>
         <section><h3>Pindah ke media lain</h3><p>Buka Pesanan Saya di CorePR, tekan Ganti media di media yang gagal tayang, lalu pilih penggantinya.</p>
           <dl>{SWAP.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
-        <section><h3>Dana kembali 100%</h3><p>Tekan Refund ke rekening di Pesanan Saya. Seluruh yang Anda bayar untuk media itu kami transfer ke rekening Anda, tanpa potongan.</p>
-          <p>Isi nama bank, nomor rekening, dan nama pemiliknya di sana. Statusnya bisa dipantau di pesanan yang sama.</p></section>
+        <section><h3>Dana kembali 100%</h3><p>Pilih refund di Pesanan Saya. Seluruh yang Anda bayar untuk media itu kembali tanpa potongan. Tujuannya mengikuti cara Anda membayar.</p>
+          <dl>{REFUND.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
       </div>
       <p className="kn-next"><a className="btn btn-primary" href={waLink("Halo BrandCore, berita saya gagal tayang dan saya butuh saran media pengganti.\n\nNomor pesanan:\nMedia:")} target="_blank" rel="noopener noreferrer"><WhatsApp /> Minta saran media pengganti</a></p>
     </Block>
