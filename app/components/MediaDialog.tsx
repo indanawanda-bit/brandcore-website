@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { X } from "lucide-react";
+import { BadgeCheck, X } from "lucide-react";
 import { ArrowRight, ArrowUpRight, Check } from "./Icons";
 import { MediaLogo } from "./MediaCard";
-import { CATALOG_API, buyUrl, compact, place, rupiah, services, type CatalogMedia, type CatalogMediaDetail } from "../lib/catalog";
+import { CATALOG_API, DEWAN_PERS_URL, buyUrl, compact, place, pressLabel, rupiah, services, type CatalogMedia, type CatalogMediaDetail } from "../lib/catalog";
 
 export type DialogState = { media: CatalogMedia; view: "buy" | "detail" };
 
@@ -52,6 +52,7 @@ export default function MediaDialog({ state, onClose, onBuy }: { state: DialogSt
         </a></li>)}</ul>
       </div> : <div className="mk-dialog-body">
         <dl className="mk-dstats">{stats.filter(([, v]) => v != null && v !== "").map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        {media.dp && <div className="mk-press"><BadgeCheck size={18} aria-hidden="true" /><div><b>{pressLabel(media.dp)}</b><p>{detail?.dpCertificate && <>Nomor sertifikat {detail.dpCertificate} · </>}<a href={DEWAN_PERS_URL} target="_blank" rel="noopener noreferrer">Daftar resmi Dewan Pers</a>{detail?.dpCheckedAt && <> · Dicek {new Date(detail.dpCheckedAt).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })}</>}</p></div></div>}
         <div className="mk-plans">{offers.filter(o => o.key !== "advertorial_umkm").map(o => {
           const plan = o.key === "press_release" ? detail?.prPlan : detail?.advPlan;
           return <section key={o.key}>

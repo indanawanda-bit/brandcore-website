@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
-import { compact, place, rupiah, type CatalogMedia } from "../lib/catalog";
+import { BadgeCheck } from "lucide-react";
+import { compact, place, pressLabel, rupiah, type CatalogMedia } from "../lib/catalog";
 
 /** Logo media; inisial nama tampil bila gambarnya gagal dimuat. */
 export function MediaLogo({ media, size = 40, eager, token = true }: { media: CatalogMedia; size?: number; eager?: boolean; /** Ikut terbang di animasi cerita beranda. */ token?: boolean }) {
@@ -14,7 +15,7 @@ export default function MediaCard({ media: m, eager, token, onBuy, onDetail }: {
   return <li className="mk-card">
     <div className="mk-id">
       <MediaLogo media={m} eager={eager} token={token} />
-      <div><h3 title={m.name}>{m.name}</h3><p>{/^Tier/.test(m.tier) ? m.tier + " · " : ""}{place(m)}</p></div>
+      <div><div className="mk-name"><h3 title={m.name}>{m.name}</h3>{m.dp && <span className="mk-dp" title={pressLabel(m.dp)}><BadgeCheck size={16} aria-hidden="true" /><span className="sr-only">{pressLabel(m.dp)}</span></span>}</div><p>{/^Tier/.test(m.tier) ? m.tier + " · " : ""}{place(m)}</p></div>
     </div>
     <dl className="mk-stats">
       <div className="mk-traffic"><dt>Traffic/bulan</dt><dd>{compact(m.traffic)}</dd></div>
