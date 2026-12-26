@@ -3,9 +3,16 @@ import { Check } from "../components/Icons";
 import JsonLd from "../components/JsonLd";
 import Write from "../components/Write";
 import { JOBS, applyHref } from "../lib/jobs";
-import { pageLd, pageMetadata } from "../lib/seo";
+import { SITE_URL, pageLd, pageMetadata } from "../lib/seo";
 
-export const metadata = pageMetadata("karier");
+const base = pageMetadata("karier");
+const image = `${SITE_URL}/images/lowongan-admin-sales.png`;
+/* Gambar lowongan muncul saat tautan halaman ini dibagikan. */
+export const metadata = {
+  ...base,
+  openGraph: { ...base.openGraph, images: [{ url: image, width: 1080, height: 1350, alt: "Lowongan kerja Admin Sales di BrandCore" }] },
+  twitter: { ...base.twitter, images: [image] }
+};
 
 function List({ items }: { items: string[] }) {
   return <ul className="checklist">{items.map(x => <li key={x}><Check size={18} aria-hidden="true" />{x}</li>)}</ul>;
