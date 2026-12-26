@@ -314,12 +314,13 @@ export function mediaFacts(r: MediaResult): string {
   const low = cheapest(r), big = [...r.more].sort((a, b) => (b.traffic || 0) - (a.traffic || 0))[0];
   return [
     `## Hasil pencarian katalog: ${count(r.total)} ${r.label}`,
-    r.more.length ? `Ini ${r.more.length} teratas, urut ${r.filter.sort === "murah" ? "harga termurah" : "Traffic terbesar"}:\n${r.more.map(mediaLine).join("\n")}` : "Tidak ada media yang cocok di katalog. Tawarkan syarat yang dilonggarkan.",
+    r.more.length ? `Pilihan teratas, urut ${r.filter.sort === "murah" ? "harga termurah" : "Traffic terbesar"}:\n${r.more.map(mediaLine).join("\n")}` : "Tidak ada media yang cocok di katalog. Tawarkan syarat yang dilonggarkan.",
     r.others.length ? `Pilihan berikutnya: ${r.others.map(m => `${m.name} ${rupiah(priceOf(m, r.filter) || 0)}`).join(", ")}.` : "",
     low && big ? `Traffic terbesar di daftar ini: ${big.name}. Harga termurah di daftar ini: ${low.name}, ${rupiah(priceOf(low, r.filter) || 0)}.` : "",
     r.filter.topic ? `Katalog belum punya pembagian topik, jadi daftar ini TIDAK khusus media ${r.filter.topic}. Katakan itu dengan jujur.` : "",
     r.correction ? "CATATAN: orang ini sedang mengoreksi jawabanmu sebelumnya. Akui singkat, sebut maksudnya yang benar, lalu jawab dengan daftar ini. Jangan mengulang jawaban lama." : "",
     r.unclear ? "CATATAN: daftar ini SAMA dengan yang baru saja ditolak. Jangan ditampilkan lagi. Akui salah tangkap, lalu ajukan SATU pertanyaan supaya jelas." : "",
+    r.items.length ? "CARA MENJAWAB: nama dan harganya sudah tampil di kartu, jadi JANGAN menyalin daftarnya dan jangan menyebut jumlah kartu. Rekomendasikan satu atau dua media beserta alasannya (Traffic, harga, atau Dewan Pers), sebut 3 sampai 5 nama lain dalam satu kalimat, lalu tutup dengan SATU pertanyaan yang membantu memilih, misalnya anggaran atau tujuannya." : "",
   ].filter(Boolean).join("\n");
 }
 
@@ -376,4 +377,5 @@ export const INTENT_RULES = `MEMAHAMI MAKSUD (kerjakan dulu sebelum menjawab)
 export const SEARCH_RULES = `MENCARI ULANG DI KATALOG
 - Kalau orang ini mencari media tapi daftar media di DATA tidak ada atau tidak sesuai maksudnya, isi "cari" dengan frasa pendek dan "answer" dengan "". Hasilnya akan diberikan kepadamu.
 - Kata yang bisa dipakai di "cari": media nasional, media daerah, nama wilayah, Tier 1 sampai Tier 4, murah, traffic terbesar, budget + angka, press release, advertorial, UMKM, terverifikasi Dewan Pers, TV, Homeless Media, atau nama media. Contoh: "media nasional tier 1 budget 1 juta".
+- Jangan menawarkan "mau aku carikan?". Langsung cari lewat "cari".
 - Selain itu "cari" selalu "".`;
