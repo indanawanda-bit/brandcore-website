@@ -62,7 +62,7 @@ export default async function Home() {
     <NewsTicker items={TICKER_ITEMS} />
     <section className="hero" aria-labelledby="hero-title">
       <div className="hero-bg" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /></div>
-      <div className="shell hero-grid">
+      <div className="shell hero-grid has-demo">
         <div className="hero-copy">
           <h1 id="hero-title"><Write now text="Digital PR Agency untuk membangun" of={9} /> <span className="accent"><Write now text="reputasi dan visibilitas brand." from={5} of={9} /></span></h1>
           <p className="lead"><strong className="lead-line">Urusan PR, seperti belanja di marketplace.</strong> Pilih media, lihat harganya, bayar, lalu pantau sampai tayang. Butuh dibantu? Tim BrandCore mengerjakan press release, media monitoring, sampai SEO.</p>

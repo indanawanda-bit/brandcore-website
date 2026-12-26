@@ -8,8 +8,8 @@
  * dan boleh menandai logo dengan data-token. Saat pindah bagian, salinan elemen lama dan baru
  * dilebur di dalam satu kotak yang bergerak; elemen aslinya disembunyikan sampai kotak itu mendarat.
  */
-const TIME = 1100;
-const GLIDE = "cubic-bezier(.65,0,.2,1)";
+const TIME = 780;
+const GLIDE = "cubic-bezier(.4,0,.1,1)";
 const MAX_TOKENS = 12;
 
 type Box = { x: number; y: number; w: number; h: number };
@@ -182,7 +182,7 @@ export class StoryFlight {
       this.layer.append(img);
       const at = (r: Box) => `translate(${r.x}px,${r.y}px) scale(${r.w / e.w})`;
       const mx = (s.x + e.x) / 2 + (fall ? 0 : i % 2 ? 26 : -26), my = fall ? (s.y + e.y) / 2 : down ? Math.max(s.y, e.y) + 24 + (i % 3) * 16 : Math.min(s.y, e.y) - 24 - (i % 3) * 16;
-      const delay = 60 + i * 24;
+      const delay = 30 + i * 16;
       if (gather) {
         play(img, [
           { transform: at(s), opacity: 0, easing: "ease-out" },

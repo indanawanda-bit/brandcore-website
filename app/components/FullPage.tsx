@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { countUp } from "./Motion";
 import { ChapterThread, ScrollThread } from "./StoryThread";
 import { StoryFlight } from "./storyFlight";
@@ -31,7 +31,24 @@ export type FullPagePanel = { id: string; label: string; /** Nama bab di benang 
 /* Mode satu bagian per layar hanya untuk layar yang cukup lebar dan tinggi.
    HP dan layar pendek memakai gulir biasa (lebih aman untuk sentuhan dan keyboard virtual). */
 const FP_QUERY = "(min-width: 1180px) and (min-height: 680px)";
-const DURATION = 760;
+const DURATION = 560;
+
+const glow = ([x, y, k]: [number, number, number]) => ({ transform: `translate(${x}vw, ${y}vh) scale(3)`, opacity: k });
+
+/**
+ * Dijalankan browser sebelum bagian pertama digambar, jauh sebelum React siap: menyalakan mode layar penuh dan
+ * hanya menampilkan bagian yang dituju alamat (#id). Tanpa ini halaman sempat tergambar sebagai gulir biasa,
+ * lalu semua bagian bertumpuk sebentar (yang terlihat paling atas adalah bagian terakhir).
+ */
+const bootScript = (ids: string[]) => {
+  const skies = ids.map(id => { const [base, rose, light] = SKIES[id] || DAY; return [base, glow(rose), glow(light)]; });
+  return `(function(){var s=document.currentScript,r=s&&s.parentNode;if(!r||!matchMedia(${JSON.stringify(FP_QUERY)}).matches)return;`
+    + `var d=document.documentElement,n=document.querySelector("header.nav"),h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}`
+    + `var i=Math.max(0,${JSON.stringify(ids)}.indexOf(h.replace(/^bagian-/,""))),k=${JSON.stringify(skies)}[i],y=r.querySelector(".sky");`
+    + `if(n)d.style.setProperty("--fp-top",n.offsetHeight+"px");d.classList.add("fp-lock");r.classList.add("fp-on");`
+    + `if(y){y.style.backgroundColor=k[0];Object.assign(y.children[0].style,k[1]);Object.assign(y.children[1].style,k[2])}`
+    + `var c=document.createElement("style");c.textContent='.fp-on>.fp-panel:not([data-state]):not([data-index="'+i+'"]){visibility:hidden;opacity:0}';document.head.appendChild(c)})()`;
+};
 
 const isTyping = (el: EventTarget | null) => {
   const t = el as HTMLElement | null;
@@ -63,9 +80,17 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
 
   const panelEl = (i: number) => rootRef.current?.querySelectorAll<HTMLElement>(":scope > .fp-panel")[i];
 
+  /* Index bagian yang memuat #id, atau -1. */
+  const panelAt = (hash: string) => {
+    let id = ""; try { id = decodeURIComponent(hash.slice(1)); } catch { /* alamat rusak: abaikan */ }
+    const p = id ? (document.getElementById(id) || document.getElementById("bagian-" + id))?.closest<HTMLElement>(".fp-panel") : null;
+    return p && rootRef.current?.contains(p) ? Number(p.dataset.index) : -1;
+  };
+
   /* Judul menulis dirinya setiap kali babnya dibuka. */
   const write = (i: number) => {
     const titles = Array.from(panelEl(i)?.querySelectorAll<HTMLElement>(".write") || []);
+    panelEl(i)?.removeAttribute("data-boot");
     titles.forEach(t => t.classList.remove("is-in", "write-now"));
     void rootRef.current?.offsetHeight;
     titles.forEach(t => t.classList.add("is-in"));
@@ -81,7 +106,7 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     const items = Array.from(p.querySelectorAll<HTMLElement>("[data-reveal]:not(.write)")).filter(el => el.classList.contains("stagger") || !(el.matches("[data-actor]") || el.querySelector("[data-actor]")));
     items.forEach(el => el.classList.remove("is-in"));
     void p.offsetHeight;
-    setTimeout(() => items.forEach(el => { el.classList.add("is-in"); el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp); }), 420);
+    setTimeout(() => items.forEach(el => { el.classList.add("is-in"); el.querySelectorAll<HTMLElement>("[data-count]").forEach(countUp); }), 220);
   };
 
   const go = useCallback((target: number, opts: { fromHash?: boolean; still?: boolean } = {}) => {
@@ -107,22 +132,35 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count, panels]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const els = Array.from(rootRef.current?.querySelectorAll<HTMLElement>(":scope > .fp-panel") || []);
     const o = els.map((el, i) => (el.querySelector(".fp-inner")?.childElementCount ? i : -1)).filter(i => i >= 0);
     orderRef.current = o; setOrder(o);
   }, []);
 
-  /* Aktifkan mode layar penuh sesuai ukuran layar. */
-  useEffect(() => {
+  /* Aktifkan mode layar penuh sesuai ukuran layar, sebelum layar digambar, langsung di bagian yang dituju. */
+  useLayoutEffect(() => {
     const mq = window.matchMedia(FP_QUERY);
+    const i = mq.matches ? panelAt(location.hash) : -1;
+    if (i > 0) {
+      activeRef.current = i; seen.current.add(i); setActive(i);
+      /* Bagian ini sudah terbaca sejak awal: isinya tidak disembunyikan lagi untuk animasi masuk. */
+      const p = panelEl(i)!;
+      p.setAttribute("data-boot", ""); p.scrollTop = 0;
+      p.querySelectorAll("[data-reveal]").forEach(el => el.classList.add("is-in"));
+    }
     const apply = () => {
+      /* Pergantian mode tidak dianimasikan; kalau tidak, semua bagian memudar bertumpuk. */
+      const root = rootRef.current;
+      root?.setAttribute("data-still", "");
+      requestAnimationFrame(() => requestAnimationFrame(() => root?.removeAttribute("data-still")));
       setOn(mq.matches);
       document.documentElement.classList.toggle("fp-lock", mq.matches);
     };
     apply();
     mq.addEventListener("change", apply);
     return () => { mq.removeEventListener("change", apply); document.documentElement.classList.remove("fp-lock"); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   /* Ukuran layar berubah di tengah penerbangan: langsung mendarat. */
@@ -144,16 +182,12 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
 
   /* Tautan #id (saat dibuka atau berubah). */
   useEffect(() => {
+    if (on === undefined) return;
     const fromHash = (e?: Event) => {
-      const id = decodeURIComponent(location.hash.slice(1));
-      if (!id) return;
-      const el = document.getElementById(id) || document.getElementById("bagian-" + id);
-      const p = el?.closest<HTMLElement>(".fp-panel");
-      const i = p ? Number(p.dataset.index) : -1;
-      if (i >= 0) {
-        if (on) { rootRef.current!.scrollTop = 0; go(i, { fromHash: true, still: !e }); }
-        else p?.scrollIntoView();
-      }
+      const i = panelAt(location.hash);
+      if (i < 0) return;
+      if (on) { rootRef.current!.scrollTop = 0; go(i, { fromHash: true, still: !e }); }
+      else panelEl(i)?.scrollIntoView();
     };
     fromHash();
     window.addEventListener("hashchange", fromHash);
@@ -179,7 +213,7 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
   useEffect(() => {
     if (!on) return;
     const root = rootRef.current; if (!root) return;
-    let lastWheel = 0, gestureFlipped = false, gestureScrolled = false, acc = 0;
+    let lastWheel = 0, lastPush = 0, gestureFlipped = false, gestureScrolled = false, acc = 0;
 
     const canScroll = (dir: 1 | -1) => {
       const p = panelEl(activeRef.current);
@@ -193,6 +227,10 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
       if (now - lastWheel > 180) { gestureFlipped = false; gestureScrolled = false; acc = 0; }
       lastWheel = now;
       const dy = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : 0;
+      /* Sisa luncuran trackpad selalu melemah. Bila mendadak menguat lagi, itu usapan baru: jangan ditahan. */
+      const push = Math.abs(dy);
+      if (gestureFlipped && now > lockUntil.current && push > 12 && push > lastPush * 2) { gestureFlipped = false; acc = 0; }
+      lastPush = push;
       if (!dy) return;
       const dir = dy > 0 ? 1 : -1;
       // Elemen lain yang bisa digulir (mis. daftar) di dalam bagian: biarkan.
@@ -288,11 +326,11 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
   };
 
   const [base, rose, light] = (!on && reduced() ? DAY : SKIES[panels[on ? active : order[reading] ?? 0]?.id]) || DAY;
-  const glow = ([x, y, k]: [number, number, number]) => ({ transform: `translate(${x}vw, ${y}vh) scale(3)`, opacity: k });
 
   return <>
-    <div ref={rootRef} className={"fp" + (on ? " fp-on" : "")}>
-      <div className="sky" aria-hidden="true" style={{ backgroundColor: base }}><i className="sky-rose" style={glow(rose)} /><i className="sky-light" style={glow(light)} /></div>
+    <div ref={rootRef} className={"fp" + (on ? " fp-on" : "")} suppressHydrationWarning>
+      <div className="sky" aria-hidden="true" style={{ backgroundColor: base }} suppressHydrationWarning><i className="sky-rose" style={glow(rose)} suppressHydrationWarning /><i className="sky-light" style={glow(light)} suppressHydrationWarning /></div>
+      <script dangerouslySetInnerHTML={{ __html: bootScript(panels.map(p => p.id)) }} />
       {panels.map((p, i) => {
         const state = i === active ? "now" : i < active ? "past" : "next";
         return <div key={p.id} id={"bagian-" + p.id} data-index={i} data-fall={p.fall ? "" : undefined} data-label={p.label}
