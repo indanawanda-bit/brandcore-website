@@ -1,6 +1,6 @@
-import { ArrowRight, ArrowUpRight, Check, Plus, Newspaper, Send, LayoutDashboard, Lightbulb, Radar, Search, ShieldCheck, Megaphone, Database, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Plus, Newspaper, Send, LayoutDashboard, Lightbulb, Radar, Search, ShieldCheck, Megaphone, Database, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, Route, Scale, CircleHelp, Store, Briefcase, X, type LucideIcon } from "lucide-react";
 
-export { ArrowRight, ArrowUpRight, Check, Plus, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, Newspaper };
+export { X, ArrowRight, ArrowUpRight, Check, Plus, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, Newspaper };
 
 /** Ikon tiap layanan, dipakai di beranda, menu, dan halaman layanan. */
 export const SERVICE_ICONS: Record<string, LucideIcon> = {
@@ -14,7 +14,13 @@ export const SERVICE_ICONS: Record<string, LucideIcon> = {
   "/services/digital-campaign": Megaphone,
   "/services/digital-intelligence": Database,
   "/industries/corporate": Building2,
-  "/industries/government": Landmark
+  "/industries/government": Landmark,
+  "/about": Users,
+  "/perjalanan-rilis": Route,
+  "/press-release-atau-advertorial": Scale,
+  "/kalau-berita-tidak-tayang": CircleHelp,
+  "/untuk-pemilik-media": Store,
+  "/karier": Briefcase
 };
 
 export function ServiceIcon({ href, size = 22 }: { href: string; size?: number }) {

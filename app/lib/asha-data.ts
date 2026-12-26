@@ -40,6 +40,12 @@ const OWN: Doc[] = [
     text: "Selain media online, di CorePR juga bisa memesan posting di akun Homeless Media (akun berita Instagram) dan mengajukan Liputan TV. Homeless Media adalah layanan posting Instagram, bukan press release. Daftar dan harganya ada di dalam aplikasi CorePR, tidak tampil di Katalog Media website." },
   { title: "Yang tidak dikerjakan BrandCore", keys: "hapus berita negatif buzzer bot like komentar followers traffic palsu hoaks jamin garansi",
     text: "BrandCore tidak menghapus berita, tidak menjual buzzer, bot, like, komentar, atau traffic palsu, tidak menjanjikan peringkat di Google, dan tidak melayani berita bohong." },
+  { title: "Beda Press Release dan Advertorial", keys: "beda bedanya press release advertorial pilih mana iklan berita garansi link backlink lama tayang", link: { label: "Bandingkan keduanya", href: "/press-release-atau-advertorial" },
+    text: "Press Release ditulis sebagai berita, 300-400 kata, tanpa link, sekitar 5 hari kerja, dan tidak bergaransi tayang karena redaksi yang memutuskan. Advertorial boleh berisi promosi, umumnya 500-800 kata dengan 2 link dofollow, 1-2 hari kerja, dan bergaransi tayang di sebagian besar media. Ketentuan tiap media ada di Detail Katalog Media." },
+  { title: "Kalau berita tidak tayang", keys: "tidak tayang gagal ditolak media revisi refund uang kembali dana pengembalian batal", link: { label: "Baca penjelasannya", href: "/kalau-berita-tidak-tayang" },
+    text: "Kalau redaksi meminta perubahan, status pesanan jadi Perlu revisi dan materinya diperbaiki. Kalau ditolak media, dana untuk media itu kembali sebagai Kredit Layanan, atau ke cara bayar awal sesuai kebijakan BrandCore." },
+  { title: "Mendaftarkan media ke katalog BrandCore", keys: "pemilik media daftar media portal website redaksi kerja sama mitra gabung katalog", link: { label: "Untuk pemilik media", href: "/untuk-pemilik-media" },
+    text: "Pemilik media online bisa mengajukan medianya lewat WhatsApp. Kirim nama media, alamat website, kontak, layanan, dan harga. Tim BrandCore memeriksa dulu, lalu harga dan cara pembayaran disepakati bersama sebelum media ditampilkan." },
   { title: "Kontak BrandCore", keys: "kontak hubungi whatsapp wa telepon nomor email alamat kantor cs admin orang manusia sales",
     text: "WhatsApp admin: +62 812-8689-7880. Email: info@brandcore.id dan business@brandcore.id. Konsultasi awal gratis. Bisa juga meninggalkan nama dan nomor WhatsApp lewat tombol Minta dihubungi di chat ini. Alamat kantor belum ada di website." }
 ];

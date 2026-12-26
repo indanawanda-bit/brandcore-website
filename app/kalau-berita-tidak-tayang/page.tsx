@@ -1,0 +1,42 @@
+import Link from "next/link";
+import Closing from "../components/Closing";
+import KenaliPage, { Block, waLink } from "../components/KenaliPage";
+import { pageMetadata } from "../lib/seo";
+
+export const metadata = pageMetadata("kalau-berita-tidak-tayang");
+
+const CASES: { status: string; tone: "wait" | "brand" | "bad"; title: string; text: string; next: string }[] = [
+  { status: "Proses publikasi", tone: "brand", title: "Belum tayang, masih diproses", text: "Setiap media punya jadwal sendiri. Press Release umumnya butuh sekitar 5 hari kerja, Advertorial 1–2 hari kerja.", next: "Pantau di Pesanan Saya. Kalau sudah lewat dari perkiraan, tanyakan ke admin lewat WhatsApp." },
+  { status: "Perlu revisi", tone: "wait", title: "Redaksi meminta perubahan", text: "Biasanya soal judul, data yang kurang, atau kalimat yang terlalu promosi.", next: "Baca catatannya di pesanan, lalu kirim perbaikannya. Tim kami membantu bila perlu." },
+  { status: "Ditolak media", tone: "bad", title: "Media tidak bisa memuatnya", text: "Redaksi berhak menolak materi yang tidak sesuai dengan aturan medianya.", next: "Dana untuk media itu kembali sebagai Kredit Layanan dan bisa dipakai memesan media lain, atau dikembalikan ke cara bayar awal sesuai kebijakan BrandCore." }
+];
+const AVOID: [string, string][] = [
+  ["Judul yang berisi iklan", "Untuk Press Release, tulis kabarnya. Simpan ajakan membeli untuk Advertorial."],
+  ["Klaim tanpa bukti", "Kata seperti terbaik atau nomor satu perlu sumber yang bisa dicek."],
+  ["Topik yang dibatasi media", "Sebagian media tidak menerima topik tertentu. Tanyakan ke tim kami sebelum memesan."]
+];
+
+function Status() {
+  return <div className="kr-face kn-status" aria-hidden="true"><div className="kr-sheet">
+    <div className="kr-sheet-head"><img src="/brandcore-logo.png" alt="" width="138" height="155" /><span><b>Pesanan Saya</b><small>4 media dipesan</small></span></div>
+    <ul><li><b>Media A</b><span className="pill pill-ok">Berhasil tayang</span></li><li><b>Media B</b><span className="pill pill-ok">Berhasil tayang</span></li><li><b>Media C</b><span className="pill pill-wait">Perlu revisi</span></li><li><b>Media D</b><span className="pill pill-bad">Ditolak media</span></li></ul>
+    <p>Contoh ilustrasi</p>
+  </div><div className="kr-toast"><span><b>Dana Media D kembali</b><small>Masuk ke Kredit Layanan</small></span></div></div>;
+}
+
+export default function Page() {
+  return <KenaliPage path="kalau-berita-tidak-tayang" title="Kalau berita Anda tidak tayang"
+    lead="Tidak semua materi langsung dimuat. Ini yang terjadi pada pesanan dan dana Anda di setiap keadaan."
+    actions={<a className="btn btn-primary btn-lg" href="#keadaan">Lihat penjelasannya</a>} face={<Status />}>
+    <div id="keadaan"><Block id="keadaan-title" title="Lihat dulu statusnya di CorePR">
+      <ul className="kn-cases">{CASES.map(c => <li key={c.status} data-reveal><span className={`pill pill-${c.tone}`}>{c.status}</span><div><h3>{c.title}</h3><p>{c.text}</p></div><div><h4>Selanjutnya</h4><p>{c.next}</p></div></li>)}</ul>
+    </Block></div>
+    <Block tint id="garansi-title" title="Mana yang bergaransi tayang?" lead="Sebagian besar Advertorial di katalog kami bergaransi tayang. Press Release tidak, karena redaksi menilai isinya sebagai berita. Keterangannya tertulis di Detail setiap media sebelum Anda membayar.">
+      <p><Link className="btn btn-secondary" href="/katalog-media">Cek di Katalog Media</Link></p>
+    </Block>
+    <Block id="hindari-title" title="Yang paling sering membuat rilis tertahan">
+      <dl className="kn-defs kn-defs-3" data-reveal>{AVOID.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+    </Block>
+    <Closing title="Ingin naskahnya dicek dulu?" text="Kirim draf Anda, kami beri tahu bagian yang perlu dirapikan sebelum dipesan." href={waLink("Halo BrandCore, saya ingin naskah saya dicek dulu sebelum memesan media.")} />
+  </KenaliPage>;
+}

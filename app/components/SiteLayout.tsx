@@ -3,7 +3,7 @@ import FloatingWhatsApp from "./FloatingWhatsApp";
 import AshaChat from "./asha/AshaChat";
 import MobileMenu from "./MobileMenu";
 import { ArrowRight, ServiceIcon, WhatsApp } from "./Icons";
-import { SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
+import { ABOUT_LINKS, SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
 import { LOGO_URL, WA_URL } from "../lib/seo";
 
 export function SiteFooter() {
@@ -23,7 +23,8 @@ export function SiteFooter() {
       </div>
       <div className="footer-cols">
         <div><h2>Layanan</h2>{SERVICE_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}</div>
-        <div><h2>BrandCore</h2><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/about">Tentang Kami</Link><Link href="/karier">Karier</Link><Link href="/contact">Kontak</Link></div>
+        <div><h2>BrandCore</h2><Link href="/services">Semua Layanan</Link>{SECTOR_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}<Link href="/products/corepr">Aplikasi CorePR</Link><Link href="/portfolio">Portfolio</Link><Link href="/insights">Insights</Link><Link href="/contact">Kontak</Link></div>
+        <div><h2>Kenali Kami</h2>{ABOUT_LINKS.map(s => <Link key={s.href} href={s.href}>{s.label}</Link>)}</div>
         <div><h2>CorePR</h2><Link href="/katalog-media">Katalog Media</Link><a href="https://apps.brandcore.id/register">Daftar CorePR</a><a href="https://apps.brandcore.id/login">Masuk CorePR</a><Link href="/products/corepr">Fitur & harga</Link></div>
         <div><h2>Legal</h2><Link href="/legal/terms">Syarat & Ketentuan</Link><Link href="/legal/privacy">Kebijakan Privasi</Link><Link href="/legal/disclaimer">Disclaimer</Link><Link href="/legal/cookies">Kebijakan Cookie</Link></div>
       </div>
@@ -49,7 +50,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         <Link href="/products/corepr">CorePR</Link>
         <Link href="/portfolio">Portfolio</Link>
         <Link href="/insights">Insights</Link>
-        <Link href="/about">Tentang Kami</Link>
+        <div className="navdrop navdrop-right">
+          <Link href="/about" className="navdrop-trigger">Kenali Kami <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></Link>
+          <div className="navdrop-panel"><ul className="navdrop-list">{ABOUT_LINKS.map(s => <li key={s.href}><Link href={s.href}><span className="icon-badge icon-badge-sm"><ServiceIcon href={s.href} size={18} /></span><span><b>{s.label}</b><small>{s.desc}</small></span></Link></li>)}</ul></div>
+        </div>
       </nav>
       <div className="navactions">
         <a className="navlogin" href="https://apps.brandcore.id/login">Masuk CorePR</a>

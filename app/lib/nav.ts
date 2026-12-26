@@ -8,6 +8,15 @@ export const SERVICE_LINKS = [
   { href: "/services/digital-campaign", label: "Kampanye Digital", desc: "Konten, media sosial & KOL" },
   { href: "/services/digital-intelligence", label: "Dashboard & Otomasi Data", desc: "Laporan dan data lebih cepat" }
 ];
+/** Isi menu Kenali Kami. Nama halaman sengaja milik BrandCore sendiri, jangan meniru istilah situs lain. */
+export const ABOUT_LINKS = [
+  { href: "/about", label: "Siapa BrandCore", desc: "Agency, aplikasi, dan timnya" },
+  { href: "/perjalanan-rilis", label: "Perjalanan Satu Rilis", desc: "Dari bahan sampai jadi berita" },
+  { href: "/press-release-atau-advertorial", label: "Press Release atau Advertorial?", desc: "Cocokkan dengan kebutuhan Anda" },
+  { href: "/kalau-berita-tidak-tayang", label: "Kalau Berita Tidak Tayang", desc: "Yang terjadi pada pesanan dan dana" },
+  { href: "/untuk-pemilik-media", label: "Untuk Pemilik Media", desc: "Tampilkan media Anda di katalog" },
+  { href: "/karier", label: "Karier", desc: "Lowongan yang sedang dibuka" }
+];
 export const SECTOR_LINKS = [
   { href: "/industries/corporate", label: "Untuk Perusahaan & Brand" },
   { href: "/industries/government", label: "Untuk Instansi Pemerintah" }

@@ -1,4 +1,4 @@
-export type Section = { heading: string; body: string; items?: string[]; steps?: string[] };
+export type Section = { heading: string; body: string; items?: string[]; /** Daftar hal yang TIDAK dikerjakan: ikon silang, bukan centang. */ deny?: boolean; steps?: string[] };
 export type PageContent = { title: string; eyebrow: string; intro: string; sections: Section[] };
 
 /** Konten baru / yang ditulis ulang. Menimpa isi lama di app/[...slug]/page.tsx. */
@@ -57,6 +57,21 @@ export const PAGE_OVERRIDES: Record<string, PageContent> = {
         "Unduh laporan publikasi untuk atasan atau klien."
       ] },
       { heading: "Aturan yang kami jaga", body: "Materi harus berisi informasi yang benar dan tidak melanggar hukum. Setiap media punya ketentuan isi dan jadwal masing-masing, sehingga beberapa media bisa meminta penyesuaian judul atau isi. Kami tidak melayani berita bohong, ujaran kebencian, atau konten yang menyerang pihak lain." }
+    ]
+  },
+  about: {
+    eyebrow: "Siapa BrandCore",
+    title: "Agency PR yang juga membuat aplikasinya sendiri",
+    intro: "BrandCore membantu perusahaan, instansi, dan agensi menerbitkan kabar di media dan menjaga reputasinya. Pekerjaan itu bisa Anda serahkan ke tim kami, atau Anda jalankan sendiri lewat CorePR, aplikasi buatan kami.",
+    sections: [
+      { heading: "Satu tempat, dua pilihan", body: "Ada klien yang ingin ditemani dari menyusun pesan sampai laporan. Ada juga yang sudah punya tim dan hanya butuh alat yang rapi. Kami menyiapkan keduanya: tim yang bisa diajak bicara, dan CorePR tempat harga media, status pesanan, dan laporan bisa dilihat kapan saja." },
+      { heading: "Kami bekerja dari core-nya", body: "Sebelum membahas media mana yang dipakai, kami bertanya dulu: apa kabarnya, siapa yang perlu tahu, dan apa yang ingin Anda capai. Jawabannya menentukan bentuk rilis, pilihan media, dan anggaran. Kadang jawabannya cukup beberapa media yang tepat, bukan sebanyak-banyaknya." },
+      { heading: "Yang tidak kami kerjakan", body: "Kepercayaan juga dibangun dari hal yang kami tolak:", deny: true, items: [
+        "Menghapus berita dari media.",
+        "Menjual buzzer, bot, like, komentar, atau traffic palsu.",
+        "Menjanjikan peringkat tertentu di Google.",
+        "Menerbitkan berita bohong atau konten yang menyerang pihak lain."
+      ] }
     ]
   },
   services: {
