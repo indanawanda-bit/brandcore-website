@@ -11,11 +11,11 @@ const CASES: { status: string; tone: "wait" | "brand" | "bad"; title: string; te
   { status: "Perlu revisi", tone: "wait", title: "Redaksi meminta perubahan", text: "Biasanya soal judul, data yang kurang, atau kalimat yang terlalu promosi.", next: "Baca catatannya di pesanan, lalu kirim perbaikannya. Tim kami membantu bila perlu." },
   { status: "Ditolak media", tone: "bad", title: "Media tidak bisa memuatnya", text: "Redaksi berhak menolak materi yang tidak sesuai dengan aturan medianya.", next: "Anda yang menentukan: pindah ke media lain, atau dana untuk media itu dikembalikan 100%." }
 ];
-/** Kebijakan dari pemilik (26 Des 2026). Ganti media belum ada tombolnya di CorePR, jadi dikerjakan tim. Dana kembali berbentuk Kredit Layanan. */
+/** Kebijakan dari pemilik (26 Des 2026). Ganti media belum ada tombolnya di CorePR, jadi dikerjakan tim. Dana dan sisa selisih ditransfer ke rekening klien. */
 const SWAP: [string, string][] = [
   ["Harganya sama", "Langsung kami proses, tanpa biaya tambahan."],
   ["Lebih mahal", "Anda cukup menambah selisihnya."],
-  ["Lebih murah", "Sisanya kembali ke Anda sebagai Kredit Layanan."]
+  ["Lebih murah", "Sisanya kami transfer ke rekening Anda."]
 ];
 const AVOID: [string, string][] = [
   ["Judul yang berisi iklan", "Untuk Press Release, tulis kabarnya. Simpan ajakan membeli untuk Advertorial."],
@@ -28,7 +28,7 @@ function Status() {
     <div className="kr-sheet-head"><img src="/brandcore-logo.png" alt="" width="138" height="155" /><span><b>Pesanan Saya</b><small>4 media dipesan</small></span></div>
     <ul><li><b>Media A</b><span className="pill pill-ok">Berhasil tayang</span></li><li><b>Media B</b><span className="pill pill-ok">Berhasil tayang</span></li><li><b>Media C</b><span className="pill pill-wait">Perlu revisi</span></li><li><b>Media D</b><span className="pill pill-bad">Ditolak media</span></li></ul>
     <p>Contoh ilustrasi</p>
-  </div><div className="kr-toast"><span><b>Dana Media D kembali</b><small>Masuk ke Kredit Layanan</small></span></div></div>;
+  </div><div className="kr-toast"><span><b>Dana Media D kembali</b><small>Ditransfer ke rekening Anda</small></span></div></div>;
 }
 
 export default function Page() {
@@ -42,10 +42,10 @@ export default function Page() {
       <div className="kn-choices" data-reveal>
         <section><h3>Pindah ke media lain</h3><p>Pilih sendiri penggantinya dari Katalog Media, atau minta saran kami. Tim BrandCore yang mengurus perpindahannya.</p>
           <dl>{SWAP.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
-        <section><h3>Dana kembali 100%</h3><p>Seluruh yang Anda bayar untuk media itu masuk lagi ke akun CorePR Anda sebagai Kredit Layanan, tanpa potongan.</p>
-          <p>Kreditnya bisa dipakai untuk memesan layanan BrandCore berikutnya, tetapi tidak bisa ditarik ke rekening.</p></section>
+        <section><h3>Dana kembali 100%</h3><p>Seluruh yang Anda bayar untuk media itu kami transfer ke rekening Anda, tanpa potongan.</p>
+          <p>Saat menyampaikan pilihan, sertakan nama bank, nomor rekening, dan nama pemiliknya. Tim kami mengabari Anda setelah dananya ditransfer.</p></section>
       </div>
-      <p className="kn-next"><a className="btn btn-primary" href={waLink("Halo BrandCore, berita saya gagal tayang.\n\nNomor pesanan:\nMedia:\nPilihan saya (pindah media / dana kembali):")} target="_blank" rel="noopener noreferrer"><WhatsApp /> Sampaikan pilihan Anda</a></p>
+      <p className="kn-next"><a className="btn btn-primary" href={waLink("Halo BrandCore, berita saya gagal tayang.\n\nNomor pesanan:\nMedia:\nPilihan saya (pindah media / dana kembali):\n\nRekening untuk dana kembali\nBank:\nNomor rekening:\nAtas nama:")} target="_blank" rel="noopener noreferrer"><WhatsApp /> Sampaikan pilihan Anda</a></p>
     </Block>
     <Block id="garansi-title" title="Mana yang bergaransi tayang?" lead="Sebagian besar Advertorial di katalog kami bergaransi tayang. Press Release tidak, karena redaksi menilai isinya sebagai berita. Keterangannya tertulis di Detail setiap media sebelum Anda membayar.">
       <p><Link className="btn btn-secondary" href="/katalog-media">Cek di Katalog Media</Link></p>
