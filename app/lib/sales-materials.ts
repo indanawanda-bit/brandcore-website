@@ -193,34 +193,34 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Panduan presentasi",
         description: "Kalimat siap ucap per slide, pembagian waktu, dan jawaban untuk pertanyaan calon klien.",
-        version: "v5", updated: "2026-12-26", pages: "12 halaman", internal: true, coverShape: "tall",
+        version: "v6", updated: "2026-12-26", pages: "12 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-panduan", label: "sampul", pathname: "sampul/panduan-v1.jpg", bytes: 0 },
         preview: "panduan-pdf",
         files: [
-          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v5.pdf", bytes: 988898 },
-          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v5.docx", bytes: 977911 }
+          { id: "panduan-pdf", label: "PDF", pathname: "panduan/Panduan-Presentasi-CorePR-v6.pdf", bytes: 988981 },
+          { id: "panduan-docx", label: "Word", pathname: "panduan/Panduan-Presentasi-CorePR-v6.docx", bytes: 977964 }
         ]
       },
       {
         title: "Skrip chat WhatsApp",
         description: "21 pesan siap salin, dari membuka obrolan sampai kalau berita gagal tayang.",
-        version: "v5", updated: "2026-12-26", pages: "4 halaman", internal: true, coverShape: "tall",
+        version: "v6", updated: "2026-12-26", pages: "4 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-whatsapp", label: "sampul", pathname: "sampul/whatsapp-v3.jpg", bytes: 0 },
         preview: "whatsapp-pdf",
         files: [
-          { id: "whatsapp-docx", label: "Word", pathname: "panduan/Skrip-WhatsApp-v5.docx", bytes: 48972 },
-          { id: "whatsapp-pdf", label: "PDF", pathname: "panduan/Skrip-WhatsApp-v5.pdf", bytes: 57477 }
+          { id: "whatsapp-docx", label: "Word", pathname: "panduan/Skrip-WhatsApp-v6.docx", bytes: 49052 },
+          { id: "whatsapp-pdf", label: "PDF", pathname: "panduan/Skrip-WhatsApp-v6.pdf", bytes: 58126 }
         ]
       },
       {
         title: "Tanya jawab klien",
         description: "26 jawaban siap pakai, termasuk soal gagal tayang, PPN, termin, kontrak, dan ESG.",
-        version: "v5", updated: "2026-12-26", pages: "3 halaman", internal: true, coverShape: "tall",
+        version: "v6", updated: "2026-12-26", pages: "3 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-tanya", label: "sampul", pathname: "sampul/tanya-v4.jpg", bytes: 0 },
         preview: "tanya-pdf",
         files: [
-          { id: "tanya-pdf", label: "PDF", pathname: "panduan/Tanya-Jawab-Klien-v5.pdf", bytes: 59487 },
-          { id: "tanya-docx", label: "Word", pathname: "panduan/Tanya-Jawab-Klien-v5.docx", bytes: 49132 }
+          { id: "tanya-pdf", label: "PDF", pathname: "panduan/Tanya-Jawab-Klien-v6.pdf", bytes: 60043 },
+          { id: "tanya-docx", label: "Word", pathname: "panduan/Tanya-Jawab-Klien-v6.docx", bytes: 49218 }
         ]
       },
       {
@@ -236,10 +236,10 @@ export const SALES_GROUPS: SalesGroup[] = [
       {
         title: "Manual book CorePR",
         description: "Panduan kerja admin dan pengetahuan produk: fitur, harga, dan tanya jawab.",
-        version: "v5", updated: "2026-12-26", pages: "29 halaman", internal: true, coverShape: "tall",
+        version: "v6", updated: "2026-12-26", pages: "29 halaman", internal: true, coverShape: "tall",
         cover: { id: "sampul-manual", label: "sampul", pathname: "sampul/manual-v1.jpg", bytes: 0 },
         preview: "manual-pdf",
-        files: [{ id: "manual-pdf", label: "PDF", pathname: "manual/Buku-Panduan-CorePR-v5.pdf", bytes: 3439848 }]
+        files: [{ id: "manual-pdf", label: "PDF", pathname: "manual/Buku-Panduan-CorePR-v6.pdf", bytes: 3441203 }]
       }
     ]
   }
