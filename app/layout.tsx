@@ -75,7 +75,7 @@ const orgLd = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id" className={sans.variable}>
+  return <html lang="id" className={sans.variable} suppressHydrationWarning>
     <head>
       <link rel="preconnect" href="https://apps.brandcore.id" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />

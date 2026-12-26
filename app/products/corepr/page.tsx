@@ -62,7 +62,7 @@ export default function CorePRPage() {
     <main className="page-story">
       <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"899000",highPrice:"2499000",offerCount:3}}]}} />
 
-      <section className="hero hero-sub"><div className="shell hero-grid">
+      <section className="hero hero-sub"><div className="shell hero-grid has-demo">
         <Breadcrumbs path="products/corepr" />
         <div className="hero-copy">
           <h1><Write now text="Aplikasi manajemen PR: kurangi kerja manual," of={9} /> <span className="accent"><Write now text="fokus pada strategi." from={6} of={9} /></span></h1>
