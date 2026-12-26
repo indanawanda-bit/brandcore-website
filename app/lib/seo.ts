@@ -160,7 +160,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   about: {
     title: "Tentang BrandCore, Agency PR Indonesia",
-    description: "Kenali BrandCore Indonesia: agency PR dan digital yang memadukan strategi komunikasi, media relations, data, dan teknologi CorePR.",
+    description: "BrandCore adalah agency PR Indonesia yang berdiri sejak 2020, di awal pandemi. Membantu brand besar dan kecil tampil di media, lewat tim kami atau aplikasi CorePR.",
     keyword: "agency PR Indonesia",
     name: "Siapa BrandCore"
   },
