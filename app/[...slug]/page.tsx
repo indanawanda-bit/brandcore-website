@@ -40,7 +40,7 @@ import { ArticleFace, ChatFace, CoverFace, DeliveryFace, ReportFace, ReviewFace,
 type Visit = { side: "left" | "right"; face: React.ReactNode };
 const SERVICE_VISITS: Record<number, Visit> = { 0: { side: "right", face: <ReviewFace /> }, 2: { side: "left", face: <ReportFace /> } };
 const VISITS: Record<string, Record<number, Visit>> = {
- "about": { 0: { side: "right", face: <ArticleFace /> }, 2: { side: "left", face: <ReportFace /> } },
+ "about": { 0: { side: "right", face: <ArticleFace /> }, 4: { side: "left", face: <ReportFace /> } },
  "portfolio": { 0: { side: "right", face: <ReviewFace /> } },
  "jasa-press-release": { 1: { side: "right", face: <ReviewFace /> }, 4: { side: "left", face: <ReportFace /> } },
  "jasa-distribusi-media": { 1: { side: "right", face: <WallFace /> }, 4: { side: "left", face: <DeliveryFace /> } },
@@ -176,7 +176,7 @@ const ABOUT_EXPECT = [["Jelas sejak awal", "Hasil kerja, jadwal, biaya, dan pemb
 function AboutExtra() {
  return <>
   <section className="doc-section" data-reveal><h2><Write text="Yang bisa Anda harapkan" /></h2><div className="doc-body"><ul className="mini-cards">{ABOUT_EXPECT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
-  <section className="doc-section" data-reveal><h2><Write text="Nama resmi dan kontak" /></h2><div className="doc-body"><dl className="kn-id"><div><dt>Badan usaha</dt><dd>PT Brand Core Indonesia</dd></div><div><dt>Produk</dt><dd><Link className="textlink" href="/products/corepr">CorePR</Link></dd></div><div><dt>WhatsApp</dt><dd>+62 812-8689-7880</dd></div><div><dt>Email</dt><dd>info@brandcore.id</dd></div></dl></div></section>
+  <section className="doc-section" data-reveal><h2><Write text="Nama resmi dan kontak" /></h2><div className="doc-body"><dl className="kn-id"><div><dt>Badan usaha</dt><dd>PT Brand Core Indonesia</dd></div><div><dt>Berdiri sejak</dt><dd>2020</dd></div><div><dt>Produk</dt><dd><Link className="textlink" href="/products/corepr">CorePR</Link></dd></div><div><dt>WhatsApp</dt><dd>+62 812-8689-7880</dd></div><div><dt>Email</dt><dd>info@brandcore.id</dd></div></dl></div></section>
  </>;
 }
 

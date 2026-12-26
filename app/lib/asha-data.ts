@@ -46,6 +46,8 @@ const OWN: Doc[] = [
     text: "Kalau redaksi meminta perubahan, status pesanan jadi Perlu revisi dan materinya diperbaiki. Kalau akhirnya gagal tayang, klien punya dua pilihan. Pertama, pindah ke media lain lewat tim BrandCore: kalau lebih mahal klien menambah selisihnya, kalau lebih murah sisanya kembali sebagai Kredit Layanan. Kedua, dana untuk media itu kembali 100% sebagai Kredit Layanan di CorePR." },
   { title: "Mendaftarkan media ke katalog BrandCore", keys: "pemilik media daftar media portal website redaksi kerja sama mitra gabung katalog", link: { label: "Untuk pemilik media", href: "/untuk-pemilik-media" },
     text: "Pemilik media online bisa mengajukan medianya lewat WhatsApp. Kirim nama media, alamat website, kontak, layanan, dan harga. Tim BrandCore memeriksa dulu, lalu harga dan cara pembayaran disepakati bersama sebelum media ditampilkan." },
+  { title: "Sejak kapan BrandCore berdiri", keys: "berdiri sejak kapan tahun sejarah kisah siapa brandcore profil pandemi umkm brand kecil", link: { label: "Siapa BrandCore", href: "/about" },
+    text: "BrandCore berdiri sejak 2020, di awal pandemi, saat kegiatan dan pekerjaan PR pindah ke online. BrandCore ingin brand kecil juga punya kesempatan tampil di media: media bisa dipesan satu per satu dan harganya terlihat sejak awal." },
   { title: "Kontak BrandCore", keys: "kontak hubungi whatsapp wa telepon nomor email alamat kantor cs admin orang manusia sales",
     text: "WhatsApp admin: +62 812-8689-7880. Email: info@brandcore.id dan business@brandcore.id. Konsultasi awal gratis. Bisa juga meninggalkan nama dan nomor WhatsApp lewat tombol Minta dihubungi di chat ini. Alamat kantor belum ada di website." }
 ];

@@ -47,6 +47,7 @@ const orgLd = {
   "@graph": [
     {
       "@type": ["Organization", "ProfessionalService"],
+      foundingDate: "2020",
       "@id": `${SITE_URL}/#organization`,
       name: "BrandCore Indonesia",
       legalName: "PT Brand Core Indonesia",
