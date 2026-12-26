@@ -1,8 +1,9 @@
 import "server-only";
 import { PLANS, type Banner } from "../components/FareBoard";
-import { CATALOG_API, getCatalog, place, rupiah, type CatalogMedia } from "./catalog";
+import { CATALOG_API, getCatalog, rupiah, type CatalogMedia } from "./catalog";
 import { PAGE_OVERRIDES } from "./content";
 import { asksPress, pressFacts } from "./dewan-pers";
+import { asksScope, findMedia, mediaFacts, scopeFacts, type MediaResult, type Turn } from "./media-intent";
 import { SERVICE_LINKS } from "./nav";
 import { STATS } from "./proof";
 import { HOME_FAQ, SEO } from "./seo";
@@ -54,7 +55,7 @@ const OWN: Doc[] = [
 ];
 
 const PLAN_DOC: Doc = {
-  title: "Harga paket langganan CorePR", keys: "harga paket langganan biaya tarif starter business bisnis professional custom bulanan tahunan diskon klien pengguna", link: LINK.harga,
+  title: "Harga paket langganan CorePR", keys: "beda bedanya perbedaan harga paket langganan biaya tarif starter business bisnis professional custom bulanan tahunan diskon klien pengguna", link: LINK.harga,
   text: PLANS.map(p => `${p.name} ${p.price}${p.per}: ${p.for}. ${p.items.map(([t]) => t).join("; ")}.`).join("\n") + "\nPembayaran tahunan hemat 15%. Paket langganan CorePR terpisah dari biaya publikasi di media."
 };
 
@@ -67,6 +68,19 @@ const FAQ_DOCS: Doc[] = [
   }))),
   ...SERVICE_LINKS.map(s => ({ title: s.label, text: SEO[s.href.slice(1)]?.description || s.desc, link: { label: s.label, href: s.href } }))
 ];
+
+/** Stasiun TV dan harga liputannya, sama dengan menu Liputan TV di CorePR. */
+async function getTvDoc(): Promise<Doc | null> {
+  try {
+    const res = await fetch(CATALOG_API.replace("public/media-catalog", "media/tv-stations"), { next: { revalidate: 3600 } });
+    const list: { name: string; coverage_price: number | null }[] = res.ok ? (await res.json()).stations || [] : [];
+    const prices = list.map(x => Number(x.coverage_price)).filter(n => n > 0);
+    if (!list.length || !prices.length) return null;
+    const range = Math.min(...prices) === Math.max(...prices) ? rupiah(prices[0]) : `${rupiah(Math.min(...prices))} sampai ${rupiah(Math.max(...prices))}`;
+    const text = `Liputan di stasiun TV diajukan lewat menu Liputan TV di CorePR. Ada ${list.length} stasiun: ${list.map(x => x.name).join(", ")}. Harga liputan per stasiun ${range}. Redaksi TV yang memutuskan layak tidaknya, dan klien baru bayar setelah jadwal liputannya dikonfirmasi.`;
+    return { title: "Liputan TV nasional", keys: "tv televisi stasiun liputan nasional", link: LINK.daftar, text, short: `Buat masuk TV, ada menu Liputan TV di CorePR, Kak. Pilihannya ${list.length} stasiun, misalnya ${list.slice(0, 6).map(x => x.name).join(", ")}. Harganya ${range} per stasiun, dan bayarnya baru setelah jadwal liputannya dikonfirmasi. Acara atau beritanya soal apa?` };
+  } catch { return null; }
+}
 
 async function getBanner(): Promise<Banner | null> {
   try {
@@ -94,58 +108,6 @@ function rank(docs: Doc[], question: string, previous: string) {
 }
 
 /* ---------- Katalog media ---------- */
-/** Nama yang juga kata sehari-hari atau nama daerah: baru dianggap media kalau ditulis lengkap, misalnya "bisnis.com". */
-const COMMON = new Set("berita media indonesia online news koran harian portal suara network group rakyat daily today post press kota publik informasi bola grid mobil warta kabar jurnal nasional teknologi ekonomi bisnis channel global viral tabloid the new and star morning live tekno sport hukum politik kesehatan wisata kuliner investor properti industri pemerintah pena swa id co dev fun express kurir center info data asia harga tayang paket daftar jakarta jatim jateng jabar nusantara aktual akurat apac benar canggih dream edisi goal kilas mengerti modest pantau paradigma pedoman rilis reportase sorot skor strategi tagar tambang telisik terkenal times topmedia ulasan jurnalis konteks sea have headline south fin opsi parenting insting institut jawa tengah esports esensi duta hallo landbank signal tribune trend orbit otorider dailyklik dream host faktual".split(" "));
-const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-/** "kompas.com" jadi "kompas"; subdomain seperti "sport.detik.com" tidak punya nama pendek. */
-const stem = (domain: string) => { const p = domain.toLowerCase().split("."); return p.length === 2 || (p.length === 3 && /^(co|or|go|ac|web|my)$/.test(p[1])) ? squash(p[0]) : ""; };
-
-function amount(text: string): number | null {
-  const m = text.match(/(\d+(?:[.,]\d+)*)\s*(ribu|rb|k|juta|jt)?\b/i);
-  if (!m) return null;
-  const unit = /^(juta|jt)$/i.test(m[2] || "") ? 1e6 : m[2] ? 1e3 : 1;
-  const value = unit > 1 ? Number(m[1].replace(",", ".")) * unit : Number(m[1].replace(/\D/g, ""));
-  return Number.isFinite(value) && value >= 100_000 ? value : null;
-}
-
-export type MediaResult = { items: CatalogMedia[]; label: string; budget: number | null; named: boolean };
-function searchMedia(catalog: CatalogMedia[], text: string, latest = text): MediaResult | null {
-  const tokens = text.toLowerCase().match(/[a-z0-9]+/g) || [];
-  const regions = [...new Set(catalog.map(m => m.region).filter((r): r is string => !!r))];
-  const regionNames = new Set(regions.map(squash));
-  const grams = new Set<string>();
-  for (let i = 0; i < tokens.length; i++) for (let n = 1; n <= 4 && i + n <= tokens.length; n++) {
-    const g = tokens.slice(i, i + n).join("");
-    if (n > 1 || (g.length > 2 && !COMMON.has(g) && !STOP.has(g) && !regionNames.has(g))) grams.add(g);
-  }
-  const named = catalog.filter(m => [squash(m.domain), squash(m.name), stem(m.domain)].some(k => k.length > 2 && !COMMON.has(k) && !regionNames.has(k) && grams.has(k)));
-  if (named.length) return { items: named.slice(0, 4), label: "media yang ditanyakan", budget: null, named: true };
-
-  if (!/\b(media|portal|press ?release|siaran pers|rilis|advertorial|tier|publikasi|tayang|budget|bajet|anggaran|dewan ?pers|ter?verifikasi)\b/i.test(text)) return null;
-  const tier = text.match(/\btier\s*([1-4])\b/i)?.[1];
-  const area = text.toLowerCase();
-  // Wilayah di pertanyaan terbaru didahulukan ("yang di Bali?" setelah menanyakan Bandung).
-  const inText = (r: string, t: string) => new RegExp(`\\b${r.toLowerCase().replace(/[^a-z ]/g, ".")}\\b`).test(t);
-  const region = regions.filter(r => inText(r, area)).sort((a, b) => Number(inText(b, latest.toLowerCase())) - Number(inText(a, latest.toLowerCase())) || b.length - a.length)[0];
-  const money = text.match(/\b(?:budget|bajet|anggaran|dana|maks\w*|max|di ?bawah|kurang dari|modal|punya|cuma)\b[^\d]{0,20}(?:rp\.?\s*)?(\d[\d.,]*\s*(?:ribu|rb|k|juta|jt)?)/i)?.[1];
-  const budget = money ? amount(money) : null;
-  const cheap = /\b(murah|termurah|hemat|terjangkau|cheap\w*)\b/i.test(text);
-  const top = /\b(traffic|trafik|terbesar|besar|populer|terkenal|ternama|top|nasional|rekomendasi|saran\w*|cocok|bagus)\b/i.test(text);
-  // "Apa itu", "apa bedanya", dan "yang belum terverifikasi" bukan permintaan daftar media terverifikasi.
-  const press = asksPress(text) && !/\b(apa itu|apa sih|arti(?:nya)?|maksud(?:nya)?|beda(?:nya)?|kenapa|mengapa|(?:tidak|belum|nggak|gak|ga|enggak|bukan|tanpa|non) ?-?(?:ter)?verifikasi|what is|difference|why)\b/i.test(text);
-  const wanted = !press ? null : /\bfaktual\b/i.test(text) && !/\badministra/i.test(text) ? "faktual" : /\badministra/i.test(text) && !/\bfaktual\b/i.test(text) ? "administratif" : null;
-  if (!tier && !region && !budget && !cheap && !top && !press) return null;
-  const adv = /\badvertorial\b/i.test(text), umkm = /\bumkm\b/i.test(text);
-  const cost = (m: CatalogMedia) => umkm ? m.umkm : adv ? m.adv : m.pr;
-  const found = catalog.filter(m => cost(m) != null && (!tier || m.tier === `Tier ${tier}`) && (!region || m.region === region) && (!budget || cost(m)! <= budget) && (!press || (wanted ? m.dp === wanted : !!m.dp)));
-  if (cheap) found.sort((a, b) => cost(a)! - cost(b)! || (b.traffic || 0) - (a.traffic || 0));
-  const service = umkm ? "Advertorial UMKM" : adv ? "Advertorial" : "Press Release";
-  const label = `media dengan harga ${service}${tier ? `, Tier ${tier}` : ""}${region ? `, wilayah ${region}` : ""}${budget ? `, maksimal ${rupiah(budget)} per media` : ""}${press ? `, terverifikasi Dewan Pers${wanted ? ` (${wanted})` : ""}` : ""}, diurutkan dari ${cheap ? "harga termurah" : "Traffic terbesar"}`;
-  return { items: found.slice(0, 4), label: `${found.length} ${label}`, budget, named: false };
-}
-
-const mediaLine = (m: CatalogMedia) => `- ${m.name} (${m.domain}), ${m.tier}, ${place(m)}: Press Release ${m.pr != null ? rupiah(m.pr) : "belum tersedia"}; Advertorial ${m.adv != null ? rupiah(m.adv) : "belum tersedia"}${m.advWas != null ? ` (harga normal ${rupiah(m.advWas)})` : ""}${m.umkm != null ? `; Advertorial UMKM ${rupiah(m.umkm)}` : ""}${m.traffic != null ? `; Traffic ${m.traffic.toLocaleString("id-ID")} per bulan` : ""}${m.da != null ? `; DA ${m.da}` : ""}${m.dr != null ? `; DR ${m.dr}` : ""}${m.dp ? `; terverifikasi Dewan Pers (${m.dp})` : "; belum ditemukan di daftar Dewan Pers"}`;
-
 function catalogDoc(catalog: CatalogMedia[]): Doc {
   const range = (v: number[]) => v.length ? `${rupiah(Math.min(...v))} sampai ${rupiah(Math.max(...v))}` : "belum tersedia";
   const list = (get: (m: CatalogMedia) => number | null, tier?: string) => catalog.filter(m => !tier || m.tier === tier).map(get).filter((v): v is number => v != null);
@@ -157,33 +119,41 @@ function catalogDoc(catalog: CatalogMedia[]): Doc {
   };
 }
 
-export type Knowledge = { facts: string; best: Doc | null; links: AshaLink[]; media: MediaResult | null };
+export type Knowledge = { facts: string; best: Doc | null; links: AshaLink[]; media: MediaResult<CatalogMedia> | null };
 
-export async function gather(question: string, previous: string): Promise<Knowledge> {
+/** `search`: frasa pencarian dari AI kalau daftar media pertama belum sesuai maksud pengunjung. */
+export async function gather(question: string, history: Turn[], search?: string): Promise<Knowledge> {
   const [catalog, banner] = await Promise.all([getCatalog(), getBanner()]);
+  const previous = [...history].reverse().find(t => t.role === "user")?.text || "";
   const docs = [...OWN, PLAN_DOC, ...FAQ_DOCS];
   if (catalog.length) docs.push(catalogDoc(catalog));
   if (banner) docs.push({
     title: `Promo: ${banner.title}`, keys: "promo diskon murah paket hemat harga media 100",
     text: `${banner.title}: harga normal ${rupiah(Number(banner.original_price))}, harga promo ${rupiah(Number(banner.promo_price))} (${banner.discount_label}). ${banner.footnote}. Klaim lewat WhatsApp admin.`
   });
-  // Pertanyaan lanjutan yang pendek ("yang di Bandung?") dibaca bersama pertanyaan sebelumnya.
-  const media = searchMedia(catalog, question) || (previous && words(question).length <= 4 ? searchMedia(catalog, `${previous} ${question}`, question) : null);
+  const media = search ? findMedia(catalog, search) : findMedia(catalog, question, history);
   const ranked = rank(docs, question, previous);
   // Soal verifikasi media, penjelasan Dewan Pers selalu dibawa paling depan.
   if (asksPress(question)) ranked.unshift({ doc: { title: "Media terverifikasi Dewan Pers", text: pressFacts(catalog), link: LINK.katalog,
     short: "Media dengan centang hijau di Katalog Media tercatat di daftar resmi Dewan Pers. Administratif artinya dokumen perusahaannya sudah diperiksa, faktual artinya Dewan Pers juga mengecek langsung ke medianya. Media tanpa tanda belum ditemukan di daftar itu, tapi bukan berarti abal-abal." }, score: 99 });
+  if (!media && asksScope(question) && catalog.length) ranked.unshift({ score: 98, doc: { title: "Media nasional dan media daerah", text: scopeFacts(catalog), link: LINK.katalog,
+    short: "Media nasional pembacanya dari seluruh Indonesia, contohnya detik.com dan kompas.com, jadi pas buat ngenalin brand secara luas. Media daerah fokus ke satu wilayah, jadi pas kalau sasarannya warga di sana. Kakak mau jangkau seluruh Indonesia atau daerah tertentu?" } });
+  // TV dan Homeless Media tidak ada di katalog media online, jadi penjelasannya dibawa paling depan.
+  if (media && media.kind !== "online") {
+    const doc = (media.kind === "tv" ? await getTvDoc() : null) || OWN.find(d => d.title === "Homeless Media dan Liputan TV")!;
+    ranked.unshift({ doc, score: 100 });
+  }
   const facts: string[] = [];
-  if (media) facts.push(`## Hasil pencarian katalog: ${media.label}\n${media.items.map(mediaLine).join("\n") || "Tidak ada media yang cocok di katalog."}${media.budget ? `\nAnggaran yang disebut pengunjung: ${rupiah(media.budget)}.` : ""}`);
+  if (media) facts.push(mediaFacts(media));
   let size = facts.join("").length;
-  for (const { doc } of ranked.slice(0, 7)) {
+  for (const { doc } of ranked.slice(0, media?.kind === "online" ? 3 : 7)) {
     const part = `## ${doc.title}\n${doc.text}`;
-    if (size + part.length > 4800) continue;
+    if (size + part.length > 5200) continue;
     facts.push(part); size += part.length;
   }
   facts.push(`## BrandCore secara umum\nBrandCore adalah Digital PR Agency di Indonesia. Layanan: ${SERVICE_LINKS.map(s => s.label).join(", ")}, dan aplikasi CorePR. ${STATS[0].value} klien dilayani, jaringan 5.000+ media. WhatsApp admin +62 812-8689-7880.`);
   // Cukup yakin hanya kalau kata pentingnya ada di judul.
   const best = ranked[0] && ranked[0].score >= 6 ? ranked[0].doc : null;
-  const links = [media ? LINK.katalog : null, best?.link || null].filter((l): l is AshaLink => !!l).filter((l, i, all) => all.findIndex(x => x.href === l.href) === i).slice(0, 2);
+  const links = [media?.kind === "online" ? LINK.katalog : null, best?.link || null].filter((l): l is AshaLink => !!l).filter((l, i, all) => all.findIndex(x => x.href === l.href) === i).slice(0, 2);
   return { facts: facts.join("\n\n"), best, links, media };
 }

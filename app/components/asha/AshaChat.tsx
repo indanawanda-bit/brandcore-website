@@ -66,7 +66,7 @@ export default function AshaChat() {
     setInput(""); setForm(null);
     const chat = smallTalk(text);
     if (chat) { setMood(chat[2]); say({ role: "user", text }, { role: "assistant", text: chat[1] }); return; }
-    const history = messages.slice(-4).map(m => ({ role: m.role, text: m.text }));
+    const history = messages.slice(-6).map(m => ({ role: m.role, text: m.text, media: m.media?.map(x => x.name) }));
     say({ role: "user", text });
     setBusy(true);
     try {
