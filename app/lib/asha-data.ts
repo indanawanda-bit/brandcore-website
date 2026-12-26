@@ -2,6 +2,7 @@ import "server-only";
 import { PLANS, type Banner } from "../components/FareBoard";
 import { CATALOG_API, getCatalog, place, rupiah, type CatalogMedia } from "./catalog";
 import { PAGE_OVERRIDES } from "./content";
+import { asksPress, pressFacts } from "./dewan-pers";
 import { SERVICE_LINKS } from "./nav";
 import { STATS } from "./proof";
 import { HOME_FAQ, SEO } from "./seo";
@@ -12,7 +13,7 @@ import { HOME_FAQ, SEO } from "./seo";
  * Fakta yang tidak ada di sumber itu ditulis di OWN dan harus dicek dulu ke aplikasi sebelum ditambah.
  */
 export type AshaLink = { label: string; href: string };
-export type Doc = { title: string; text: string; keys?: string; link?: AshaLink };
+export type Doc = { title: string; text: string; keys?: string; link?: AshaLink; /** Jawaban singkat bila AI sedang tidak tersedia. */ short?: string };
 
 const LINK = {
   katalog: { label: "Buka Katalog Media", href: "/katalog-media" },
@@ -120,7 +121,7 @@ function searchMedia(catalog: CatalogMedia[], text: string, latest = text): Medi
   const named = catalog.filter(m => [squash(m.domain), squash(m.name), stem(m.domain)].some(k => k.length > 2 && !COMMON.has(k) && !regionNames.has(k) && grams.has(k)));
   if (named.length) return { items: named.slice(0, 4), label: "media yang ditanyakan", budget: null, named: true };
 
-  if (!/\b(media|portal|press ?release|siaran pers|rilis|advertorial|tier|publikasi|tayang|budget|bajet|anggaran)\b/i.test(text)) return null;
+  if (!/\b(media|portal|press ?release|siaran pers|rilis|advertorial|tier|publikasi|tayang|budget|bajet|anggaran|dewan ?pers|ter?verifikasi)\b/i.test(text)) return null;
   const tier = text.match(/\btier\s*([1-4])\b/i)?.[1];
   const area = text.toLowerCase();
   // Wilayah di pertanyaan terbaru didahulukan ("yang di Bali?" setelah menanyakan Bandung).
@@ -130,18 +131,20 @@ function searchMedia(catalog: CatalogMedia[], text: string, latest = text): Medi
   const budget = money ? amount(money) : null;
   const cheap = /\b(murah|termurah|hemat|terjangkau|cheap\w*)\b/i.test(text);
   const top = /\b(traffic|trafik|terbesar|besar|populer|terkenal|ternama|top|nasional|rekomendasi|saran\w*|cocok|bagus)\b/i.test(text);
-  const press = /\bdewan ?pers\b/i.test(text);
+  // "Apa itu", "apa bedanya", dan "yang belum terverifikasi" bukan permintaan daftar media terverifikasi.
+  const press = asksPress(text) && !/\b(apa itu|apa sih|arti(?:nya)?|maksud(?:nya)?|beda(?:nya)?|kenapa|mengapa|(?:tidak|belum|nggak|gak|ga|enggak|bukan|tanpa|non) ?-?(?:ter)?verifikasi|what is|difference|why)\b/i.test(text);
+  const wanted = !press ? null : /\bfaktual\b/i.test(text) && !/\badministra/i.test(text) ? "faktual" : /\badministra/i.test(text) && !/\bfaktual\b/i.test(text) ? "administratif" : null;
   if (!tier && !region && !budget && !cheap && !top && !press) return null;
   const adv = /\badvertorial\b/i.test(text), umkm = /\bumkm\b/i.test(text);
   const cost = (m: CatalogMedia) => umkm ? m.umkm : adv ? m.adv : m.pr;
-  const found = catalog.filter(m => cost(m) != null && (!tier || m.tier === `Tier ${tier}`) && (!region || m.region === region) && (!budget || cost(m)! <= budget) && (!press || !!m.dp));
+  const found = catalog.filter(m => cost(m) != null && (!tier || m.tier === `Tier ${tier}`) && (!region || m.region === region) && (!budget || cost(m)! <= budget) && (!press || (wanted ? m.dp === wanted : !!m.dp)));
   if (cheap) found.sort((a, b) => cost(a)! - cost(b)! || (b.traffic || 0) - (a.traffic || 0));
   const service = umkm ? "Advertorial UMKM" : adv ? "Advertorial" : "Press Release";
-  const label = `media dengan harga ${service}${tier ? `, Tier ${tier}` : ""}${region ? `, wilayah ${region}` : ""}${budget ? `, maksimal ${rupiah(budget)} per media` : ""}${press ? ", terverifikasi Dewan Pers" : ""}, diurutkan dari ${cheap ? "harga termurah" : "Traffic terbesar"}`;
+  const label = `media dengan harga ${service}${tier ? `, Tier ${tier}` : ""}${region ? `, wilayah ${region}` : ""}${budget ? `, maksimal ${rupiah(budget)} per media` : ""}${press ? `, terverifikasi Dewan Pers${wanted ? ` (${wanted})` : ""}` : ""}, diurutkan dari ${cheap ? "harga termurah" : "Traffic terbesar"}`;
   return { items: found.slice(0, 4), label: `${found.length} ${label}`, budget, named: false };
 }
 
-const mediaLine = (m: CatalogMedia) => `- ${m.name} (${m.domain}), ${m.tier}, ${place(m)}: Press Release ${m.pr != null ? rupiah(m.pr) : "belum tersedia"}; Advertorial ${m.adv != null ? rupiah(m.adv) : "belum tersedia"}${m.advWas != null ? ` (harga normal ${rupiah(m.advWas)})` : ""}${m.umkm != null ? `; Advertorial UMKM ${rupiah(m.umkm)}` : ""}${m.traffic != null ? `; Traffic ${m.traffic.toLocaleString("id-ID")} per bulan` : ""}${m.da != null ? `; DA ${m.da}` : ""}${m.dr != null ? `; DR ${m.dr}` : ""}${m.dp ? `; terverifikasi Dewan Pers (${m.dp})` : ""}`;
+const mediaLine = (m: CatalogMedia) => `- ${m.name} (${m.domain}), ${m.tier}, ${place(m)}: Press Release ${m.pr != null ? rupiah(m.pr) : "belum tersedia"}; Advertorial ${m.adv != null ? rupiah(m.adv) : "belum tersedia"}${m.advWas != null ? ` (harga normal ${rupiah(m.advWas)})` : ""}${m.umkm != null ? `; Advertorial UMKM ${rupiah(m.umkm)}` : ""}${m.traffic != null ? `; Traffic ${m.traffic.toLocaleString("id-ID")} per bulan` : ""}${m.da != null ? `; DA ${m.da}` : ""}${m.dr != null ? `; DR ${m.dr}` : ""}${m.dp ? `; terverifikasi Dewan Pers (${m.dp})` : "; belum ditemukan di daftar Dewan Pers"}`;
 
 function catalogDoc(catalog: CatalogMedia[]): Doc {
   const range = (v: number[]) => v.length ? `${rupiah(Math.min(...v))} sampai ${rupiah(Math.max(...v))}` : "belum tersedia";
@@ -150,7 +153,7 @@ function catalogDoc(catalog: CatalogMedia[]): Doc {
     title: "Ringkasan Katalog Media", keys: "katalog media harga release advertorial jumlah daftar tier berapa", link: LINK.katalog,
     text: `Katalog Media menampilkan ${catalog.length.toLocaleString("id-ID")} media online yang bisa langsung dipesan. Jaringan distribusi BrandCore 5.000+ media; yang belum ada di katalog bisa ditanyakan ke tim.\nHarga Press Release per media: ${range(list(m => m.pr))}. Harga Advertorial per media: ${range(list(m => m.adv))}.\n`
       + ["Tier 1", "Tier 2", "Tier 3", "Tier 4"].map(t => `${t}: ${catalog.filter(m => m.tier === t).length.toLocaleString("id-ID")} media, Press Release ${range(list(m => m.pr, t))}`).join("\n")
-      + "\nTier 1 adalah kelompok media paling besar. Pesan lewat tombol Beli di Katalog Media, lalu lanjut di CorePR.\nTanda centang hijau di nama media berarti medianya tercatat di daftar resmi Dewan Pers. Media tanpa tanda artinya belum ketemu yang cocok di daftar itu."
+      + "\nTier 1 adalah kelompok media paling besar. Pesan lewat tombol Beli di Katalog Media, lalu lanjut di CorePR."
   };
 }
 
@@ -167,6 +170,9 @@ export async function gather(question: string, previous: string): Promise<Knowle
   // Pertanyaan lanjutan yang pendek ("yang di Bandung?") dibaca bersama pertanyaan sebelumnya.
   const media = searchMedia(catalog, question) || (previous && words(question).length <= 4 ? searchMedia(catalog, `${previous} ${question}`, question) : null);
   const ranked = rank(docs, question, previous);
+  // Soal verifikasi media, penjelasan Dewan Pers selalu dibawa paling depan.
+  if (asksPress(question)) ranked.unshift({ doc: { title: "Media terverifikasi Dewan Pers", text: pressFacts(catalog), link: LINK.katalog,
+    short: "Media dengan centang hijau di Katalog Media tercatat di daftar resmi Dewan Pers. Administratif artinya dokumen perusahaannya sudah diperiksa, faktual artinya Dewan Pers juga mengecek langsung ke medianya. Media tanpa tanda belum ditemukan di daftar itu, tapi bukan berarti abal-abal." }, score: 99 });
   const facts: string[] = [];
   if (media) facts.push(`## Hasil pencarian katalog: ${media.label}\n${media.items.map(mediaLine).join("\n") || "Tidak ada media yang cocok di katalog."}${media.budget ? `\nAnggaran yang disebut pengunjung: ${rupiah(media.budget)}.` : ""}`);
   let size = facts.join("").length;

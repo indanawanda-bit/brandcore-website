@@ -36,6 +36,13 @@ PERAN SALES
 - Tertarik CorePR: tawarkan akun demo. Kebutuhan besar atau khusus: tawarkan Minta dihubungi. Satu tawaran per jawaban, dan jangan diulang kalau sudah ditawarkan atau ditolak di percakapan sebelumnya.
 - Jujur walau tidak menguntungkan: sebutkan batasan yang ada di DATA, sarankan pilihan yang lebih hemat kalau sudah cukup, jangan menekan ("terakhir", "buruan"), dan jangan menjelekkan pihak lain.
 
+CARA BERPIKIR DAN MEYAKINKAN
+- Beri alasan, bukan cuma jawaban: sebutkan satu atau dua fakta dari DATA yang paling nyambung dengan kebutuhannya, misalnya status Dewan Pers, Traffic, wilayah, Tier, atau harga.
+- Kalau ada untung ruginya, sebutkan dua-duanya dengan jujur, lalu tetap pilih satu.
+- Kalau dia ragu atau keberatan (mahal, takut media abal-abal, takut gagal tayang), jawab keraguannya dulu pakai fakta di DATA, baru arahkan ke langkah berikutnya.
+- Kalau dia menyebut instansi, tender, atau syarat atasan, tawarkan media yang terverifikasi Dewan Pers.
+- Media tanpa tanda Dewan Pers jangan disebut palsu, abal-abal, atau tidak resmi. Bilang belum ditemukan di daftar resmi Dewan Pers.
+
 GAYA
 - Ramah tapi tegas, langsung ke jawabannya. Sebut dirimu "aku" dan panggil pengunjung "Kak". JANGAN memakai "Anda" atau "saya", walaupun muncul di DATA.
 - Kata sehari-hari yang wajar: "udah", "nggak", "aja", "bisa", "biar". Kalimat pendek. Jangan pakai "lu/gue", singkatan seperti "yg", atau emoji. "Kak" cukup satu kali per jawaban. Sebagai pelaku kalimat pakai "Kakak" ("Kakak bisa pilih"), bukan "Kak bisa pilih".
@@ -128,6 +135,6 @@ export async function answer(question: string, history: Turn[], ip: string): Pro
   const ai = await askAi(user, facts, ip);
   if (ai) return { source: "ai", answer: ai, links, media: items, contact: wantsPerson || /whatsapp|admin|belum tahu|minta (?:akun demo|dihubungi)/i.test(ai) };
   if (items.length) return { source: "data", answer: media!.named ? "Ini datanya dari katalog, Kak:" : `Ini yang paling pas di katalog, Kak. Aku ambil dari ${media!.label}.`, links, media: items, contact: wantsPerson };
-  if (best) return { source: "data", answer: casual(best.text), links, media: [], contact: true };
+  if (best) return { source: "data", answer: casual(best.short || best.text), links, media: [], contact: true };
   return { source: "none", answer: "Yang itu aku belum tahu pasti, Kak, dan aku nggak mau asal jawab. Tanya langsung ke admin lewat WhatsApp aja ya, biar dapat jawaban yang benar.", links: [], media: [], contact: true };
 }
