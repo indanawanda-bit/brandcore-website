@@ -11,10 +11,10 @@ const CASES: { status: string; tone: "wait" | "brand" | "bad"; title: string; te
   { status: "Perlu revisi", tone: "wait", title: "Redaksi meminta perubahan", text: "Biasanya soal judul, data yang kurang, atau kalimat yang terlalu promosi.", next: "Baca catatannya di pesanan, lalu kirim perbaikannya. Tim kami membantu bila perlu." },
   { status: "Ditolak media", tone: "bad", title: "Media tidak bisa memuatnya", text: "Redaksi berhak menolak materi yang tidak sesuai dengan aturan medianya.", next: "Anda yang menentukan: pindah ke media lain, atau dana untuk media itu dikembalikan 100%." }
 ];
-/** Kebijakan dari pemilik (26 Des 2026). Ganti media belum ada tombolnya di CorePR, jadi dikerjakan tim. Dana dan sisa selisih ditransfer ke rekening klien. */
+/** Kebijakan dari pemilik (26 Des 2026). Klien memilih sendiri di Pesanan Saya (CorePR PR #220). Dana dan sisa selisih ditransfer ke rekening klien. */
 const SWAP: [string, string][] = [
   ["Harganya sama", "Langsung kami proses, tanpa biaya tambahan."],
-  ["Lebih mahal", "Anda cukup menambah selisihnya."],
+  ["Lebih mahal", "Anda cukup membayar selisihnya."],
   ["Lebih murah", "Sisanya kami transfer ke rekening Anda."]
 ];
 const AVOID: [string, string][] = [
@@ -40,12 +40,12 @@ export default function Page() {
     </Block></div>
     <Block tint id="pilihan-title" title="Gagal tayang? Anda punya dua pilihan" lead="Berlaku untuk setiap media di pesanan Anda yang akhirnya tidak memuat berita.">
       <div className="kn-choices" data-reveal>
-        <section><h3>Pindah ke media lain</h3><p>Pilih sendiri penggantinya dari Katalog Media, atau minta saran kami. Tim BrandCore yang mengurus perpindahannya.</p>
+        <section><h3>Pindah ke media lain</h3><p>Buka Pesanan Saya di CorePR, tekan Ganti media di media yang gagal tayang, lalu pilih penggantinya.</p>
           <dl>{SWAP.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl></section>
-        <section><h3>Dana kembali 100%</h3><p>Seluruh yang Anda bayar untuk media itu kami transfer ke rekening Anda, tanpa potongan.</p>
-          <p>Saat menyampaikan pilihan, sertakan nama bank, nomor rekening, dan nama pemiliknya. Tim kami mengabari Anda setelah dananya ditransfer.</p></section>
+        <section><h3>Dana kembali 100%</h3><p>Tekan Refund ke rekening di Pesanan Saya. Seluruh yang Anda bayar untuk media itu kami transfer ke rekening Anda, tanpa potongan.</p>
+          <p>Isi nama bank, nomor rekening, dan nama pemiliknya di sana. Statusnya bisa dipantau di pesanan yang sama.</p></section>
       </div>
-      <p className="kn-next"><a className="btn btn-primary" href={waLink("Halo BrandCore, berita saya gagal tayang.\n\nNomor pesanan:\nMedia:\nPilihan saya (pindah media / dana kembali):\n\nRekening untuk dana kembali\nBank:\nNomor rekening:\nAtas nama:")} target="_blank" rel="noopener noreferrer"><WhatsApp /> Sampaikan pilihan Anda</a></p>
+      <p className="kn-next"><a className="btn btn-primary" href={waLink("Halo BrandCore, berita saya gagal tayang dan saya butuh saran media pengganti.\n\nNomor pesanan:\nMedia:")} target="_blank" rel="noopener noreferrer"><WhatsApp /> Minta saran media pengganti</a></p>
     </Block>
     <Block id="garansi-title" title="Mana yang bergaransi tayang?" lead="Sebagian besar Advertorial di katalog kami bergaransi tayang. Press Release tidak, karena redaksi menilai isinya sebagai berita. Keterangannya tertulis di Detail setiap media sebelum Anda membayar.">
       <p><Link className="btn btn-secondary" href="/katalog-media">Cek di Katalog Media</Link></p>
