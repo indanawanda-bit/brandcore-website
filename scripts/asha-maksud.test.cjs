@@ -28,7 +28,7 @@ test("percakapan di screenshot", () => {
   }
 });
 test("kumparan ikut disebut saat minta media nasional", () => assert.match(mediaReply(findMedia(catalog, "media nasional")), /kumparan\.com/));
-for (const q of ["media nasional", "ada media nasional apa aja?", "mau tayang di media nasional", "media skala nasional", "bukan media daerah ya, yang nasional", "jangan media lokal", "berita nasional", "national media please", "media nasional kayak kompas, kumparan dll"])
+for (const q of ["media nasional", "ada media nasional apa aja?", "mau tayang di media nasional", "media skala nasional", "bukan media daerah ya, yang nasional", "jangan media lokal", "bukan, media nasional", "nggak, yang nasional", "berita nasional", "national media please", "media nasional kayak kompas, kumparan dll"])
   test(`nasional: ${q}`, () => national(findMedia(catalog, q)));
 test("contoh yang disebut tampil paling depan", () => assert.deepEqual(names(findMedia(catalog, "media nasional kayak kompas, kumparan dll")).slice(0, 2), ["kompas.com", "kumparan.com"]));
 for (const q of ["media daerah", "media lokal", "bukan media nasional, yang daerah aja", "media kabar daerah"])
@@ -51,8 +51,9 @@ test("percakapan berlanjut", () => {
   assert.ok(bingung.unclear && !bingung.items.length); assert.match(mediaReply(bingung), /\?$/);
 });
 test("maksud yang ditegaskan lagi dijawab dengan pilihan baru", () => { const [a, b] = talk("media nasional", "bukan begitu, media nasional loh"); assert.ok(!b.unclear && b.items.length && b.items.every(isNational) && !names(b).some(n => names(a).includes(n))); });
+test("koreksi skala melepas urutan murah", () => { const [, , c] = talk("media nasional bukan daerah", "yang lebih murah ada?", "bukan begitu, media nasional loh"); national(c); });
 test("yang kedua menunjuk kartu", () => { const [a, b] = talk("media nasional", "yang kedua berapa?"); assert.deepEqual(names(b), [names(a)[1]]); });
 test("minta pilihan lain tidak mengulang kartu", () => { const [a, b] = talk("media nasional", "ada lagi?"); assert.ok(b.items.length && !names(b).some(n => names(a).includes(n))); });
 for (const q of ["apa itu media nasional", "Apa bedanya paket CorePR?", "paket termurah", "Berapa lama sampai berita tayang?", "cara bayarnya gimana", "apakah berita pasti tayang"]) test(`bukan pencarian media: ${q}`, () => assert.equal(findMedia(catalog, q), null));
 test("koreksi ke topik lain bukan pencarian media", () => assert.equal(talk("media nasional", "bukan itu, aku mau tanya cara bayar")[1], null));
-test("kartu mengikuti media yang disebut AI", () => { const r = findMedia(catalog, "media nasional"); assert.equal(cardsFor(r, "Aku pilih tempo.co karena pas.")[0].name, "tempo.co"); });
+test("kartu mengikuti media yang disebut AI", () => { const r = findMedia(catalog, "media nasional"); assert.equal(cardsFor(r, "Aku pilih tempo.co karena pas.")[0].name, "tempo.co"); const many = cardsFor(r, "Pilih detik.com atau viva.co.id. Ada juga kompas.com, liputan6.com, tribunnews.com, cnnindonesia.com, dan sindonews.com."); assert.deepEqual(many.slice(0, 2).map(m => m.name), ["detik.com", "viva.co.id"]); });

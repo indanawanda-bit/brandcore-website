@@ -163,7 +163,8 @@ function near(ref: MediaRow, f: Filter, cheaper: boolean): Filter {
 }
 
 function read(index: Index, text: string): Read {
-  const low = plainText(text), t = low.trim().split(" ");
+  // Tanda baca tetap jadi pemisah: "bukan, media nasional" itu koreksi, bukan menolak media nasional.
+  const low = plainText(text), t = text.replace(/[,;:!?()\n]|\.(?=\s|$)/g, " | ").toLowerCase().match(/[a-z0-9]+|\|/g) || [], size = t.filter(w => w !== "|").length;
   const f: Filter = {};
   let { named, rejected } = namesIn(index, text);
   const at = (re: RegExp) => t.map((w, i) => re.test(w) ? i : -1).filter(i => i >= 0);
@@ -209,9 +210,9 @@ function read(index: Index, text: string): Read {
   const kind: Kind | undefined = homeless ? "homeless" : tv && (!named.length || / (liputan|stasiun|siaran) /.test(low)) ? "tv" : yes(/^online$/) || no(/^(tv|televisi|homeless|instagram|ig)$/) ? "online" : undefined;
   for (const k of Object.keys(f) as (keyof Filter)[]) if (f[k] === undefined) delete f[k];
   return {
-    kind, filter: f, named, rejected, explain, cheaper, pins, correction: CORRECT.test(text), more: MORE.test(text), subject: SUBJECT.test(text) || t.length <= 3 && !!(f.scope || f.dp),
+    kind, filter: f, named, rejected, explain, cheaper, pins, correction: CORRECT.test(text), more: MORE.test(text), subject: SUBJECT.test(text) || size <= 3 && !!(f.scope || f.dp),
     other: OTHER.test(text) && !/\b(media|portal|koran)\b/i.test(text),
-    list: !!(f.scope || f.regions || f.tier || f.budget || f.below || f.sort || f.dp || rejected.length), short: t.filter(w => !STOP.has(w)).length <= 5, start: START.test(text),
+    list: !!(f.scope || f.regions || f.tier || f.budget || f.below || f.sort || f.dp || rejected.length), short: t.filter(w => w !== "|" && !STOP.has(w)).length <= 5, start: START.test(text),
   };
 }
 
@@ -236,6 +237,8 @@ function step(prev: State | null, r: Read): State | null {
   if (prev && follows && !r.pins.length) {
     const own = r.list || r.more || !!r.kind;
     if (!own && prev.named.length && (r.filter.service || r.short)) return { ...prev, filter: merge(prev.filter, r.filter) };
+    // "Bukan begitu, media nasional loh": urutan murah dari pencarian lama tidak ikut terbawa.
+    if (r.correction && (r.filter.scope || r.filter.regions) && !r.filter.sort) prev = { ...prev, filter: { ...prev.filter, sort: undefined } };
     if (own || r.filter.service || r.correction) return { kind: r.kind || prev.kind, filter: merge(prev.filter, r.filter), named: own ? [] : prev.named, rejected: [...prev.rejected, ...r.rejected] };
     return null;
   }
@@ -279,13 +282,14 @@ export function findMedia<M extends MediaRow>(catalog: M[], question: string, hi
   const rejected = new Set(next.rejected);
   const all = catalog.filter(m => cost(m) != null && !rejected.has(m) && (!f.scope || isNational(m) === (f.scope === "nasional")) && (!f.regions || !!m.region && f.regions.includes(m.region))
     && (!f.tier || m.tier === `Tier ${f.tier}`) && (!f.budget || cost(m)! <= f.budget) && (!f.below || cost(m)! < f.below.price) && (!f.dp || (f.dp === "any" ? !!m.dp : m.dp === f.dp)));
-  // Skala atau wilayahnya disebut lagi dengan jelas: maksudnya sudah tepat, jadi tunjukkan pilihan lain, bukan kartu yang sama.
-  const fits = all.filter(m => shown.has(squash(m.name))).length >= shown.size && shown.size > 0;
-  const stated = correction && fits && !!(now.filter.scope || now.filter.regions);
-  const seen = new Set(now.more || stated ? history.flatMap(t => t.media || []).map(squash) : []);
-  const found = seen.size ? all.filter(m => !seen.has(squash(m.name))) : all;
   const byTraffic = (a: MediaRow, b: MediaRow) => (b.traffic || 0) - (a.traffic || 0);
-  found.sort(f.sort === "murah" ? (a, b) => cost(a)! - cost(b)! || byTraffic(a, b) : byTraffic);
+  const order = f.sort === "murah" ? (a: MediaRow, b: MediaRow) => cost(a)! - cost(b)! || byTraffic(a, b) : byTraffic;
+  // Skala atau wilayahnya disebut lagi dan pilihan teratasnya sudah tampil: tunjukkan pilihan lain, bukan kartu yang sama.
+  const past = new Set(history.flatMap(t => t.media || []).map(squash)), first = [...all].sort(order).slice(0, LIMIT - 1);
+  const stated = correction && !!(now.filter.scope || now.filter.regions) && (state?.filter.sort === "murah") === (f.sort === "murah") && first.every(m => past.has(squash(m.name)));
+  const seen = now.more || stated ? past : new Set<string>();
+  const found = seen.size ? all.filter(m => !seen.has(squash(m.name))) : all;
+  found.sort(order);
   // Media yang disebut sebagai contoh ("kayak Kompas, Kumparan") tampil paling depan.
   const pins = (next.pins || []).filter(m => found.includes(m as M) && (stem(m.domain) === "" || !next.pins!.some(x => x !== m && stem(x.domain) === stem(m.domain) && byTraffic(x, m) < 0))) as M[];
   if (pins.length) found.sort((a, b) => Number(pins.includes(b)) - Number(pins.includes(a)));
@@ -362,7 +366,9 @@ export function mediaReply(r: MediaResult, english = false): string {
 export function cardsFor<M extends MediaRow>(r: MediaResult<M> | null, answer: string): M[] {
   if (!r || r.unclear) return [];
   const low = plainText(answer), said = (m: MediaRow) => low.includes(plainText(m.domain)) || low.includes(plainText(m.name));
-  const picked = [...r.more, ...r.others].filter(said);
+  // Yang paling dulu disebut tampil paling atas.
+  const at = (m: MediaRow) => Math.min(...[m.domain, m.name].map(x => low.indexOf(plainText(x))).filter(i => i >= 0));
+  const picked = [...r.more, ...r.others].filter(said).sort((a, b) => at(a) - at(b));
   return picked.length ? [...picked, ...r.items.filter(m => !picked.includes(m))].slice(0, LIMIT) : r.items;
 }
 
