@@ -25,8 +25,11 @@ export async function POST(request: Request) {
   const clean = (v: unknown, n: number) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "";
   const question = clean(body?.question, 400);
   if (question.length < 2) return json({ error: "Tulis dulu pertanyaannya ya, Kak." }, 400);
-  const history: Turn[] = (Array.isArray(body?.history) ? body.history : []).slice(-4)
-    .map((t: { role?: unknown; text?: unknown }) => ({ role: t?.role === "assistant" ? "assistant" as const : "user" as const, text: clean(t?.text, 350) })).filter((t: Turn) => t.text);
+  const history: Turn[] = (Array.isArray(body?.history) ? body.history : []).slice(-6)
+    .map((t: { role?: unknown; text?: unknown; media?: unknown }) => ({
+      role: t?.role === "assistant" ? "assistant" as const : "user" as const, text: clean(t?.text, 450),
+      media: Array.isArray(t?.media) ? t.media.slice(0, 5).map(x => clean(x, 60)).filter(Boolean) : undefined
+    })).filter((t: Turn) => t.text);
   try {
     return json(await answer(question, history, ip));
   } catch (e) {
