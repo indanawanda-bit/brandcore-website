@@ -39,7 +39,7 @@ export const SEO: Record<string, PageSeo> = {
       { q: "Saya belum punya naskah, apakah bisa dibantu menulis?", a: "Bisa. Kirim poin-poin informasi, data, dan kutipan narasumber. Tim BrandCore menyusun naskah berita dan mengirim draf untuk Anda setujui sebelum didistribusikan." },
       { q: "Berapa harga jasa press release?", a: "Harga bergantung pada jumlah dan jenis media, serta apakah perlu penulisan naskah. Untuk promo saat ini, publikasi di 100+ media mulai Rp2.000.000. Rincian selalu dikirim sebelum Anda menyetujui pesanan." },
       { q: "Apakah press release pasti tayang di semua media?", a: "Tayang di media yang termasuk paket distribusi dikonfirmasi sebelum pesanan berjalan. Untuk liputan redaksional (earned media), keputusan tetap di tangan redaksi, sehingga tidak bisa dijamin." },
-      { q: "Berapa lama sampai berita terbit?", a: "Umumnya 1 sampai 3 hari kerja setelah naskah dan daftar media disetujui. Waktu pastinya mengikuti jadwal masing-masing media." }
+      { q: "Berapa lama sampai berita terbit?", a: "Press Release umumnya sekitar 5 hari kerja, Advertorial 1 sampai 2 hari kerja, setelah naskah dan daftar media disetujui. Waktu pastinya mengikuti jadwal masing-masing media." }
     ]
   },
   "jasa-distribusi-media": {
@@ -162,7 +162,7 @@ export const SEO: Record<string, PageSeo> = {
     title: "Tentang BrandCore, Agency PR Indonesia",
     description: "Kenali BrandCore Indonesia: agency PR dan digital yang memadukan strategi komunikasi, media relations, data, dan teknologi CorePR.",
     keyword: "agency PR Indonesia",
-    name: "Tentang Kami"
+    name: "Siapa BrandCore"
   },
   portfolio: {
     title: "Portfolio & Klien BrandCore",
@@ -181,6 +181,30 @@ export const SEO: Record<string, PageSeo> = {
     description: "Hubungi BrandCore lewat WhatsApp atau email untuk konsultasi gratis kebutuhan press release, distribusi media, SEO, dan strategi PR.",
     keyword: "kontak agency PR",
     name: "Kontak"
+  },
+  "perjalanan-rilis": {
+    title: "Perjalanan Satu Rilis: dari Bahan sampai Jadi Berita",
+    description: "Tahap penerbitan rilis di BrandCore: bagian Anda, bagian tim kami, dan status yang terlihat di CorePR sampai berita tayang.",
+    keyword: "proses press release",
+    name: "Perjalanan Satu Rilis"
+  },
+  "press-release-atau-advertorial": {
+    title: "Press Release atau Advertorial? Beda dan Cara Memilih",
+    description: "Beda Press Release dan Advertorial: gaya tulisan, panjang naskah, link, waktu tayang, garansi, dan harga. Cocokkan dengan kebutuhan Anda.",
+    keyword: "beda press release dan advertorial",
+    name: "Press Release atau Advertorial"
+  },
+  "kalau-berita-tidak-tayang": {
+    title: "Kalau Berita Tidak Tayang: Revisi, Penolakan, dan Dana",
+    description: "Yang terjadi kalau rilis belum tayang, perlu revisi, atau ditolak media, termasuk pengembalian dananya di CorePR.",
+    keyword: "press release ditolak media",
+    name: "Kalau Berita Tidak Tayang"
+  },
+  "untuk-pemilik-media": {
+    title: "Untuk Pemilik Media: Tampil di Katalog BrandCore",
+    description: "Ajukan media online Anda ke katalog BrandCore dan CorePR. Lihat data yang ditampilkan ke klien dan yang perlu dikirim.",
+    keyword: "daftarkan media online",
+    name: "Untuk Pemilik Media"
   },
   karier: {
     title: "Karier di BrandCore: Lowongan Admin Sales",

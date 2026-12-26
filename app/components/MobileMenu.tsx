@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
+import { ABOUT_LINKS, SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
 
 export default function MobileMenu(){
  const [open,setOpen]=useState(false);
@@ -22,7 +22,9 @@ export default function MobileMenu(){
     <Link href="/products/corepr" onClick={close}>CorePR</Link>
     <Link href="/portfolio" onClick={close}>Portfolio</Link>
     <Link href="/insights" onClick={close}>Insights</Link>
-    <Link href="/about" onClick={close}>Tentang Kami</Link>
+    <details><summary>Kenali Kami</summary><div className="mobile-submenu">
+     {ABOUT_LINKS.map(s=><Link key={s.href} href={s.href} onClick={close}>{s.label}</Link>)}
+    </div></details>
     <div className="mobile-menu-actions">
      <Link className="btn btn-primary" href="/contact" onClick={close}>Hubungi Kami</Link>
      <a className="btn btn-secondary" href="https://apps.brandcore.id/login">Masuk CorePR</a>

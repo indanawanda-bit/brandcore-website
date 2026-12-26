@@ -1,6 +1,6 @@
 import Write from "../components/Write";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp } from "../components/Icons";
+import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp, X } from "../components/Icons";
 import AppDemo from "../components/demo/AppDemo";
 import { CoverageSection, TeamSection } from "../components/ProofSections";
 import type { ScriptName } from "../components/demo/scripts";
@@ -82,7 +82,7 @@ const H1: Record<string,string> = {
  "services/digital-campaign":"Jasa Kampanye Digital yang Terukur",
  "services/reputation-management":"Jasa Manajemen Reputasi & Penanganan Isu",
  "services/digital-intelligence":"Dashboard Data & Otomasi Laporan Komunikasi",
- "about":"Tentang BrandCore, agency PR Indonesia yang bekerja dari inti persoalan."
+ "about":"Agency PR yang juga membuat aplikasinya sendiri"
 };
 for (const [k,v] of Object.entries(H1)) if (pages[k]) pages[k].title = v;
 
@@ -133,7 +133,7 @@ function DocSection({ title, visit, children }: { title: string; visit?: Visit; 
 function SectionBlock({ s, visit }: { s: PageContent["sections"][number]; visit?: Visit }) {
  return <DocSection title={s.heading} visit={visit}>
   <p>{s.body}</p>
-  {s.items && <ul className="checklist">{s.items.map(x => <li key={x}><Check size={18} aria-hidden="true" />{x}</li>)}</ul>}
+  {s.items && <ul className="checklist">{s.items.map(x => <li key={x}>{s.deny ? <X size={18} aria-hidden="true" /> : <Check size={18} aria-hidden="true" />}{x}</li>)}</ul>}
   {s.steps && <ol className="steps">{s.steps.map(x => <li key={x}>{x}</li>)}</ol>}
  </DocSection>;
 }
@@ -172,13 +172,11 @@ function DistributionNetwork() {
  </div></section>;
 }
 
-const ABOUT_STEPS = [["Memahami", "Mendengarkan kebutuhan, memahami audiens, isu, dan konteks organisasi."], ["Merumuskan", "Menetapkan tujuan, pesan utama, prioritas, serta indikator evaluasi."], ["Menjalankan", "Menjalankan strategi melalui kanal, aktivitas, dan koordinasi yang disepakati."], ["Mengevaluasi", "Meninjau hasil, pembelajaran, dan rekomendasi langkah berikutnya."]];
-const ABOUT_EXPECT = [["Ruang lingkup transparan", "Deliverables, jadwal, kanal, biaya, dan tanggung jawab dibahas sebelum pekerjaan berjalan."], ["Rekomendasi kontekstual", "Strategi disusun dengan mempertimbangkan tujuan, audiens, kondisi, dan prioritas organisasi."], ["Informasi dapat ditelusuri", "Temuan dan laporan mengacu pada data, sumber, serta aktivitas yang relevan dengan proyek."], ["Ekspektasi realistis", "Kami menjelaskan faktor yang dapat dikendalikan dan hal yang bergantung pada pihak ketiga."]];
+const ABOUT_EXPECT = [["Jelas sejak awal", "Hasil kerja, jadwal, biaya, dan pembagian tugas dibahas sebelum pekerjaan berjalan."], ["Saran sesuai keadaan Anda", "Rekomendasi disusun dari tujuan, pembaca yang dituju, dan anggaran Anda."], ["Laporan yang bisa dicek", "Setiap berita yang tayang tercatat dengan tautan dan tanggalnya."], ["Jujur soal batasnya", "Kami memberi tahu mana yang bisa kami atur dan mana yang menjadi keputusan redaksi."]];
 function AboutExtra() {
  return <>
-  <section className="doc-section" data-reveal><h2><Write text="Reputasi tumbuh dari konsistensi, bukan satu publikasi." /></h2><div className="doc-body"><p>Kepercayaan terbentuk ketika organisasi memahami apa yang perlu disampaikan, menyampaikannya dengan cara yang tepat, dan menjaga konsistensi antara pesan dengan tindakan.</p><p>Peran kami adalah membantu proses itu menjadi lebih terarah, dengan strategi, koordinasi, dan evaluasi yang jelas.</p></div></section>
-  <section className="doc-section" data-reveal><h2><Write text="Cara kami bekerja" /></h2><div className="doc-body"><p>Kami menjaga proses tetap transparan dari pembahasan awal hingga evaluasi.</p><ol className="steps">{ABOUT_STEPS.map(([t, d]) => <li key={t}><span><b>{t}.</b> {d}</span></li>)}</ol></div></section>
-  <DocSection title="Yang bisa Anda harapkan" visit={{ side: "left", face: <DeliveryFace /> }}><ul className="mini-cards">{ABOUT_EXPECT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></DocSection>
+  <section className="doc-section" data-reveal><h2><Write text="Yang bisa Anda harapkan" /></h2><div className="doc-body"><ul className="mini-cards">{ABOUT_EXPECT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
+  <section className="doc-section" data-reveal><h2><Write text="Nama resmi dan kontak" /></h2><div className="doc-body"><dl className="kn-id"><div><dt>Badan usaha</dt><dd>PT Brand Core Indonesia</dd></div><div><dt>Produk</dt><dd><Link className="textlink" href="/products/corepr">CorePR</Link></dd></div><div><dt>WhatsApp</dt><dd>+62 812-8689-7880</dd></div><div><dt>Email</dt><dd>info@brandcore.id</dd></div></dl></div></section>
  </>;
 }
 
