@@ -130,17 +130,18 @@ function searchMedia(catalog: CatalogMedia[], text: string, latest = text): Medi
   const budget = money ? amount(money) : null;
   const cheap = /\b(murah|termurah|hemat|terjangkau|cheap\w*)\b/i.test(text);
   const top = /\b(traffic|trafik|terbesar|besar|populer|terkenal|ternama|top|nasional|rekomendasi|saran\w*|cocok|bagus)\b/i.test(text);
-  if (!tier && !region && !budget && !cheap && !top) return null;
+  const press = /\bdewan ?pers\b/i.test(text);
+  if (!tier && !region && !budget && !cheap && !top && !press) return null;
   const adv = /\badvertorial\b/i.test(text), umkm = /\bumkm\b/i.test(text);
   const cost = (m: CatalogMedia) => umkm ? m.umkm : adv ? m.adv : m.pr;
-  const found = catalog.filter(m => cost(m) != null && (!tier || m.tier === `Tier ${tier}`) && (!region || m.region === region) && (!budget || cost(m)! <= budget));
+  const found = catalog.filter(m => cost(m) != null && (!tier || m.tier === `Tier ${tier}`) && (!region || m.region === region) && (!budget || cost(m)! <= budget) && (!press || !!m.dp));
   if (cheap) found.sort((a, b) => cost(a)! - cost(b)! || (b.traffic || 0) - (a.traffic || 0));
   const service = umkm ? "Advertorial UMKM" : adv ? "Advertorial" : "Press Release";
-  const label = `media dengan harga ${service}${tier ? `, Tier ${tier}` : ""}${region ? `, wilayah ${region}` : ""}${budget ? `, maksimal ${rupiah(budget)} per media` : ""}, diurutkan dari ${cheap ? "harga termurah" : "Traffic terbesar"}`;
+  const label = `media dengan harga ${service}${tier ? `, Tier ${tier}` : ""}${region ? `, wilayah ${region}` : ""}${budget ? `, maksimal ${rupiah(budget)} per media` : ""}${press ? ", terverifikasi Dewan Pers" : ""}, diurutkan dari ${cheap ? "harga termurah" : "Traffic terbesar"}`;
   return { items: found.slice(0, 4), label: `${found.length} ${label}`, budget, named: false };
 }
 
-const mediaLine = (m: CatalogMedia) => `- ${m.name} (${m.domain}), ${m.tier}, ${place(m)}: Press Release ${m.pr != null ? rupiah(m.pr) : "belum tersedia"}; Advertorial ${m.adv != null ? rupiah(m.adv) : "belum tersedia"}${m.advWas != null ? ` (harga normal ${rupiah(m.advWas)})` : ""}${m.umkm != null ? `; Advertorial UMKM ${rupiah(m.umkm)}` : ""}${m.traffic != null ? `; Traffic ${m.traffic.toLocaleString("id-ID")} per bulan` : ""}${m.da != null ? `; DA ${m.da}` : ""}${m.dr != null ? `; DR ${m.dr}` : ""}`;
+const mediaLine = (m: CatalogMedia) => `- ${m.name} (${m.domain}), ${m.tier}, ${place(m)}: Press Release ${m.pr != null ? rupiah(m.pr) : "belum tersedia"}; Advertorial ${m.adv != null ? rupiah(m.adv) : "belum tersedia"}${m.advWas != null ? ` (harga normal ${rupiah(m.advWas)})` : ""}${m.umkm != null ? `; Advertorial UMKM ${rupiah(m.umkm)}` : ""}${m.traffic != null ? `; Traffic ${m.traffic.toLocaleString("id-ID")} per bulan` : ""}${m.da != null ? `; DA ${m.da}` : ""}${m.dr != null ? `; DR ${m.dr}` : ""}${m.dp ? `; terverifikasi Dewan Pers (${m.dp})` : ""}`;
 
 function catalogDoc(catalog: CatalogMedia[]): Doc {
   const range = (v: number[]) => v.length ? `${rupiah(Math.min(...v))} sampai ${rupiah(Math.max(...v))}` : "belum tersedia";
@@ -149,7 +150,7 @@ function catalogDoc(catalog: CatalogMedia[]): Doc {
     title: "Ringkasan Katalog Media", keys: "katalog media harga release advertorial jumlah daftar tier berapa", link: LINK.katalog,
     text: `Katalog Media menampilkan ${catalog.length.toLocaleString("id-ID")} media online yang bisa langsung dipesan. Jaringan distribusi BrandCore 5.000+ media; yang belum ada di katalog bisa ditanyakan ke tim.\nHarga Press Release per media: ${range(list(m => m.pr))}. Harga Advertorial per media: ${range(list(m => m.adv))}.\n`
       + ["Tier 1", "Tier 2", "Tier 3", "Tier 4"].map(t => `${t}: ${catalog.filter(m => m.tier === t).length.toLocaleString("id-ID")} media, Press Release ${range(list(m => m.pr, t))}`).join("\n")
-      + "\nTier 1 adalah kelompok media paling besar. Pesan lewat tombol Beli di Katalog Media, lalu lanjut di CorePR."
+      + "\nTier 1 adalah kelompok media paling besar. Pesan lewat tombol Beli di Katalog Media, lalu lanjut di CorePR.\nTanda centang hijau di nama media berarti medianya tercatat di daftar resmi Dewan Pers. Media tanpa tanda artinya belum ketemu yang cocok di daftar itu."
   };
 }
 
