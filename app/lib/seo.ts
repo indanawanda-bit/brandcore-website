@@ -196,7 +196,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "kalau-berita-tidak-tayang": {
     title: "Kalau Berita Tidak Tayang: Revisi, Penolakan, dan Dana",
-    description: "Yang terjadi kalau rilis belum tayang, perlu revisi, atau ditolak media, termasuk pengembalian dananya di CorePR.",
+    description: "Berita gagal tayang? Pilih pindah ke media lain atau dana kembali 100% sebagai Kredit Layanan. Lihat juga yang terjadi saat rilis perlu revisi.",
     keyword: "press release ditolak media",
     name: "Kalau Berita Tidak Tayang"
   },

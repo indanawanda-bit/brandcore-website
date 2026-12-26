@@ -1714,3 +1714,12 @@ html.fp-lock,html.fp-lock body{height:100%;overflow:hidden;overscroll-behavior:n
 .kn-id div{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
 .kn-id dt{color:var(--ink-3)}
 .kn-id dd{margin:0;color:var(--ink);font-weight:500}
+.kn-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.kn-choices section{padding:clamp(24px,3vw,36px);border:1px solid var(--line);border-radius:18px;background:#fff}
+.kn-choices h3{font-size:24px}
+.kn-choices p{margin-top:12px;color:var(--ink-2)}
+.kn-choices dl{margin:20px 0 0}
+.kn-choices dl div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.kn-choices dt{font-weight:600}
+.kn-choices dd{margin:0;color:var(--ink-2)}
+@media (max-width:700px){.kn-choices{grid-template-columns:minmax(0,1fr)}.kn-choices dl div{grid-template-columns:110px 1fr}}
