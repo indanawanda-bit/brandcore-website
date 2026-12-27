@@ -46,7 +46,7 @@ export const SEO: Record<string, PageSeo> = {
       { q: "Apa saja yang termasuk dalam jasa press release BrandCore?", a: "Penulisan atau review naskah, penyuntingan judul dan kutipan, rekomendasi media sesuai topik, koordinasi penerbitan ke media yang disepakati, serta rekap tautan artikel yang sudah tayang." },
       { q: "Saya belum punya naskah, apakah bisa dibantu menulis?", a: "Bisa. Kirim poin-poin informasi, data, dan kutipan narasumber. Tim BrandCore menyusun naskah berita dan mengirim draf untuk Anda setujui sebelum didistribusikan." },
       { q: "Berapa harga jasa press release?", a: "Harga bergantung pada jumlah dan jenis media, serta apakah perlu penulisan naskah. Untuk promo saat ini, publikasi di 100+ media mulai Rp2.000.000. Rincian selalu dikirim sebelum Anda menyetujui pesanan." },
-      { q: "Apakah press release pasti tayang di semua media?", a: "Tayang di media yang termasuk paket distribusi dikonfirmasi sebelum pesanan berjalan. Untuk liputan redaksional (earned media), keputusan tetap di tangan redaksi, sehingga tidak bisa dijamin." },
+      { q: "Apakah press release pasti tayang di semua media?", a: "Tayang di media yang termasuk paket distribusi dikonfirmasi sebelum pesanan berjalan. Untuk liputan redaksional (earned media), keputusan tetap di tangan redaksi, sehingga tidak bisa dijamin. Sebagai gambaran, peluang tayang Press Release sekitar 50%, Advertorial sekitar 95%." },
       { q: "Berapa lama sampai berita terbit?", a: "Press Release umumnya sekitar 5 hari kerja, Advertorial 1 sampai 2 hari kerja, setelah naskah dan daftar media disetujui. Waktu pastinya mengikuti jadwal masing-masing media." }
     ]
   },
@@ -198,7 +198,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "press-release-atau-advertorial": {
     title: "Press Release atau Advertorial? Ini Bedanya",
-    description: "Beda Press Release dan Advertorial: gaya tulisan, panjang naskah, link, waktu tayang, garansi, dan harga. Cocokkan dengan kebutuhan Anda.",
+    description: "Beda Press Release dan Advertorial: gaya tulisan, panjang naskah, link, waktu tayang, peluang tayang, dan harga. Cocokkan dengan kebutuhan Anda.",
     keyword: "beda press release dan advertorial",
     name: "Press Release atau Advertorial"
   },
