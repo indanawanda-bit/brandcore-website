@@ -5,8 +5,10 @@
  */
 export type Plan = {
   name: string; for: string; price: string; per: string; featured?: boolean;
-  /** Ringkasan untuk kartu di beranda. false = tidak termasuk. */
-  items: [string, boolean][];
+  /** Kapasitas ringkas untuk kartu di beranda. */
+  short: string[];
+  /** Fitur utama yang belum ada, untuk kartu di beranda. */
+  without?: string;
   /** Angka kapasitas di kartu lengkap. */
   quota: [string, string][];
   /** Judul daftar fitur, misalnya "Semua isi Starter, ditambah:". */
@@ -18,7 +20,7 @@ export type Plan = {
 
 export const PLANS: Plan[] = [
   { name: "Starter", for: "Untuk tim kecil yang mulai merapikan kerja PR", price: "Rp899.000", per: "/bulan",
-    items: [["3 klien, 3 pengguna", true], ["5.000 link berita per tahun", true], ["Siaran Pers dan laporan PDF", true], ["14 alat Perangkat SEO", true], ["Tanpa Reputasi", false]],
+    short: ["3 klien, 3 pengguna", "5.000 link berita per tahun"], without: "Tanpa Reputasi",
     quota: [["3", "klien atau project"], ["3", "pengguna"], ["5.000", "link berita per tahun"]],
     lead: "Yang Anda dapatkan:",
     features: [
@@ -32,7 +34,7 @@ export const PLANS: Plan[] = [
     ],
     missing: "Reputasi, Kompetitor, Performa Website, menu keuangan, dan laporan ESG" },
   { name: "Business", for: "Untuk agensi dan tim PR yang memantau reputasi brand", price: "Rp1.390.000", per: "/bulan",
-    items: [["10 klien, 10 pengguna", true], ["25.000 link berita per tahun", true], ["Reputasi: 20 kata kunci", true], ["Performa Website, ESG lengkap", true], ["Tanpa Kompetitor", false]],
+    short: ["10 klien, 10 pengguna", "25.000 link berita per tahun", "20 kata kunci Reputasi"], without: "Tanpa Kompetitor",
     quota: [["10", "klien atau project"], ["10", "pengguna"], ["25.000", "link berita per tahun"], ["20", "kata kunci Reputasi"]],
     lead: "Semua fitur Starter, ditambah:",
     features: [
@@ -40,12 +42,12 @@ export const PLANS: Plan[] = [
       ["Sentimen dan laporan Reputasi", "Berita positif, netral, atau negatif, lalu unduh PDF-nya."],
       ["Performa Website", "Hubungkan Google Search Console untuk 10 website. Lihat pencarian brand sebelum dan sesudah berita tayang."],
       ["ESG lengkap", "Aturan yang terkait, hal yang belum terpenuhi, dan laporan PDF."],
-      ["Quotation, Invoice, Laporan Keuangan", "Penawaran, tagihan, dan piutang klien. Untuk akun agensi."],
+      ["Quotation dan Invoice", "Penawaran dan tagihan ke klien, lengkap dengan Laporan Keuangan. Untuk akun agensi."],
       ["Cek SEO lebih banyak", "Cek halaman 25 kali per hari."]
     ],
     missing: "Kompetitor" },
   { name: "Professional", for: "Semua fitur terbuka, termasuk Kompetitor", price: "Rp2.499.000", per: "/bulan", featured: true,
-    items: [["30 klien, 30 pengguna", true], ["100.000 link berita per tahun", true], ["Reputasi: 60 kata kunci", true], ["Kompetitor di Reputasi", true], ["Performa Website, ESG lengkap", true]],
+    short: ["30 klien, 30 pengguna", "100.000 link berita per tahun", "60 kata kunci Reputasi"],
     quota: [["30", "klien atau project"], ["30", "pengguna"], ["100.000", "link berita per tahun"], ["60", "kata kunci Reputasi"]],
     lead: "Semua fitur Business, ditambah:",
     features: [
@@ -56,7 +58,7 @@ export const PLANS: Plan[] = [
       ["Cek SEO paling banyak", "Cek halaman 50 kali per hari."]
     ] },
   { name: "Custom", for: "Untuk kebutuhan khusus organisasi", price: "Harga khusus", per: "",
-    items: [["Semua fitur terbuka", true], ["Kapasitas sesuai kebutuhan", true]],
+    short: [],
     quota: [["Khusus", "jumlah klien, pengguna, link berita, dan kata kunci sesuai kebutuhan"]],
     lead: "Semua fitur Professional, ditambah:",
     features: [

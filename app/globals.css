@@ -197,6 +197,22 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
 .plan-full li b{display:block;font-weight:600;color:var(--ink)}
 .plan .plan-missing{margin-bottom:18px;font-size:14px;line-height:1.5}
 .plan-missing b{font-weight:600;color:var(--ink-2)}
+.plan-actions{display:flex;gap:8px;margin-top:auto}
+.plan-actions .btn{flex:1;white-space:nowrap}
+.plan-actions .plan-more{flex:none}
+.pricing-brief .plan-actions .btn{padding-inline:14px;font-size:15px}
+.mk-dialog.pd{width:min(1040px,calc(100vw - 32px));max-height:min(860px,calc(100dvh - 32px))}
+.pd header b{font-weight:600;color:var(--ink)}
+.pd .mk-dialog-body{padding:24px}
+.pd .pd-quota{display:flex;flex-wrap:wrap;gap:12px 36px;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.pd-quota>div{display:flex;flex-direction:column-reverse}
+.pd-quota dt{font-size:14.5px;color:var(--ink-3)}
+.pd .pd-quota dd{font-size:24px;font-weight:600;line-height:1.25}
+.pd .pd-features{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin:16px 0 0;font-size:15px}
+.pd .plan-missing{margin-top:18px;font-size:15px;color:var(--ink-3)}
+.pd .pc{--pc-top:-24px;margin-top:36px}
+.pd .pc>h3{font-size:20px;text-align:left;margin-bottom:16px}
+@media (max-width:700px){.pd .pd-features{grid-template-columns:1fr}.pd .mk-dialog-body{padding:18px 16px}.pd .pc{--pc-top:-18px}}
 .pc{margin-top:clamp(44px,5vw,72px);scroll-margin-top:110px}
 .pc>h3{font-size:clamp(24px,2.4vw,30px);text-align:center;margin-bottom:26px}
 .pc table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);font-size:15px}
@@ -974,6 +990,35 @@ html.fp-lock .nav{background:#fff;backdrop-filter:none}
   .fp-on .plan{padding:20px;gap:8px}
   .fp-on .promo{padding:26px 36px}
   .fp-on .section-head .big-stat{font-size:clamp(48px,6vw,72px)}
+}
+/* Harga: promo jadi satu baris dan kartu dirapatkan, supaya isi paket muat di satu layar. */
+.fp-on .promo{padding:16px 30px;grid-template-columns:minmax(0,1fr) auto}
+.fp-on .promo h3{font-size:26px}
+.fp-on .promo p,.fp-on .promo-price small{display:none}
+.fp-on .promo-price{flex-direction:row;align-items:center;gap:18px;padding-left:28px}
+.fp-on .promo-price strong{font-size:30px}
+.fp-on .promo-was{flex-direction:column;align-items:flex-end;gap:2px;font-size:14px}
+.fp-on .pricing-brief .plan{gap:6px}
+.fp-on .pricing-brief .plan-price{margin:4px 0 8px}
+.fp-on .pricing-brief .plan-items{margin-bottom:14px;gap:6px}
+/* Kartu terakhir pendek: tombolnya naik supaya tidak tertutup tombol Asha di pojok kanan bawah. */
+.fp-on .pricing-brief .plan:last-child .plan-actions{margin-top:0}
+@media (max-height:960px){
+  .fp-on [aria-labelledby=harga-title]{padding-block:18px}
+  .fp-on [aria-labelledby=harga-title] .section-head{margin-bottom:16px}
+  .fp-on [aria-labelledby=harga-title] .section-head p{margin-top:4px;font-size:16px}
+  .fp-on .pricing-brief{gap:20px}
+  .fp-on .pricing-brief .promo{padding-block:12px}
+  .fp-on .pricing-brief .plan{padding:18px;gap:4px}
+}
+@media (max-height:800px){
+  .fp-on [aria-labelledby=harga-title]{padding-block:10px}
+  .fp-on [aria-labelledby=harga-title] .section-title{font-size:30px}
+  .fp-on .pricing-brief .plan{padding:14px 18px}
+  .fp-on .pricing-brief .plan>p{display:none}
+  .fp-on .pricing-brief .plan-price{margin:0 0 6px}
+  .fp-on .pricing-brief .plan-items{gap:3px;font-size:13.5px;margin-bottom:10px}
+  .fp-on .pricing-brief .plan-actions .btn{min-height:40px;padding-block:8px}
 }
 /* Bagian terakhir: ajakan + footer */
 .fp-on .fp-inner>[aria-labelledby=final-title]{flex:1;display:flex;align-items:center}
