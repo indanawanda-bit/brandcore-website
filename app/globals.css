@@ -940,23 +940,21 @@ html.fp-lock .nav{background:#fff;backdrop-filter:none}
 .fp-on .fp-inner>[aria-labelledby=final-title]{flex:1;display:flex;align-items:center}
 .fp-on .fp-inner>.footer{padding-top:clamp(28px,5vh,56px)}
 
-/* Navigasi kanan: logo BrandCore (ke bagian berikutnya), lalu benang maroon yang terurai dari logo itu. Satu simpul per bab. */
-.fp-rail{--c:52px;position:fixed;z-index:45;right:max(clamp(16px,1.8vw,28px),calc((100vw - var(--shell)) / 2 - 104px));top:calc(var(--fp-top,80px) + 14px);bottom:92px;
-  width:var(--c);display:flex;flex-direction:column;align-items:center;animation:fp-rail-in .6s .3s ease both}
+/* Navigasi kanan: garis lurus tipis, satu titik per bab, penanda marun di bab aktif, lalu panah ke bagian berikutnya. */
+.fp-rail,.th-scroll{position:fixed;width:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.fp-rail>*,.th-scroll>*{pointer-events:auto}
+.fp-rail{z-index:45;right:max(clamp(16px,1.8vw,28px),calc((100vw - var(--shell)) / 2 - 104px));top:calc(var(--fp-top,80px) + 14px);bottom:92px;gap:6px;animation:fp-rail-in .6s .3s ease both}
 @keyframes fp-rail-in{from{opacity:0}to{opacity:1}}
-.fp-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;width:40px;flex:0 0 auto;padding:8px 0 5px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line),0 10px 24px -14px rgba(31,29,30,.3);z-index:1;cursor:pointer;color:var(--brand);transition:background .2s}
-.fp-logo img{width:24px;height:auto;display:block}
-.fp-logo:hover{background:var(--brand-soft)}
-.fp-logo-arrow{display:block;transition:rotate .5s cubic-bezier(.22,1,.36,1)}
-.fp-logo:not(.is-last) .fp-logo-arrow{animation:fp-nudge 2.6s ease-in-out infinite}
-.fp-logo.is-last .fp-logo-arrow{rotate:180deg}
-@keyframes fp-nudge{0%,60%,100%{translate:0 0}75%{translate:0 2px}}
+.fp-next{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink-3);cursor:pointer;transition:color .2s}
+.fp-next:hover{color:var(--brand)}
+.fp-next svg{display:block;transition:rotate .5s cubic-bezier(.22,1,.36,1)}
+.fp-next.is-last svg{rotate:180deg}
 .fp-tip{position:absolute;right:calc(100% + 14px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:5px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
-.th-knot:hover .fp-tip,.th-knot:focus-visible .fp-tip,.fp-logo:hover .fp-tip,.fp-logo:focus-visible .fp-tip{opacity:1;transform:translate(0,-50%)}
+.th-dot:hover .fp-tip,.th-dot:focus-visible .fp-tip,.fp-next:hover .fp-tip,.fp-next:focus-visible .fp-tip{opacity:1;transform:translate(0,-50%)}
 @media (prefers-reduced-motion:reduce){
   .fp-on>.fp-panel{transition:opacity .2s linear,visibility 0s linear .2s;transform:none!important;filter:none!important}
   .fp-on>.fp-panel[data-state=now]{transition-delay:0s}
-  .fp-logo-arrow,.fp-logo:not(.is-last) .fp-logo-arrow{animation:none;transition:none}
+  .fp-next svg{transition:none}
   .fp-rail{animation:none}
 }
 
@@ -1411,7 +1409,7 @@ html.fp-lock .nav{background:#fff;backdrop-filter:none}
 @keyframes ss-in{from{transform:translateY(-90px) rotate(-3deg) scale(.86);opacity:.2}}
 @keyframes ss-out{to{transform:translateY(70px) rotate(3deg) scale(.86);opacity:.2}}
 
-/* ---------- Cerita: benang, judul, langit, dan penutup ---------- */
+/* ---------- Cerita: navigator, judul, langit, dan penutup ---------- */
 /* Langit: satu lapisan di belakang semua bab. Hanya transform, opacity, dan satu warna dasar yang berubah. */
 .home-fp .fp{isolation:isolate}
 .sky{position:fixed;inset:0;z-index:-1;overflow:hidden;transition:background-color 1s ease}
@@ -1421,38 +1419,19 @@ html.fp-lock .nav{background:#fff;backdrop-filter:none}
 .home-fp .fp:not(.fp-on) .hero{background:none}
 .home-fp .fp:not(.fp-on) .logos{background:rgba(255,255,255,.5)}
 
-/* Benang maroon */
-.th{list-style:none;position:relative;flex:1;width:32px;min-height:0;margin:0;padding:0}
-.th-line{position:absolute;left:0;top:0;overflow:visible;fill:none;stroke-linecap:round;pointer-events:none}
-.th-rest{stroke:#dfcdd0;stroke-width:1.25}
-.th-spun{stroke:var(--brand);stroke-width:2;stroke-dasharray:1 1.02;transition:stroke-dashoffset .78s cubic-bezier(.4,0,.1,1)}
-.th-pluck-0,.th-pluck-1{transform-origin:16px 0;animation:th-pluck-a 1.5s ease-out}
-.th-pluck-1{animation-name:th-pluck-b}
-@keyframes th-pluck-a{0%,100%{transform:none}18%{transform:scaleX(1.7)}38%{transform:scaleX(-.5)}58%{transform:scaleX(1.4)}78%{transform:scaleX(.75)}}
-@keyframes th-pluck-b{0%,100%{transform:none}18%{transform:scaleX(1.7)}38%{transform:scaleX(-.5)}58%{transform:scaleX(1.4)}78%{transform:scaleX(.75)}}
-.th-stop{position:absolute;left:16px}
-.th-knot{position:absolute;left:-16px;top:0;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:30px;padding:0;border:0;background:none;cursor:pointer}
-.th-knot::before{content:"";width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #cdb9bd;transition:transform .45s cubic-bezier(.16,1,.3,1),background .25s,box-shadow .35s}
-.th-stop[data-lit] .th-knot::before{background:var(--brand);box-shadow:0 0 0 1.5px var(--brand)}
-.th-stop .th-knot:is([aria-current],[data-now])::before{transform:scale(1.45);background:#fff;box-shadow:0 0 0 2.5px var(--brand),0 3px 10px 2px rgba(146,40,58,.28);transition-delay:.5s}
-.th-knot:hover::before{transform:scale(1.45)}
-.th-name{position:absolute;right:30px;top:0;display:flex;gap:9px;white-space:nowrap;padding:8px 14px;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:500;line-height:1.3;box-shadow:0 12px 28px -12px rgba(116,32,46,.6);pointer-events:none;opacity:0;transform:translateY(-50%);transform-origin:100% 50%}
-.th-name b{font-weight:600;color:#f3cfd6}
-@media (prefers-reduced-motion:no-preference){.th-name{animation:th-name 2.5s .7s both}}
-@keyframes th-name{
-  0%{opacity:0;clip-path:inset(0 0 0 100% round 10px);transform:translate(10px,-50%)}
-  14%,84%{opacity:1;clip-path:inset(-20px -4px -34px -20px round 10px);transform:translateY(-50%)}
-  100%{opacity:0;clip-path:inset(-20px -4px -34px -20px round 10px);transform:translate(6px,-50%)}
-}
-.th-knot:hover~.th-name{visibility:hidden}
-/* Halaman yang digulir biasa: hiasan di tepi kanan, garisnya langsung mengikuti gulir. */
-.th-scroll{position:fixed;z-index:30;right:max(-8px,calc((100vw - var(--shell)) / 2 - 76px));top:92px;bottom:92px;pointer-events:none}
-.th-scroll .th-spun{transition:none}
-.th-scroll .th-rest{stroke-width:1}
-.th-scroll .th-knot::before{width:6px;height:6px}
-.th-scroll .th-knot::before{transition-delay:0s}
-@media (max-width:1359px){.th-scroll .th-name{display:none}.th-scroll .th-line{transform:scaleX(.45)}.th-scroll .th-knot{scale:.8}}
-@media (max-width:700px){.th-scroll{right:-9px;top:80px;bottom:84px}}
+/* Garis navigator: --n jumlah bab, --at bab yang aktif. Penanda marun meluncur di atas garis. */
+.th{list-style:none;position:relative;display:flex;flex-direction:column;flex:0 1 calc(var(--n) * 30px);width:32px;min-height:0;margin:0;padding:0}
+.th::before{content:"";position:absolute;left:15.5px;top:calc(50% / var(--n));bottom:calc(50% / var(--n));width:1px;background:#d8cfd1}
+.th::after{content:"";position:absolute;left:14.5px;top:0;width:3px;height:calc(100% / var(--n));background:linear-gradient(var(--brand),var(--brand)) center/3px min(20px,80%) no-repeat;transform:translateY(calc(var(--at) * 100%));transition:transform .56s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.th li{flex:1 1 0;min-height:0;display:flex}
+.th-dot{position:relative;display:grid;place-items:center;width:32px;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.th-dot::before{content:"";width:5px;height:5px;border-radius:50%;background:#b5a8ab;transition:background .2s,scale .2s}
+.th-dot[aria-current]::before{opacity:0}
+.th-dot:hover::before{background:var(--brand);scale:1.4}
+/* Halaman yang digulir biasa: hanya di layar lebar. */
+.th-scroll{z-index:30;right:max(-4px,calc((100vw - var(--shell)) / 2 - 76px));top:92px;bottom:92px}
+@media (max-width:1179px){.th-scroll{display:none}}
+@media (prefers-reduced-motion:reduce){.th::after{transition:none}}
 
 /* Judul menulis dirinya */
 .w,.w>span{position:relative;display:inline-block}
