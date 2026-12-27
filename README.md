@@ -34,7 +34,7 @@ Halaman khusus tim, tidak ditautkan dari menu dan tidak masuk mesin pencari. Isi
 - Data ada di Supabase, schema `sales` yang tertutup dari API dan terpisah dari tabel aplikasi CorePR. Pintu satu-satunya fungsi `public.sales_api`; struktur dan aturan aksesnya di `supabase/ruang-kerja-sales.sql` (aman dijalankan ulang).
 - Fungsi itu meminta kunci server (`SALES_API_KEY`, di database hanya disimpan SHA-256-nya di `sales.config`) dan token sesi. Sales hanya bisa membuka leads miliknya, admin semuanya. Jangan memindahkan pemeriksaan ini ke browser.
 - Akun dibuat admin di menu Tim. Orangnya membuat password sendiri lewat tautan sekali pakai (`/sales/aktivasi#kode`, 7 hari). Lupa password memakai tautan yang sama.
-- Absensi: sales menekan Masuk dan Pulang; jamnya dari server (WIB) dan tidak bisa diulang. Admin mencatat atau mengoreksi sekali tekan (jam terisi dari Jam kerja yang diatur admin; isi jam sendiri opsional, alasan boleh kosong), dan isi lamanya tersimpan di `sales.attendance_fixes`. Sengaja tanpa GPS dan foto.
+- Absensi: jam kerja fleksibel, tidak ada jam standar atau hitungan terlambat. Sales menekan Absen masuk dan Absen pulang; jamnya dari server (WIB) dan tidak bisa diulang. Admin mencatat atau mengoreksi sekali tekan dari tabel Hari ini (jam saat ditekan; alasan boleh kosong), dan isi lamanya tersimpan di `sales.attendance_fixes`. Sengaja tanpa GPS dan foto.
 - Alamat lama `/materi-sales` diarahkan permanen ke `/sales` lewat `app/materi-sales`.
 - Environment variable (production): `SALES_SUPABASE_URL`, `SALES_SUPABASE_ANON_KEY`, `SALES_API_KEY`.
 - Repo ini publik: jangan pernah menyimpan data leads, kunci, atau kode undangan di sini.
