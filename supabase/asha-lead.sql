@@ -1,7 +1,7 @@
 -- Kontak yang ditinggalkan pengunjung lewat Asha (chat di brandcore.id) masuk ke Leads di ruang kerja sales.
 -- Jalankan setelah ruang-kerja-sales.sql. Aman dijalankan berulang kali.
 alter table sales.leads drop constraint if exists leads_source_check;
-alter table sales.leads add constraint leads_source_check check (source in ('linkedin','wa','referral','website','lainnya'));
+alter table sales.leads add constraint leads_source_check check (source in ('linkedin','wa','referral','website','pr_agency','siaran_pers','riset','kontak_db','file','lainnya'));
 
 -- Hanya bisa menambah, tidak pernah membaca. Meminta kunci server yang sama dengan sales_api.
 create or replace function public.site_lead(p_key text, p_name text, p_phone text, p_company text, p_note text)

@@ -1,5 +1,5 @@
 export type Status = "baru" | "dihubungi" | "demo" | "penawaran" | "deal" | "gagal";
-export type Source = "linkedin" | "wa" | "referral" | "website" | "lainnya";
+export type Source = "linkedin" | "wa" | "referral" | "website" | "pr_agency" | "siaran_pers" | "riset" | "kontak_db" | "file" | "lainnya";
 export type ActivityType = "chat" | "telepon" | "email" | "demo" | "penawaran" | "catatan" | "status";
 export type Member = { id: string; name: string; email: string | null; role: "admin" | "sales"; active: boolean; ready: boolean; last_login_at: string | null };
 export type Lead = {
@@ -27,8 +27,13 @@ export type Result<T> = { data: T; error?: undefined; signedOut?: undefined } | 
 
 export const STATUS: Record<Status, string> = { baru: "Baru", dihubungi: "Dihubungi", demo: "Demo", penawaran: "Penawaran", deal: "Deal", gagal: "Gagal" };
 export const STATUSES = Object.keys(STATUS) as Status[];
-export const SOURCE: Record<Source, string> = { linkedin: "LinkedIn", wa: "WhatsApp", referral: "Referral", website: "Website", lainnya: "Lainnya" };
+export const SOURCE: Record<Source, string> = { linkedin: "LinkedIn", wa: "WhatsApp", referral: "Referral", website: "Website BrandCore", pr_agency: "Riset PR agency", siaran_pers: "Siaran pers", riset: "Riset web", kontak_db: "Apollo / Kaspr", file: "File Excel", lainnya: "Lainnya" };
 export const SOURCES = Object.keys(SOURCE) as Source[];
+/** Halaman asal data lead, diambil dari baris "Sumber: ..." di catatannya. */
+export function sourceLinks(notes: string): { href: string; site: string }[] {
+  const found = (notes.match(/^Sumber\b[^:\n]*:.*$/gm) || []).flatMap(line => line.match(/https?:\/\/[^\s,;()<>"]+/g) || []);
+  return [...new Set(found)].flatMap(href => { try { return [{ href, site: new URL(href).hostname.replace(/^www\./, "") }]; } catch { return []; } });
+}
 export const ACTIVITY: Record<ActivityType, string> = { chat: "Chat", telepon: "Telepon", email: "Email", demo: "Demo", penawaran: "Kirim penawaran", catatan: "Catatan", status: "Ubah status" };
 export const METRICS: { key: keyof Numbers; label: string }[] = [
   { key: "leads", label: "Leads baru" }, { key: "contacted", label: "Dihubungi" }, { key: "demos", label: "Demo" }, { key: "deals", label: "Deal" }

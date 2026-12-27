@@ -1,7 +1,7 @@
 "use client";
 import { Trash2 } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ACTIVITY, SOURCE, SOURCES, STATUS, STATUSES, addDays, dayOf, digits, isOpen, leadName, missingData, relativeDay, rupiah, shortDate, showPhone, type Activity, type ActivityType, type Lead, type LeadDetail, type Status } from "../types";
+import { ACTIVITY, SOURCE, SOURCES, sourceLinks, STATUS, STATUSES, addDays, dayOf, digits, isOpen, leadName, missingData, relativeDay, rupiah, shortDate, showPhone, type Activity, type ActivityType, type Lead, type LeadDetail, type Status } from "../types";
 import type { Channel } from "../pesan";
 import Composer from "./Composer";
 import { recentText } from "./Home";
@@ -51,7 +51,7 @@ function Detail({ lead, activities, setActivities, edit, loadError }: { lead: Le
     <dl className="sw-facts">
       <div><dt><label htmlFor="sw-status">Status</label></dt><dd><select id="sw-status" value={lead.status} disabled={busy} onChange={e => act("lead_status", { id: lead.id, status: e.target.value as Status })}>{STATUSES.map(s => <option key={s} value={s}>{STATUS[s]}</option>)}</select></dd></div>
       <div><dt>Follow-up</dt><dd>{isOpen(lead) ? <FollowUp lead={lead} today={today} /> : <StatusPill status={lead.status} />}</dd></div>
-      <div><dt>Sumber</dt><dd>{SOURCE[lead.source]}</dd></div>
+      <div><dt>Sumber</dt><dd>{SOURCE[lead.source] || SOURCE.lainnya}{sourceLinks(lead.notes).map(s => <a key={s.href} className="sw-src" href={s.href} target="_blank" rel="noopener noreferrer">{s.site}</a>)}</dd></div>
       <div><dt>Perkiraan nilai</dt><dd>{lead.value ? rupiah(lead.value) : <span className="sw-mute">Belum diisi</span>}</dd></div>
       {admin && <div><dt>Sales</dt><dd>{data.members.find(m => m.id === lead.owner_id)?.name}</dd></div>}
       <div><dt>Masuk</dt><dd>{shortDate(dayOf(lead.created_at), today)}</dd></div>
