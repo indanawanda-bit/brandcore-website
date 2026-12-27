@@ -37,9 +37,10 @@
 @media (prefers-reduced-motion:reduce) { .asha * { animation:none !important; } }
 
 /* ---------- Chat Asha di website ---------- */
-.as-open{position:fixed;right:90px;bottom:22px;z-index:50;display:flex;align-items:center;height:56px;padding:0 20px 0 74px;border:1px solid var(--brand-line);border-radius:999px;background:#fff;color:var(--ink);font:600 16px/1 var(--sans);box-shadow:0 10px 24px -8px rgba(0,0,0,.3);cursor:pointer;transition:transform .2s,border-color .2s}
+/* Bulat, seukuran tombol WhatsApp (.whatsapp-float) dan bertumpuk tepat di atasnya. */
+.as-open{position:fixed;right:22px;bottom:90px;z-index:50;display:grid;place-items:center;width:56px;height:56px;padding:0;border:1px solid var(--brand-line);border-radius:50%;background:#fff;color:var(--ink);font-family:var(--sans);box-shadow:0 10px 24px -8px rgba(0,0,0,.35);cursor:pointer;transition:transform .2s,border-color .2s}
 .as-open:hover{transform:translateY(-2px);border-color:var(--brand)}
-.as-open .asha{position:absolute;left:8px;bottom:4px}
+.as-open:is(:hover,:focus-visible) .fp-tip{opacity:1;transform:translate(0,-50%)}
 .as-open[hidden]{display:none}
 .as :focus-visible,.as-open:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .as{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;width:min(410px,calc(100vw - 44px));height:min(680px,calc(100dvh - 44px));overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 2px 6px rgba(31,29,30,.06),0 30px 70px -20px rgba(31,29,30,.4);font-size:15.5px;line-height:1.5;animation:as-in .28s cubic-bezier(.22,1,.36,1)}
@@ -99,8 +100,6 @@
 .as-error{padding:9px 12px;border-radius:10px;background:var(--brand-soft);color:var(--brand-dark);font-size:14.5px}
 body:has(.sw) :is(.as,.as-open),body:has(.as) .whatsapp-float{display:none}
 @media (max-width:700px){
-  .as-open{right:76px;bottom:14px;width:52px;height:52px;padding:0}
-  .as-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .as-open .asha{left:2px;bottom:4px;width:46px;height:46px}
+  .as-open{right:14px;bottom:76px;width:52px;height:52px}
   .as{inset:auto 0 0;width:100%;height:min(720px,calc(100dvh - 40px));border-width:1px 0 0;border-radius:18px 18px 0 0}
 }
