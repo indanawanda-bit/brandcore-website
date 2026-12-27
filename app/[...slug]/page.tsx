@@ -1,6 +1,6 @@
 import Write from "../components/Write";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Instagram, MapPin, ServiceIcon, WhatsApp, X } from "../components/Icons";
+import { ArrowRight, ArrowUpRight, Check, Instagram, Mail, MapPin, ServiceIcon, WhatsApp, X } from "../components/Icons";
 import AppDemo from "../components/demo/AppDemo";
 import { CoverageSection, TeamSection } from "../components/ProofSections";
 import type { ScriptName } from "../components/demo/scripts";
@@ -201,8 +201,8 @@ function ContactBlock() {
  return <div className="contact">
   <ul className="contact-list">
    <li><a href={WA_URL} target="_blank" rel="noopener noreferrer"><span className="icon-badge"><WhatsApp size={20} /></span><span><small>WhatsApp, paling cepat</small><b>+62 812-8689-7880</b></span></a></li>
-   <li><a href="mailto:business@brandcore.id"><span className="icon-badge"><ServiceIcon href="/industries/corporate" size={20} /></span><span><small>Kerja sama & penawaran</small><b>business@brandcore.id</b></span></a></li>
-   <li><a href="mailto:info@brandcore.id"><span className="icon-badge"><ServiceIcon href="/jasa-press-release" size={20} /></span><span><small>Informasi umum</small><b>info@brandcore.id</b></span></a></li>
+   <li><a href="mailto:business@brandcore.id"><span className="icon-badge"><Mail size={20} aria-hidden="true" /></span><span><small>Kerja sama & penawaran</small><b>business@brandcore.id</b></span></a></li>
+   <li><a href="mailto:info@brandcore.id"><span className="icon-badge"><Mail size={20} aria-hidden="true" /></span><span><small>Informasi umum</small><b>info@brandcore.id</b></span></a></li>
    <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><span className="icon-badge"><Instagram size={20} aria-hidden="true" /></span><span><small>Instagram</small><b>{INSTAGRAM_HANDLE}</b></span></a></li>
    <li><address className="contact-place"><span className="icon-badge"><MapPin size={20} aria-hidden="true" /></span><span><small>Alamat</small><b>{ADDRESS}</b></span></address></li>
    <li><a href="https://apps.brandcore.id/login"><span className="icon-badge"><ServiceIcon href="/products/corepr" size={20} /></span><span><small>Sudah punya akun CorePR?</small><b>Masuk ke CorePR</b></span></a></li>

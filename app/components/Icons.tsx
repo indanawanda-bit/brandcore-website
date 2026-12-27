@@ -1,6 +1,6 @@
-import { ArrowRight, ArrowUpRight, Check, Plus, Newspaper, Send, LayoutDashboard, Lightbulb, Radar, Search, ShieldCheck, Megaphone, Database, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, Route, Scale, CircleHelp, Store, Briefcase, X, Instagram, MapPin, type LucideIcon } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Plus, Newspaper, Send, LayoutDashboard, Lightbulb, Radar, Search, ShieldCheck, Megaphone, Database, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, Route, Scale, CircleHelp, Store, Briefcase, X, Instagram, Mail, MapPin, type LucideIcon } from "lucide-react";
 
-export { X, ArrowRight, ArrowUpRight, Check, Plus, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, Newspaper, Instagram, MapPin };
+export { X, ArrowRight, ArrowUpRight, Check, Plus, Building2, Landmark, Eye, Target, FileText, Receipt, Pause, Play, Users, Newspaper, Instagram, Mail, MapPin };
 
 /** Ikon tiap layanan, dipakai di beranda, menu, dan halaman layanan. */
 export const SERVICE_ICONS: Record<string, LucideIcon> = {
