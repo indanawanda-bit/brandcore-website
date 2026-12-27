@@ -24,7 +24,7 @@ const REFUND: [string, string][] = [
 const AVOID: [string, string][] = [
   ["Judul yang berisi iklan", "Untuk Press Release, tulis kabarnya. Simpan ajakan membeli untuk Advertorial."],
   ["Klaim tanpa bukti", "Kata seperti terbaik atau nomor satu perlu sumber yang bisa dicek."],
-  ["Topik yang dibatasi media", "Sebagian media tidak menerima topik tertentu. Tanyakan ke tim kami sebelum memesan."]
+  ["Topik yang dibatasi media", "Media bisa menolak produk atau topik tertentu, misalnya judi online dan minuman keras. Tanyakan ke tim kami sebelum memesan."]
 ];
 
 function Status() {
@@ -51,7 +51,7 @@ export default function Page() {
       </div>
       <p className="kn-next"><a className="btn btn-primary" href={waLink("Halo BrandCore, berita saya gagal tayang dan saya butuh saran media pengganti.\n\nNomor pesanan:\nMedia:")} target="_blank" rel="noopener noreferrer"><WhatsApp /> Minta saran media pengganti</a></p>
     </Block>
-    <Block id="garansi-title" title="Mana yang bergaransi tayang?" lead="Sebagian besar Advertorial di katalog kami bergaransi tayang. Press Release tidak, karena redaksi menilai isinya sebagai berita. Keterangannya tertulis di Detail setiap media sebelum Anda membayar.">
+    <Block id="garansi-title" title="Mana yang bergaransi tayang?" lead="Sebagian besar Advertorial di katalog kami bergaransi tayang, selama produk dan isinya sesuai kebijakan redaksi. Press Release tidak, karena redaksi menilai isinya sebagai berita. Keterangannya tertulis di Detail setiap media sebelum Anda membayar. Peluang tayang Press Release sekitar 50%, Advertorial sekitar 95%. Angka ini perkiraan, bukan jaminan.">
       <p><Link className="btn btn-secondary" href="/katalog-media">Cek di Katalog Media</Link></p>
     </Block>
     <Block tint id="hindari-title" title="Yang paling sering membuat rilis tertahan">

@@ -11,7 +11,7 @@ type Pick = "Press Release" | "Advertorial";
 const NEEDS: [string, Pick, string][] = [
   ["Mengumumkan kerja sama, penghargaan, atau kegiatan", "Press Release", "Isinya kabar, jadi cocok ditulis sebagai berita."],
   ["Mempromosikan produk dengan ajakan membeli", "Advertorial", "Kalimat promosi boleh dipakai."],
-  ["Harus tayang untuk momen tertentu", "Advertorial", "Waktu tayangnya lebih singkat, dan sebagian besar media memberi garansi tayang."],
+  ["Harus tayang untuk momen tertentu", "Advertorial", "Waktu tayangnya lebih singkat, dan peluang tayangnya sekitar 95%."],
   ["Ingin tampil di banyak media dengan anggaran terbatas", "Press Release", "Harga per medianya lebih rendah."],
   ["Butuh link ke website untuk SEO", "Advertorial", "Umumnya sudah termasuk 2 link dofollow."]
 ];
@@ -22,7 +22,15 @@ const COMPARE: [string, string, string][] = [
   ["Panjang naskah", "300–400 kata", "Umumnya 500–800 kata"],
   ["Link ke website", "Tidak termasuk", "Umumnya 2 link dofollow"],
   ["Perkiraan tayang", "Sekitar 5 hari kerja", "1–2 hari kerja"],
-  ["Garansi tayang", "Tidak ada, redaksi yang memutuskan", "Ada di sebagian besar media"]
+  ["Peluang tayang", "Sekitar 50%", "Sekitar 95%"],
+  ["Garansi tayang", "Tidak ada, redaksi yang memutuskan", "Ada di sebagian besar media, selama isinya sesuai kebijakan redaksi"]
+];
+
+/** Peluang tayang dari pemilik (27 Des 2026): perkiraan, bukan jaminan. Sama dengan lib/placement-chance.ts di CorePR. */
+const CHANCE: [string, string][] = [
+  ["Press Release, sekitar 50%", "Redaksi menilainya sebagai berita. Kalau kabarnya dianggap kurang penting untuk pembaca mereka, naskahnya bisa tidak dimuat."],
+  ["Advertorial, sekitar 95%", "Yang ditolak biasanya karena produk atau isinya melanggar kebijakan redaksi, misalnya judi online dan minuman keras."],
+  ["Kalau tidak tayang", "Anda bisa pindah ke media lain, atau dana untuk media itu kembali 100%."]
 ];
 
 const lowest = (prices: (number | null)[]) => { const p = prices.filter((x): x is number => !!x); return p.length ? "Mulai " + rupiah(Math.min(...p)) + " per media" : null; };
@@ -51,7 +59,11 @@ export default async function Page() {
         <tbody>{rows.map(([k, a, b]) => <tr key={k}><th scope="row">{k}</th><td data-label="Press Release">{a}</td><td data-label="Advertorial">{b}</td></tr>)}</tbody>
       </table>
     </Block>
-    <Block id="lain-title" title="Tidak harus berupa artikel">
+    <Block id="peluang-title" title="Seberapa besar peluang tayangnya?" lead="Peluang tayang Press Release sekitar 50%, Advertorial sekitar 95%. Angka ini perkiraan, bukan jaminan, karena keputusan akhir ada di redaksi.">
+      <dl className="kn-defs kn-defs-3" data-reveal>{CHANCE.map(([t, d]) => <div key={t}><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+      <p className="kn-next"><Link className="btn btn-secondary" href="/kalau-berita-tidak-tayang">Lihat kalau berita tidak tayang</Link></p>
+    </Block>
+    <Block tint id="lain-title" title="Tidak harus berupa artikel">
       <dl className="kn-defs" data-reveal>
         <div><dt>Homeless Media</dt><dd>Posting di akun berita Instagram, untuk menjangkau pembaca media sosial. Dipesan dari dalam CorePR.</dd></div>
         <div><dt>Liputan TV</dt><dd>Ajukan kegiatan Anda untuk diliput stasiun TV. Redaksi yang memutuskan, dan Anda baru membayar setelah jadwal liputannya dikonfirmasi.</dd></div>
