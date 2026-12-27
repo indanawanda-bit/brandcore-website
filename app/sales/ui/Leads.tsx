@@ -1,7 +1,7 @@
 "use client";
 import { FileDown, FileSpreadsheet, Plus, Search } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
-import { SOURCE, SOURCES, STATUS, STATUSES, digits, isComplete, isDue, type Source, type Status } from "../types";
+import { SOURCE, SOURCES, STATUS, STATUSES, digits, isComplete, isDue, sourceLinks, type Source, type Status } from "../types";
 import type { Focus } from "./SalesBar";
 import { exportLeads } from "./excel";
 import { ContactLines, FollowUp, Missing, StatusPill, WhoSelect, useDesk } from "./parts";
@@ -23,7 +23,7 @@ export default function Leads({ focus }: { focus: Focus | null }) {
   const scope = useMemo(() => {
     const number = digits(query).replace(/^0/, "62");
     return data.leads.filter(l => (!who || l.owner_id === who) && (!source || l.source === source)
-      && (!query || `${l.name} ${l.company} ${l.title} ${l.email} ${l.notes}`.toLowerCase().includes(query) || (number.length > 3 && l.phone.includes(number))));
+      && (!query || `${l.name} ${l.company} ${l.title} ${l.email} ${SOURCE[l.source]} ${l.notes}`.toLowerCase().includes(query) || (number.length > 3 && l.phone.includes(number))));
   }, [data.leads, who, source, query]);
   const due = scope.filter(l => isDue(l, today)), missing = scope.filter(l => !isComplete(l));
   const base = only === "due" ? due : only === "kurang" ? missing : scope;
@@ -51,12 +51,13 @@ export default function Leads({ focus }: { focus: Focus | null }) {
         <div className="sw-only"><button type="button" className="sw-chip" aria-pressed={only === "due"} onClick={() => pick("due")}>Perlu follow-up <small>{due.length}</small></button>
           <button type="button" className="sw-chip" aria-pressed={only === "kurang"} onClick={() => pick("kurang")}>Data belum lengkap <small>{missing.length}</small></button></div></div>
       {list.length ? <>
-        <table className="sw-table"><thead><tr><th>Nama PIC</th><th>Jabatan</th><th>Perusahaan</th><th>Kontak</th><th>Status</th><th>Follow-up</th>{admin && <th>Sales</th>}</tr></thead>
+        <table className="sw-table"><thead><tr><th>Nama PIC</th><th>Jabatan</th><th>Perusahaan</th><th>Kontak</th><th>Sumber</th><th>Status</th><th>Follow-up</th>{admin && <th>Sales</th>}</tr></thead>
           <tbody>{list.slice(0, shown).map(l => <tr key={l.id} onClick={() => open(l.id)}>
             <td className="sw-t-name"><button type="button" onClick={e => { e.stopPropagation(); open(l.id); }}>{l.name || <Missing what="PIC" />}</button></td>
             <td className="sw-t-title">{l.title || <Missing what="Jabatan" />}</td>
             <td className="sw-t-company">{l.company || <Missing what="Perusahaan" />}</td>
             <td className="sw-t-contact"><ContactLines lead={l} /></td>
+            <td className="sw-t-source"><span>{SOURCE[l.source] || SOURCE.lainnya}</span>{sourceLinks(l.notes).slice(0, 1).map(s => <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer" title={`Buka halaman sumber: ${s.site}`} onClick={e => e.stopPropagation()}>{s.site}</a>)}</td>
             <td className="sw-t-status"><StatusPill status={l.status} /></td>
             <td className="sw-t-next"><FollowUp lead={l} today={today} /></td>
             {admin && <td className="sw-t-owner">{owner(l.owner_id)}</td>}
