@@ -91,6 +91,8 @@ create table if not exists sales.targets (
 
 -- Absensi sales: satu baris per orang per hari (tanggal Jakarta). Jam selalu dari server; hanya admin yang bisa mengoreksi, dengan alasan.
 alter table sales.config add column if not exists late_after time not null default '09:00';
+-- Jam pulang standar: terisi otomatis saat admin menekan Pulang di koreksi absensi.
+alter table sales.config add column if not exists out_after time not null default '17:00';
 alter table sales.config add column if not exists attendance_since date not null default (now() at time zone 'Asia/Jakarta')::date;
 
 create table if not exists sales.attendance (
@@ -243,12 +245,12 @@ create or replace function sales.attendance_rows(p_from date, p_to date, p_me sa
 $$;
 
 create or replace function sales.attendance_today(p_me sales.members) returns jsonb language sql stable set search_path = '' as $$
-  select jsonb_build_object('late_after', to_char(c.late_after, 'HH24:MI'), 'since', c.attendance_since, 'rows', sales.attendance_rows(sales.today(), sales.today(), p_me)) from sales.config c
+  select jsonb_build_object('late_after', to_char(c.late_after, 'HH24:MI'), 'out_after', to_char(c.out_after, 'HH24:MI'), 'since', c.attendance_since, 'rows', sales.attendance_rows(sales.today(), sales.today(), p_me)) from sales.config c
 $$;
 
 create or replace function sales.attendance_api(p_action text, d jsonb, me sales.members) returns jsonb language plpgsql set search_path = '' as $$
 declare
-  x sales.attendance; m sales.members; v_day date := sales.today(); v_month date; v_status text; v_note text; v_in timestamptz; v_out timestamptz; v_before jsonb;
+  x sales.attendance; m sales.members; v_day date := sales.today(); v_month date; v_status text; v_note text; v_in timestamptz; v_out timestamptz; v_before jsonb; c sales.config;
 begin
   if p_action = 'attendance_month' then
     v_month := date_trunc('month', coalesce((d->>'month')::date, v_day))::date;
@@ -291,11 +293,16 @@ begin
   if me.role <> 'admin' then perform sales.fail('Hanya admin yang bisa melakukan ini.'); end if;
 
   if p_action = 'attendance_limit' then
-    if coalesce(d->>'late_after', '') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then perform sales.fail('Isi jam batas, misalnya 09:00.'); end if;
-    update sales.config set late_after = (d->>'late_after')::time where only_row;
+    if coalesce(d->>'late_after', '') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then perform sales.fail('Isi jam masuk, misalnya 09:00.'); end if;
+    if coalesce(d->>'out_after', '17:00') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then perform sales.fail('Isi jam pulang, misalnya 17:00.'); end if;
+    select * into c from sales.config where only_row;
+    if coalesce((d->>'out_after')::time, c.out_after) <= (d->>'late_after')::time then perform sales.fail('Jam pulang harus setelah jam masuk.'); end if;
+    update sales.config set late_after = (d->>'late_after')::time, out_after = coalesce((d->>'out_after')::time, out_after) where only_row;
     return sales.attendance_today(me);
   end if;
 
+  -- Jam bisa ditulis sendiri ("09:15") atau "auto": jam yang sudah tercatat dipertahankan, yang kosong diisi jam standar
+  -- (atau jam sekarang kalau jam standarnya belum lewat). Untuk pulang, "keep" berarti biarkan seperti sekarang.
   if p_action = 'attendance_fix' then
     select * into m from sales.members where id = (d->>'member_id')::uuid and role = 'sales';
     if m.id is null then perform sales.fail('Akun sales ini tidak ditemukan.'); end if;
@@ -303,21 +310,25 @@ begin
     v_status := d->>'status';
     if v_day is null or v_day > sales.today() then perform sales.fail('Tanggalnya belum lewat, jadi belum bisa dikoreksi.'); end if;
     if v_status is null or v_status not in ('hadir','dinas','izin','sakit') then perform sales.fail('Pilih status dulu.'); end if;
-    if char_length(trim(coalesce(d->>'reason', ''))) < 3 then perform sales.fail('Tulis alasan koreksinya.'); end if;
+    select * into c from sales.config where only_row;
+    select * into x from sales.attendance a where a.member_id = m.id and a.day = v_day for update;
+    if found then v_before := jsonb_build_object('status', x.status, 'check_in', x.check_in, 'check_out', x.check_out); end if;
     if v_status in ('hadir','dinas') then
-      if coalesce(d->>'in', '') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then perform sales.fail('Isi jam masuk.'); end if;
-      if coalesce(d->>'out', '') !~ '^(([01][0-9]|2[0-3]):[0-5][0-9])?$' then perform sales.fail('Jam pulang belum benar.'); end if;
-      v_in := (v_day + (d->>'in')::time) at time zone 'Asia/Jakarta';
-      v_out := (v_day + nullif(d->>'out', '')::time) at time zone 'Asia/Jakarta';
+      if d->>'in' = 'auto' then v_in := coalesce(x.check_in, least((v_day + c.late_after) at time zone 'Asia/Jakarta', now()));
+      elsif coalesce(d->>'in', '') !~ '^([01][0-9]|2[0-3]):[0-5][0-9]$' then perform sales.fail('Isi jam masuk.');
+      else v_in := (v_day + (d->>'in')::time) at time zone 'Asia/Jakarta'; end if;
+      if d->>'out' = 'keep' then v_out := x.check_out;
+      elsif d->>'out' = 'auto' then v_out := coalesce(x.check_out, least((v_day + c.out_after) at time zone 'Asia/Jakarta', now()));
+        if v_out < v_in then perform sales.fail('Jam masuknya lewat dari jam pulang standar. Isi lewat Atur jam sendiri.'); end if;
+      elsif coalesce(d->>'out', '') !~ '^(([01][0-9]|2[0-3]):[0-5][0-9])?$' then perform sales.fail('Jam pulang belum benar.');
+      else v_out := (v_day + nullif(d->>'out', '')::time) at time zone 'Asia/Jakarta'; end if;
       if v_out < v_in then perform sales.fail('Jam pulang harus setelah jam masuk.'); end if;
       if greatest(v_in, v_out) > now() then perform sales.fail('Jamnya belum lewat. Periksa lagi jam masuk dan pulang.'); end if;
     end if;
-    select * into x from sales.attendance a where a.member_id = m.id and a.day = v_day for update;
-    if found then v_before := jsonb_build_object('status', x.status, 'check_in', x.check_in, 'check_out', x.check_out); end if;
     insert into sales.attendance (member_id, day, status, check_in, check_out, late_after) values (m.id, v_day, v_status, v_in, v_out, sales.late_limit(v_day))
       on conflict (member_id, day) do update set status = excluded.status, check_in = excluded.check_in, check_out = excluded.check_out;
     insert into sales.attendance_fixes (member_id, day, admin_id, reason, before, after)
-      values (m.id, v_day, me.id, left(trim(d->>'reason'), 300), v_before, jsonb_build_object('status', v_status, 'check_in', v_in, 'check_out', v_out));
+      values (m.id, v_day, me.id, case when char_length(trim(coalesce(d->>'reason', ''))) < 3 then 'Tanpa keterangan' else left(trim(d->>'reason'), 300) end, v_before, jsonb_build_object('status', v_status, 'check_in', v_in, 'check_out', v_out));
     return sales.attendance_today(me);
   end if;
 
