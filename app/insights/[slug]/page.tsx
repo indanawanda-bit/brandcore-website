@@ -1,6 +1,8 @@
 import {notFound} from "next/navigation";
 import Link from "next/link";
+import JsonLd from "../../components/JsonLd";
 import { insightPhoto } from "../../lib/insight-photos";
+import { SITE_URL, canonical } from "../../lib/seo";
 export const revalidate=600;
 type Article={id:string;slug:string;title:string;excerpt:string;content:string;category:string;cover_image_url:string|null;author_name:string;seo_title:string|null;seo_description:string|null;published_at:string};
 async function getArticle(slug:string):Promise<Article|null>{
@@ -58,20 +60,32 @@ function renderBlocks(content:string,article:Article){
  const after=html.slice(splitAt);
  return <div className="insight-rich-content"><div dangerouslySetInnerHTML={{__html:before}}/><ArticleInfographic article={article}/><div dangerouslySetInnerHTML={{__html:after}}/></div>;
 }
+function articleLd(a:Article){
+ const url=canonical("insights/"+a.slug),org={"@id":SITE_URL+"/#organization"};
+ // Penulis bernama BrandCore = organisasi, bukan orang.
+ const author=!a.author_name||/brandcore/i.test(a.author_name)?org:{"@type":"Person",name:a.author_name};
+ return {"@context":"https://schema.org","@graph":[
+  {"@type":"BlogPosting","@id":url+"#article",headline:a.title,description:a.seo_description||a.excerpt,image:insightPhoto(a).src,datePublished:a.published_at||undefined,author,publisher:org,mainEntityOfPage:url,inLanguage:"id-ID"},
+  {"@type":"BreadcrumbList",itemListElement:[["Beranda",SITE_URL],["Insights",canonical("insights")],[a.title,url]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}
+ ]};
+}
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=await getArticle(slug);if(!a)return {};
- return {title:a.seo_title||a.title,description:a.seo_description||a.excerpt,alternates:{canonical:"/insights/"+a.slug},openGraph:{type:"article",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]},twitter:{card:"summary_large_image",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]}};
+ const name=a.seo_title||a.title,url=canonical("insights/"+a.slug);
+ // Judul panjang tampil tanpa akhiran "| BrandCore" supaya tidak terpotong di Google.
+ return {title:name.length>48?{absolute:name}:name,description:a.seo_description||a.excerpt,alternates:{canonical:url},openGraph:{type:"article",locale:"id_ID",siteName:"BrandCore Indonesia",url,publishedTime:a.published_at||undefined,title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]},twitter:{card:"summary_large_image",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]}};
 }
 export default async function InsightArticlePage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=await getArticle(slug);if(!a)notFound();
  const date=a.published_at?new Date(a.published_at).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}):"";
  return <main>
+  <JsonLd data={articleLd(a)}/>
   <section className="page-hero"><div className="shell">
    <nav className="crumbs" aria-label="Breadcrumb"><ol><li><Link href="/">Beranda</Link></li><li><Link href="/insights">Insights</Link></li><li><span aria-current="page">{a.category}</span></li></ol></nav>
    <h1>{a.title}</h1>
    <p className="lead">{a.excerpt}</p>
-   <div className="article-meta"><span>{a.author_name}</span><span>{date}</span></div>
-   <img className="article-hero-img" src={insightPhoto(a).src} alt={insightPhoto(a).alt} width={1600} height={900} fetchPriority="high"/>
+   <div className="article-meta"><span>{a.author_name}</span>{date&&<time dateTime={a.published_at}>{date}</time>}</div>
+   <img className="article-hero-img" src={insightPhoto(a).src} srcSet={insightPhoto(a).srcSet} sizes="(max-width: 1248px) 94vw, 1200px" alt={insightPhoto(a).alt} width={1600} height={900} fetchPriority="high"/>
   </div></section>
   <section className="doc"><div className="shell">
    <article className="prose">{renderBlocks(a.content,a)}

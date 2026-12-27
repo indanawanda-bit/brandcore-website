@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { MEDIA_NETWORK, mediaFavicon } from "../lib/media";
-import { COVERAGE, TEAM } from "../lib/proof";
+import { MEDIA_NETWORK, mediaFavicon, mediaName } from "../lib/media";
+import { COVERAGE, TEAM, photoSet } from "../lib/proof";
 import { HOME_FAQ, type Faq } from "../lib/seo";
 import { Check, FileText, Newspaper } from "./Icons";
 
@@ -19,7 +19,7 @@ export function Split({ actor, side, phone, className = "", children }: { actor?
 }
 
 const tick = (i = 0) => <i className="sf-tick" style={{ "--i": i } as CSSProperties}><Check strokeWidth={3} /></i>;
-const logo = (domain: string, token = true) => <img src={mediaFavicon(domain)} alt="" width="32" height="32" data-token={token ? "" : undefined} />;
+const logo = (domain: string, token = true) => <img src={mediaFavicon(domain)} alt={"Logo " + mediaName(domain)} width="32" height="32" data-token={token ? "" : undefined} />;
 const Head = ({ title, sub }: { title: string; sub: string }) => <div className="sf-head"><img src="/brandcore-logo.png" alt="" width="138" height="155" /><span><b>{title}</b><small>{sub}</small></span></div>;
 
 /** Lembar laporan: hasil dari alur rilis di bagian sebelumnya. */
@@ -75,7 +75,7 @@ export function ReviewFace() {
   return <div className="sf" data-actor="card" aria-hidden="true"><div className="sf-in">
     <Head title="Rilis Anda" sub="Diperiksa di setiap langkah" />
     <ul className="sf-rows">{["Sudut berita dan naskah", "Daftar media dan harga", "Tautan yang sudah tayang", "Laporan untuk Anda"].map((t, i) => <li key={t}>{tick(i)}<b>{t}</b></li>)}</ul>
-    <div className="sf-people">{TEAM.filter(m => m.photo).map(m => <img key={m.name} src={m.photo} alt="" width="112" height="112" />)}<span>Didampingi tim BrandCore</span></div>
+    <div className="sf-people">{TEAM.filter(m => m.photo).map(m => <img key={m.name} src={m.photo} srcSet={m.photo && photoSet(m.photo)} sizes="80px" alt="" width="112" height="112" />)}<span>Didampingi tim BrandCore</span></div>
   </div></div>;
 }
 

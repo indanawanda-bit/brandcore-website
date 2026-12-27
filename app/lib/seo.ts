@@ -1,5 +1,7 @@
 export const SITE_URL = "https://www.brandcore.id";
 export const LOGO_URL = "https://apps.brandcore.id/brandcore-logo-transparent.png";
+/** Akun resmi BrandCore, dipakai di schema Organization (sameAs). */
+export const SOCIAL_URLS = ["https://www.linkedin.com/company/brandcore-id/", "https://www.instagram.com/brandcore_id/"];
 export const WA_NUMBER = "6281286897880";
 export const WA_URL = `https://wa.me/${WA_NUMBER}`;
 
@@ -24,13 +26,13 @@ export type PageSeo = {
 export const SEO: Record<string, PageSeo> = {
   "": {
     title: "Digital PR Agency & Agency PR Indonesia",
-    description: "Digital PR Agency dan agency PR di Indonesia. Urusan PR, seperti belanja di marketplace: pilih media, lihat harga, pesan press release, dan pantau sampai tayang.",
+    description: "BrandCore, Digital PR Agency di Indonesia. Urusan PR, seperti belanja di marketplace: pilih media, lihat harga, pesan press release, pantau sampai tayang.",
     keyword: "Digital PR Agency",
     name: "Beranda"
   },
   "jasa-press-release": {
-    title: "Jasa Press Release: Tulis & Terbitkan Berita di Media Online",
-    description: "Jasa press release BrandCore: penulisan naskah berita, review, pilihan media sesuai topik, dan laporan tautan tayang. Biaya dan daftar media jelas sebelum terbit.",
+    title: "Jasa Press Release & Publikasi Media Online",
+    description: "Jasa press release BrandCore: penulisan naskah, review, pilihan media sesuai topik, dan laporan tautan tayang. Biaya dan daftar media jelas sebelum terbit.",
     keyword: "jasa press release",
     name: "Jasa Press Release",
     service: "Jasa Press Release",
@@ -43,8 +45,8 @@ export const SEO: Record<string, PageSeo> = {
     ]
   },
   "jasa-distribusi-media": {
-    title: "Jasa Distribusi Media Online ke 5.000+ Portal Berita",
-    description: "Jasa distribusi media BrandCore: sebar rilis dan artikel ke 5.000+ media online nasional dan daerah. Pilih media sendiri lewat CorePR, bayar sesuai pilihan, pantau bukti tayang.",
+    title: "Jasa Distribusi Media Online ke 5.000+ Media",
+    description: "Jasa distribusi media BrandCore: sebar rilis ke 5.000+ media online nasional dan daerah. Pilih media sendiri lewat CorePR dan pantau bukti tayang.",
     keyword: "jasa distribusi media",
     name: "Jasa Distribusi Media",
     service: "Jasa Distribusi Media Online",
@@ -57,7 +59,7 @@ export const SEO: Record<string, PageSeo> = {
     ]
   },
   "katalog-media": {
-    title: "Katalog Media Online: Harga Press Release & Advertorial",
+    title: "Katalog Media: Harga Press Release & Advertorial",
     description: "Belanja media seperti di marketplace: bandingkan Traffic, DA/DR, serta harga Press Release dan Advertorial, lalu pesan langsung lewat CorePR.",
     keyword: "harga press release media online",
     name: "Katalog Media",
@@ -69,7 +71,7 @@ export const SEO: Record<string, PageSeo> = {
     ]
   },
   services: {
-    title: "Layanan Agency PR: Press Release, Media, SEO & Reputasi",
+    title: "Layanan Agency PR: Press Release, Media & SEO",
     description: "Semua layanan BrandCore dalam satu halaman: jasa press release, distribusi media, konsultan PR, media monitoring, SEO, kampanye digital, dan manajemen reputasi.",
     keyword: "layanan agency PR",
     name: "Layanan"
@@ -101,7 +103,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   "services/media-intelligence": {
     title: "Jasa Media Monitoring & Analisis Pemberitaan",
-    description: "Jasa media monitoring BrandCore: pantau pemberitaan, sentimen, isu, dan kompetitor. Laporan harian, mingguan, atau bulanan untuk keputusan komunikasi yang lebih cepat.",
+    description: "Jasa media monitoring BrandCore: pantau pemberitaan, sentimen, isu, dan kompetitor. Laporan harian, mingguan, atau bulanan untuk keputusan yang lebih cepat.",
     keyword: "jasa media monitoring",
     name: "Media Monitoring",
     service: "Jasa Media Monitoring",
@@ -112,7 +114,7 @@ export const SEO: Record<string, PageSeo> = {
     ]
   },
   "services/digital-campaign": {
-    title: "Jasa Kampanye Digital: Konten, Media Sosial & KOL",
+    title: "Jasa Kampanye Digital: Konten, Medsos & KOL",
     description: "Jasa kampanye digital BrandCore: strategi kampanye, produksi konten, pengelolaan media sosial, kerja sama KOL, dan iklan digital dengan target yang terukur.",
     keyword: "jasa kampanye digital",
     name: "Kampanye Digital",
@@ -134,7 +136,7 @@ export const SEO: Record<string, PageSeo> = {
     ]
   },
   "services/digital-intelligence": {
-    title: "Dashboard Data & Otomasi Laporan untuk Tim Komunikasi",
+    title: "Dashboard Data & Otomasi Laporan Komunikasi",
     description: "BrandCore membangun dashboard, integrasi data, dan otomasi laporan agar tim komunikasi dan manajemen bisa mengambil keputusan lebih cepat.",
     keyword: "dashboard data komunikasi",
     name: "Digital Intelligence",
@@ -160,7 +162,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   about: {
     title: "Tentang BrandCore, Agency PR Indonesia",
-    description: "BrandCore adalah agency PR Indonesia yang berdiri sejak 2020, di awal pandemi. Membantu brand besar dan kecil tampil di media, lewat tim kami atau aplikasi CorePR.",
+    description: "BrandCore adalah agency PR Indonesia yang berdiri sejak 2020, di awal pandemi. Membantu brand besar dan kecil tampil di media, lewat tim kami atau CorePR.",
     keyword: "agency PR Indonesia",
     name: "Siapa BrandCore"
   },
@@ -172,7 +174,7 @@ export const SEO: Record<string, PageSeo> = {
   },
   insights: {
     title: "Insights: Artikel PR, Media & SEO",
-    description: "Artikel dan panduan BrandCore tentang public relations, press release, media relations, reputasi, dan SEO.",
+    description: "Artikel dan panduan BrandCore tentang public relations, press release, media relations, reputasi, dan SEO untuk tim komunikasi dan pemilik brand.",
     keyword: "artikel PR",
     name: "Insights"
   },
@@ -183,32 +185,32 @@ export const SEO: Record<string, PageSeo> = {
     name: "Kontak"
   },
   "perjalanan-rilis": {
-    title: "Perjalanan Satu Rilis: dari Bahan sampai Jadi Berita",
+    title: "Perjalanan Satu Rilis, dari Bahan Jadi Berita",
     description: "Tahap penerbitan rilis di BrandCore: bagian Anda, bagian tim kami, dan status yang terlihat di CorePR sampai berita tayang.",
     keyword: "proses press release",
     name: "Perjalanan Satu Rilis"
   },
   "press-release-atau-advertorial": {
-    title: "Press Release atau Advertorial? Beda dan Cara Memilih",
+    title: "Press Release atau Advertorial? Ini Bedanya",
     description: "Beda Press Release dan Advertorial: gaya tulisan, panjang naskah, link, waktu tayang, garansi, dan harga. Cocokkan dengan kebutuhan Anda.",
     keyword: "beda press release dan advertorial",
     name: "Press Release atau Advertorial"
   },
   "kalau-berita-tidak-tayang": {
-    title: "Kalau Berita Tidak Tayang: Revisi, Penolakan, dan Dana",
+    title: "Kalau Berita Tidak Tayang: Revisi & Dana Kembali",
     description: "Berita gagal tayang? Pilih pindah ke media lain atau dana kembali 100%. Lihat juga yang terjadi saat rilis perlu revisi.",
     keyword: "press release ditolak media",
     name: "Kalau Berita Tidak Tayang"
   },
   "untuk-pemilik-media": {
     title: "Untuk Pemilik Media: Tampil di Katalog BrandCore",
-    description: "Ajukan media online Anda ke katalog BrandCore dan CorePR. Lihat data yang ditampilkan ke klien dan yang perlu dikirim.",
+    description: "Ajukan media online Anda ke katalog BrandCore dan CorePR. Lihat data yang ditampilkan ke klien dan data yang perlu dikirim.",
     keyword: "daftarkan media online",
     name: "Untuk Pemilik Media"
   },
   karier: {
     title: "Karier di BrandCore: Lowongan Admin Sales",
-    description: "Lowongan kerja di BrandCore, agency digital PR di Indonesia. Posisi yang dibuka: Admin Sales, sistem kerja hybrid.",
+    description: "Lowongan kerja di BrandCore, agency digital PR di Indonesia. Posisi yang sedang dibuka: Admin Sales, sistem kerja hybrid.",
     keyword: "lowongan kerja agency PR",
     name: "Karier"
   }

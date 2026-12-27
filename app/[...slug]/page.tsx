@@ -86,6 +86,12 @@ const H1: Record<string,string> = {
 };
 for (const [k,v] of Object.entries(H1)) if (pages[k]) pages[k].title = v;
 
+/** Deskripsi untuk Google bila kalimat pembuka halamannya terlalu panjang atau pendek. */
+const LEGAL_DESCRIPTION: Record<string, string> = {
+ "legal/privacy": "Privacy Policy BrandCore: cara PT Brand Core Indonesia mengumpulkan, menggunakan, menyimpan, dan melindungi data pribadi pengunjung website.",
+ "legal/cookies": "Cookie Policy BrandCore: penggunaan cookies dan teknologi serupa pada website BrandCore Indonesia, serta cara mengaturnya di browser."
+};
+
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }): Promise<Metadata> {
   const { slug } = await params;
   const key = slug.join("/");
@@ -93,7 +99,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!page) return {};
   if (SEO[key]) return pageMetadata(key);
   // Halaman legal: judul apa adanya, tidak perlu diprioritaskan di pencarian.
-  return { title: page.title, description: page.intro, alternates: { canonical: canonical(key) }, robots: { index: true, follow: true } };
+  return { title: `${page.title} BrandCore Indonesia`, description: LEGAL_DESCRIPTION[key] || page.intro, alternates: { canonical: canonical(key) }, robots: { index: true, follow: true } };
 }
 
 
@@ -167,7 +173,7 @@ function ServicesHub() {
 function DistributionNetwork() {
  return <section className="section section-tint" aria-labelledby="network-title"><div className="shell">
   <div className="section-head center" data-reveal><h2 className="section-title" id="network-title"><Write text="Pilih media sendiri di CorePR" /></h2><p>Sebagian media dalam jaringan CorePR. Harga tiap media terlihat sebelum Anda membayar, dan tautan tayang tercatat di dasbor.</p></div>
-  <ul className="media-grid stagger" data-reveal>{MEDIA_NETWORK.map(([name, domain]) => <li key={domain}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul>
+  <ul className="media-grid stagger" data-reveal>{MEDIA_NETWORK.map(([name, domain]) => <li key={domain}><img src={mediaFavicon(domain)} alt={"Logo " + name} width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul>
   <div className="actions center"><a className="btn btn-primary btn-lg" href="https://apps.brandcore.id/register">Pilih media di CorePR <ArrowUpRight size={18} aria-hidden="true" /></a><a className="btn btn-secondary btn-lg" href={waText("Halo BrandCore, saya butuh rekomendasi media untuk distribusi rilis.")} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Minta rekomendasi media</a></div>
  </div></section>;
 }
@@ -184,7 +190,7 @@ const CAPABILITIES = [["Strategi komunikasi", "Merancang pesan, memetakan pemang
 function PortfolioExtra() {
  return <>
   <section className="doc-section" data-reveal><h2><Write text="Yang kami kerjakan" /></h2><div className="doc-body"><ul className="mini-cards">{CAPABILITIES.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
-  <section className="doc-section" data-reveal><h2><Write text="Klien" /></h2><div className="doc-body"><p>Sebagian organisasi dan brand dalam portofolio BrandCore.</p><ul className="logo-grid">{CLIENTS.map(c => <li key={c.name}><img src={c.src} alt={"Logo " + c.name} loading="lazy" /></li>)}</ul></div></section>
+  <section className="doc-section" data-reveal><h2><Write text="Klien" /></h2><div className="doc-body"><p>Sebagian organisasi dan brand dalam portofolio BrandCore.</p><ul className="logo-grid">{CLIENTS.map(c => <li key={c.name}><img src={c.src} width={c.w} height={c.h} alt={"Logo " + c.name} loading="lazy" /></li>)}</ul></div></section>
   {CASE_STUDIES.length === 0 && <section className="doc-section" data-reveal><h2><Write text="Studi kasus" /></h2><div className="doc-body"><div className="note"><p>Studi kasus lengkap sedang kami siapkan bersama klien yang bersangkutan.</p><p>Ingin melihat contoh pekerjaan yang mirip dengan kebutuhan Anda? <Link className="textlink" href="/contact">Hubungi kami</Link> dan kami kirimkan contoh yang relevan.</p></div></div></section>}
   {CASE_STUDIES.length > 0 && <section className="doc-section" data-reveal><h2><Write text="Studi kasus" /></h2><div className="doc-body">{CASE_STUDIES.map(c => <article className="card" key={c.title}><small className="muted">{c.client} · {c.sector}</small><h3>{c.title}</h3><p>{c.challenge}</p><p><b>Hasil:</b> {c.result}</p>{c.figures && <dl className="figures">{c.figures.map(f => <div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}{c.href && <a className="textlink" href={c.href} target="_blank" rel="noopener noreferrer">Lihat bukti</a>}</article>)}</div></section>}
   {TESTIMONIALS.length > 0 && <section className="doc-section" data-reveal><h2><Write text="Kata klien" /></h2><div className="doc-body">{TESTIMONIALS.map(t => <figure className="card quote" key={t.name}><blockquote>{t.quote}</blockquote><figcaption><b>{t.name}</b>{[t.role, t.organization].filter(Boolean).join(", ")}</figcaption></figure>)}</div></section>}

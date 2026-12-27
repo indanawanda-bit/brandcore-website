@@ -22,7 +22,8 @@ export default async function KatalogMediaPage() {
       <p className="lead"><strong className="lead-line">Urusan PR, seperti belanja di marketplace.</strong> Bandingkan Traffic, DA/DR, dan harga Press Release atau Advertorial. Klik Beli, lalu bayar dan pantau pesanannya di CorePR.</p></div>
       <div className="ss-actor"><WallFace /></div>
     </div></section>
-    <section className="section mk-section" aria-label="Daftar media"><div className="shell">
+    <section className="section mk-section" aria-labelledby="daftar-media"><div className="shell">
+      <h2 id="daftar-media" className="sr-only">Daftar media online dan harganya</h2>
       <MediaCatalog initial={media.slice(0, 24)} total={media.length} />
     </div></section>
     <section className="section section-tint"><div className="shell"><FaqSection faq={SEO["katalog-media"].faq!} title="Pertanyaan seputar pemesanan media" aside={<ChatFace f={SEO["katalog-media"].faq![0]} />} /></div></section>

@@ -30,7 +30,7 @@ const NAV: [string, typeof LayoutDashboard][] = [
 function Shell({ active, crumb, cart = 0, bell = 0, children }: { active: string; crumb?: string; cart?: number; bell?: number; children: ReactNode }) {
   return <div className="cp">
     <aside className="cp-side">
-      <div className="cp-brand"><span className="cp-mark"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="" /></span><span><b>CorePR</b><small>BY BRANDCORE</small></span></div>
+      <div className="cp-brand"><span className="cp-mark"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="" width="138" height="155" /></span><span><b>CorePR</b><small>BY BRANDCORE</small></span></div>
       <div className="cp-ws"><span className="cp-ws-i">B</span><span><b>BrandCore Demo</b><small>Organization workspace</small></span><ChevronDown size={12} /></div>
       <div className="cp-label">WORKSPACE</div>
       {NAV.map(([l, I]) => <div key={l} data-t={"nav-" + l} className={"cp-nav" + (active === l ? " on" : "")}><I size={14} />{l}</div>)}
@@ -47,7 +47,7 @@ function Shell({ active, crumb, cart = 0, bell = 0, children }: { active: string
     </section>
   </div>;
 }
-const Logo = ({ d, n }: { d: string; n: string }) => <span className="cp-logo"><span>{n.slice(0, 2).toUpperCase()}</span><img src={fav(d)} alt="" /></span>;
+const Logo = ({ d, n }: { d: string; n: string }) => <span className="cp-logo"><span>{n.slice(0, 2).toUpperCase()}</span><img src={fav(d)} alt={"Logo " + n} width="16" height="16" /></span>;
 const Pill = ({ tone, children }: { tone: "ok" | "wait" | "bad" | "info" | "muted"; children: ReactNode }) => <span className={"cp-pill " + tone}>{children}</span>;
 const Toast = ({ text }: { text?: string }) => text ? <div className="cp-toast"><CheckCircle2 size={14} />{text}</div> : null;
 
@@ -55,7 +55,7 @@ const Toast = ({ text }: { text?: string }) => text ? <div className="cp-toast">
 function Catalog({ s }: { s: DemoState }) {
   const rows = MEDIA.filter(m => !s.search || m.n.toLowerCase().includes(String(s.search).toLowerCase()) || s.search.length < 3);
   return <>
-    <div className="cp-head"><div><h4>Media Online</h4><p>Pilih media, lihat harga, lalu pesan langsung.</p></div><span className="cp-btn ghost">Pesanan Saya</span></div>
+    <div className="cp-head"><div><div className="cp-title">Media Online</div><p>Pilih media, lihat harga, lalu pesan langsung.</p></div><span className="cp-btn ghost">Pesanan Saya</span></div>
     <div className="cp-tabs">{["Semua", "Tier 1", "Tier 2", "Tier 3"].map((t, i) => <span key={t} className={i === 0 ? "on" : ""}>{t}</span>)}</div>
     <div className="cp-tool"><span className="cp-search" data-t="search"><Search size={13} />{s.search || <i>Cari nama atau domain media…</i>}</span><span className="cp-select">Semua Wilayah <ChevronDown size={11} /></span></div>
     <table className="cp-table">
@@ -70,7 +70,7 @@ function Catalog({ s }: { s: DemoState }) {
 function Cart({ s }: { s: DemoState }) {
   const items = (s.picked || []).map((i: number) => MEDIA[i]);
   return <>
-    <div className="cp-head"><div><h4>Keranjang Belanja</h4><p>{items.length} media dipilih · layanan Press Release</p></div></div>
+    <div className="cp-head"><div><div className="cp-title">Keranjang Belanja</div><p>{items.length} media dipilih · layanan Press Release</p></div></div>
     <div className="cp-cart">
       <div className="cp-card">{items.map((m: typeof MEDIA[number]) => <div className="cp-line" key={m.d}><span className="cp-media"><Logo d={m.d} n={m.n} />{m.n}</span><span className="cp-muted">Press Release</span><b>{rupiah(m.pr)}</b></div>)}</div>
       <div className="cp-card cp-pay">
@@ -87,7 +87,7 @@ function Cart({ s }: { s: DemoState }) {
 function Orders({ s }: { s: DemoState }) {
   const items = [0, 1, 2, 3, 4].map(i => MEDIA[i]);
   return <>
-    <div className="cp-head"><div><h4>Status Publikasi</h4><p>Rilis: Peluncuran layanan baru</p></div><Pill tone="ok">{s.live || 0} dari {items.length} tayang</Pill></div>
+    <div className="cp-head"><div><div className="cp-title">Status Publikasi</div><p>Rilis: Peluncuran layanan baru</p></div><Pill tone="ok">{s.live || 0} dari {items.length} tayang</Pill></div>
     <div className="cp-progress"><span style={{ width: ((s.live || 0) / items.length) * 100 + "%" }} /></div>
     <table className="cp-table">
       <thead><tr><th>Media</th><th>Status</th><th>Tautan</th></tr></thead>
@@ -99,7 +99,7 @@ function Orders({ s }: { s: DemoState }) {
 function Report({ s }: { s: DemoState }) {
   const bars = [3, 5, 4, 8, 6, 9, 12];
   return <>
-    <div className="cp-head"><div><h4>Laporan Publikasi</h4><p>Periode: 7 hari terakhir</p></div><span data-t="pdf" className="cp-btn"><Download size={13} /> Unduh PDF</span></div>
+    <div className="cp-head"><div><div className="cp-title">Laporan Publikasi</div><p>Periode: 7 hari terakhir</p></div><span data-t="pdf" className="cp-btn"><Download size={13} /> Unduh PDF</span></div>
     <div className="cp-kpis">{[["Publikasi tayang", "47"], ["Media", "32"], ["Sentimen positif", "86%"], ["Jangkauan", "12,4 jt"]].map(([k, v]) => <div key={k} className="cp-kpi"><small>{k}</small><b>{v}</b></div>)}</div>
     <div className="cp-card cp-chart"><div className="cp-chart-h"><b>Publikasi per hari</b><span className="cp-muted">Sen – Min</span></div>
       <div className="cp-bars">{bars.map((v, i) => <span key={i} style={{ height: (s.grow ? v * 9 : 6) + "px", transitionDelay: i * 70 + "ms" }} />)}</div></div>
@@ -108,7 +108,7 @@ function Report({ s }: { s: DemoState }) {
 }
 function Editor({ s }: { s: DemoState }) {
   return <>
-    <div className="cp-head"><div><h4>Press Release Baru</h4><p>Draf · PR Management</p></div><Pill tone={s.approved ? "ok" : "muted"}>{s.approved ? "Disetujui" : "Draf"}</Pill></div>
+    <div className="cp-head"><div><div className="cp-title">Press Release Baru</div><p>Draf · PR Management</p></div><Pill tone={s.approved ? "ok" : "muted"}>{s.approved ? "Disetujui" : "Draf"}</Pill></div>
     <div className="cp-card cp-form">
       <label>Judul</label><div className="cp-input" data-t="title">{s.title}<i className="caret" /></div>
       <label>Isi rilis</label><div className="cp-input tall" data-t="body">{s.body}</div>
@@ -128,7 +128,7 @@ const FEED = [
 function Monitoring({ s }: { s: DemoState }) {
   const n = s.feed || 0;
   return <>
-    <div className="cp-head"><div><h4>Keyword Monitoring</h4><p>Pantau pemberitaan berdasarkan kata kunci</p></div></div>
+    <div className="cp-head"><div><div className="cp-title">Keyword Monitoring</div><p>Pantau pemberitaan berdasarkan kata kunci</p></div></div>
     <div className="cp-tool"><span className="cp-search wide" data-t="kw"><Search size={13} />{s.kw || <i>Tambah kata kunci…</i>}</span><span data-t="kw-add" className="cp-btn">Pantau</span></div>
     <div className="cp-split">
       <div className="cp-card cp-feed">{FEED.slice(0, n).map(f => <div className="cp-feed-i" key={f.t}><Logo d={f.d} n={f.m} /><span><b>{f.t}</b><small>{f.m} · baru saja</small></span><Pill tone={f.s === "ok" ? "ok" : f.s === "bad" ? "bad" : "muted"}>{f.s === "ok" ? "Positif" : f.s === "bad" ? "Negatif" : "Netral"}</Pill></div>)}
@@ -142,7 +142,7 @@ function Monitoring({ s }: { s: DemoState }) {
 function Alerts({ s }: { s: DemoState }) {
   return <>
     {s.open && <div className="cp-drop"><b>Notifikasi</b><div data-t="notice" className="cp-note bad"><AlertTriangle size={14} /><span><b>Lonjakan pemberitaan negatif</b><small>Kata kunci "layanan pelanggan" · 12 menit lalu</small></span></div><div className="cp-note"><CheckCircle2 size={14} /><span><b>3 publikasi baru tayang</b><small>1 jam lalu</small></span></div></div>}
-    <div className="cp-head"><div><h4>{s.issue ? "Isu: Keluhan layanan pelanggan" : "Overview"}</h4><p>{s.issue ? "Prioritas tinggi · dipantau tim" : "Ringkasan workspace"}</p></div>{s.issue && <Pill tone="bad">Perlu respons</Pill>}</div>
+    <div className="cp-head"><div><div className="cp-title">{s.issue ? "Isu: Keluhan layanan pelanggan" : "Overview"}</div><p>{s.issue ? "Prioritas tinggi · dipantau tim" : "Ringkasan workspace"}</p></div>{s.issue && <Pill tone="bad">Perlu respons</Pill>}</div>
     {s.issue ? <div className="cp-split">
       <div className="cp-card cp-chart"><div className="cp-chart-h"><b>Volume pemberitaan</b><span className="cp-muted">24 jam</span></div>
         <svg viewBox="0 0 300 110" className="cp-line-chart"><path className={s.draw ? "draw" : ""} d="M0 95 L40 92 L80 90 L120 86 L160 80 L190 55 L220 30 L250 22 L300 40" /></svg></div>
@@ -153,7 +153,7 @@ function Alerts({ s }: { s: DemoState }) {
 function Calendar({ s }: { s: DemoState }) {
   const ev: Record<number, string> = s.events || {};
   return <>
-    <div className="cp-head"><div><h4>PR Calendar</h4><p>Februari 2027</p></div><span data-t="add" className="cp-btn">+ Agenda</span></div>
+    <div className="cp-head"><div><div className="cp-title">PR Calendar</div><p>Februari 2027</p></div><span data-t="add" className="cp-btn">+ Agenda</span></div>
     <div className="cp-cal">{["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(d => <b key={d}>{d}</b>)}
       {Array.from({ length: 28 }, (_, i) => <div key={i} data-t={"day-" + (i + 1)} className={"cp-day" + (s.pick === i + 1 ? " pick" : "")}><small>{i + 1}</small>{ev[i + 1] && <span className="cp-ev">{ev[i + 1]}</span>}</div>)}
     </div>
@@ -162,7 +162,7 @@ function Calendar({ s }: { s: DemoState }) {
 function Overview({ s }: { s: DemoState }) {
   const long = s.range === 30;
   return <>
-    <div className="cp-head"><div><h4>Overview</h4><p>Ringkasan kinerja komunikasi</p></div><span className="cp-seg"><span data-t="r7" className={!long ? "on" : ""}>7 hari</span><span data-t="r30" className={long ? "on" : ""}>30 hari</span></span></div>
+    <div className="cp-head"><div><div className="cp-title">Overview</div><p>Ringkasan kinerja komunikasi</p></div><span className="cp-seg"><span data-t="r7" className={!long ? "on" : ""}>7 hari</span><span data-t="r30" className={long ? "on" : ""}>30 hari</span></span></div>
     <div className="cp-kpis">{[["Publikasi tayang", long ? "128" : "47"], ["Share of voice", long ? "34%" : "29%"], ["Sentimen positif", long ? "82%" : "86%"], ["Jangkauan", long ? "41,2 jt" : "12,4 jt"]].map(([k, v]) => <div key={k} className="cp-kpi"><small>{k}</small><b>{v}</b><span className="cp-up"><TrendingUp size={11} /> naik</span></div>)}</div>
     <div className="cp-card cp-chart"><div className="cp-chart-h"><b>Tren pemberitaan</b><span className="cp-muted">{long ? "30 hari" : "7 hari"}</span></div>
       <svg viewBox="0 0 600 150" className="cp-line-chart big"><path key={s.range} className="draw" d={long ? "M0 120 L50 110 L100 115 L150 95 L200 90 L250 80 L300 85 L350 60 L400 55 L450 45 L500 40 L550 30 L600 22" : "M0 110 L100 95 L200 100 L300 70 L400 75 L500 45 L600 35"} /></svg></div>
@@ -170,7 +170,7 @@ function Overview({ s }: { s: DemoState }) {
 }
 function Social({ s }: { s: DemoState }) {
   return <>
-    <div className="cp-head"><div><h4>Social & CSR</h4><p>Jadwalkan konten kampanye</p></div><Pill tone={s.scheduled ? "ok" : "muted"}>{s.scheduled ? "Terjadwal" : "Draf"}</Pill></div>
+    <div className="cp-head"><div><div className="cp-title">Social & CSR</div><p>Jadwalkan konten kampanye</p></div><Pill tone={s.scheduled ? "ok" : "muted"}>{s.scheduled ? "Terjadwal" : "Draf"}</Pill></div>
     <div className="cp-split">
       <div className="cp-card cp-form"><label>Caption</label><div className="cp-input tall" data-t="cap">{s.cap}</div>
         <div className="cp-imgph">Visual kampanye</div>
@@ -200,7 +200,7 @@ function Serp({ s }: { s: DemoState }) {
 }
 function Chat({ s }: { s: DemoState }) {
   return <div className="chat">
-    <div className="chat-top"><span className="cp-mark"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="" /></span><span><b>BrandCore Indonesia</b><small>Akun bisnis</small></span></div>
+    <div className="chat-top"><span className="cp-mark"><img src="https://apps.brandcore.id/brandcore-logo-transparent.png" alt="" width="138" height="155" /></span><span><b>BrandCore Indonesia</b><small>Akun bisnis</small></span></div>
     <div className="chat-body">
       {(s.msgs || []).map((m: { me: boolean; t: string }, i: number) => <div key={i} className={"chat-b" + (m.me ? " me" : "")}>{m.t}</div>)}
       {s.typingThem && <div className="chat-b typing"><i /><i /><i /></div>}

@@ -5,11 +5,11 @@ import { Pause, Play } from "./Icons";
 
 const SPEED = 48; // px per detik, cukup pelan untuk dibaca
 
-function Logo({ item }: { item: TickerItem }) {
+function Logo({ item, copy }: { item: TickerItem; copy: boolean }) {
   const [failed, setFailed] = useState(false);
   // Tidak lazy: gambar di luar kotak berjalan baru akan dimuat saat sudah terlihat, jadi tampak berkedip.
   return <span className="ticker-logo">{failed ? item.media.slice(0, 1).toUpperCase()
-    : <img src={item.logo} alt="" width="22" height="22" decoding="async" fetchPriority="low" ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true); }} onError={() => setFailed(true)} />}</span>;
+    : <img src={item.logo} alt={copy ? "" : "Logo " + item.media} width="22" height="22" decoding="async" fetchPriority="low" ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true); }} onError={() => setFailed(true)} />}</span>;
 }
 
 /** Baris berita berjalan (kanan ke kiri) berisi artikel yang sudah tayang. Berhenti saat disorot, difokus, disentuh, atau dijeda. */
@@ -26,7 +26,7 @@ export default function NewsTicker({ items }: { items: TickerItem[] }) {
   const seconds = Math.round(items.reduce((w, a) => w + (a.title.length + a.media.length) * 7.4 + 78, 0) / SPEED);
 
   const list = (copy: boolean) => <ul aria-hidden={copy || undefined}>{items.map(a => <li key={a.url}>
-    <a href={a.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} draggable={false}><Logo item={a} /><b>{a.media}</b><span>{a.title}</span></a>
+    <a href={a.url} target="_blank" rel="noopener noreferrer" tabIndex={copy ? -1 : undefined} draggable={false}><Logo item={a} copy={copy} /><b>{a.media}</b><span>{a.title}</span></a>
   </li>)}</ul>;
 
   return <section className="ticker" aria-label="Artikel yang sudah tayang" data-paused={paused || held || undefined}>
