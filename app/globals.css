@@ -1027,7 +1027,7 @@ html.fp-lock .nav{background:#fff;backdrop-filter:none}
 /* Navigasi kanan: garis lurus tipis, satu titik per bab, penanda marun di bab aktif, lalu panah ke bagian berikutnya. */
 .fp-rail,.th-scroll{position:fixed;width:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .fp-rail>*,.th-scroll>*{pointer-events:auto}
-.fp-rail{z-index:45;right:max(clamp(16px,1.8vw,28px),calc((100vw - var(--shell)) / 2 - 104px));top:calc(var(--fp-top,80px) + 14px);bottom:92px;gap:6px;animation:fp-rail-in .6s .3s ease both}
+.fp-rail{z-index:45;right:max(clamp(16px,1.8vw,28px),calc((100vw - var(--shell)) / 2 - 104px));top:calc(var(--fp-top,80px) + 14px);bottom:160px;gap:6px;animation:fp-rail-in .6s .3s ease both}
 @keyframes fp-rail-in{from{opacity:0}to{opacity:1}}
 .fp-next{position:relative;flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:none;color:var(--ink-3);cursor:pointer;transition:color .2s}
 .fp-next:hover{color:var(--brand)}
@@ -1513,7 +1513,7 @@ html.fp-lock .nav{background:#fff;backdrop-filter:none}
 .th-dot[aria-current]::before{opacity:0}
 .th-dot:hover::before{background:var(--brand);scale:1.4}
 /* Halaman yang digulir biasa: hanya di layar lebar. */
-.th-scroll{z-index:30;right:max(-4px,calc((100vw - var(--shell)) / 2 - 76px));top:92px;bottom:92px}
+.th-scroll{z-index:30;right:max(-4px,calc((100vw - var(--shell)) / 2 - 76px));top:92px;bottom:160px}
 @media (max-width:1179px){.th-scroll{display:none}}
 @media (prefers-reduced-motion:reduce){.th::after{transition:none}}
 
