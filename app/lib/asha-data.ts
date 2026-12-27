@@ -1,5 +1,6 @@
 import "server-only";
-import { PLANS, type Banner } from "../components/FareBoard";
+import type { Banner } from "../components/FareBoard";
+import { PLANS, PLAN_NOTE } from "./plans";
 import { CATALOG_API, getCatalog, rupiah, type CatalogMedia } from "./catalog";
 import { PAGE_OVERRIDES } from "./content";
 import { asksPress, pressFacts } from "./dewan-pers";
@@ -59,8 +60,10 @@ const OWN: Doc[] = [
 ];
 
 const PLAN_DOC: Doc = {
-  title: "Harga paket langganan CorePR", keys: "beda bedanya perbedaan harga paket langganan biaya tarif starter business bisnis professional custom bulanan tahunan diskon klien pengguna", link: LINK.harga,
-  text: PLANS.map(p => `${p.name} ${p.price}${p.per}: ${p.for}. ${p.items.map(([t]) => t).join("; ")}.`).join("\n") + "\nPembayaran tahunan hemat 15%. Paket langganan CorePR terpisah dari biaya publikasi di media."
+  title: "Harga dan isi paket langganan CorePR", keys: "beda bedanya perbedaan harga paket langganan biaya tarif starter business bisnis professional custom bulanan tahunan diskon klien pengguna isi detail dapat didapat fitur lengkap kuota termasuk", link: LINK.harga,
+  text: PLANS.map(p => `${p.name} ${p.price}${p.per}: ${p.quota.map(q => q.join(" ")).join(", ")}. ${p.lead} ${p.features.map(([t]) => t).join("; ")}.${p.missing ? ` Belum termasuk: ${p.missing}.` : ""}`).join("\n")
+    + `\nDibuatkan AI di Siaran Pers 10 kali per hari di semua paket. Pembayaran tahunan hemat 15%. ${PLAN_NOTE} Perbandingan lengkap ada di halaman CorePR bagian harga.`,
+  short: `${PLANS.filter(p => p.per).map(p => `${p.name} ${p.price}${p.per}: ${p.quota.map(q => q.join(" ")).join(", ")}.`).join("\n")}\nReputasi, Performa Website, dan laporan ESG mulai dari Business. Kompetitor mulai dari Professional. Isi lengkap tiap paket ada di halaman harga CorePR.`
 };
 
 const FAQ_DOCS: Doc[] = [

@@ -1,5 +1,8 @@
-import { ArrowUpRight, Check, WhatsApp } from "./Icons";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check, WhatsApp } from "./Icons";
 import { WA_URL } from "../lib/seo";
+import { PLANS, PLAN_NOTE } from "../lib/plans";
+import PlanCompare from "./PlanCompare";
 
 export type Banner = {
   eyebrow: string; title: string; description: string; original_price: number;
@@ -8,20 +11,8 @@ export type Banner = {
 };
 const money = (v: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(Number(v) || 0).replace(/\s/g, "");
 
-/* Sama persis dengan paket di aplikasi CorePR (tabel subscription_plans, dicek 20 Des 2026). */
-export const PLANS: { name: string; for: string; price: string; per: string; featured?: boolean; items: [string, boolean][] }[] = [
-  { name: "Starter", for: "Untuk tim kecil yang mulai merapikan kerja PR", price: "Rp899.000", per: "/bulan", items: [
-    ["3 klien, 3 pengguna", true], ["5.000 link berita per tahun", true], ["Tambahan: catatan ESG", true], ["Tanpa Reputasi", false]] },
-  { name: "Business", for: "Untuk agensi dan tim PR yang memantau reputasi brand", price: "Rp1.390.000", per: "/bulan", items: [
-    ["10 klien, 10 pengguna", true], ["25.000 link berita per tahun", true], ["Reputasi: 20 kata kunci", true], ["Tambahan: ESG lengkap", true], ["Tanpa Kompetitor", false]] },
-  { name: "Professional", for: "Semua fitur terbuka, termasuk Kompetitor", price: "Rp2.499.000", per: "/bulan", featured: true, items: [
-    ["30 klien, 30 pengguna", true], ["100.000 link berita per tahun", true], ["Reputasi: 60 kata kunci", true], ["Kompetitor di Reputasi", true], ["Tambahan: ESG lengkap", true]] },
-  { name: "Custom", for: "Untuk kebutuhan khusus organisasi", price: "Harga khusus", per: "", items: [
-    ["Semua fitur terbuka", true], ["Kapasitas sesuai kebutuhan", true]] }
-];
-
-/** Promo publikasi (dari API banner) dan paket langganan CorePR. */
-export default function FareBoard({ banner, showPromo = true }: { banner?: Banner | null; showPromo?: boolean }) {
+/** Promo publikasi (dari API banner) dan paket langganan CorePR. detail = isi lengkap tiap paket dan tabel perbandingan. */
+export default function FareBoard({ banner, showPromo = true, detail = false }: { banner?: Banner | null; showPromo?: boolean; detail?: boolean }) {
   return <div className="pricing">
     {showPromo && banner && <div className="promo" data-actor="maroon">
       <div className="promo-copy">
@@ -40,11 +31,17 @@ export default function FareBoard({ banner, showPromo = true }: { banner?: Banne
       <h3>{p.name}</h3>
       <p>{p.for}</p>
       <div className="plan-price">{p.price}{p.per && <small>{p.per}</small>}</div>
-      <ul className="plan-items">{p.items.map(([t, on]) => <li key={t} className={on ? "" : "off"}>{on ? <Check size={15} aria-hidden="true" /> : <span className="plan-dash" aria-hidden="true">–</span>}{t}</li>)}</ul>
+      {detail ? <>
+        <dl className="plan-quota">{p.quota.map(([n, t]) => <div key={t}><dt>{t}</dt><dd>{n}</dd></div>)}</dl>
+        <b className="plan-lead">{p.lead}</b>
+        <ul className="plan-items plan-full">{p.features.map(([t, d]) => <li key={t}><Check size={16} aria-hidden="true" /><span><b>{t}</b>{d}</span></li>)}</ul>
+        {p.missing && <p className="plan-missing"><b>Belum termasuk:</b> {p.missing}.</p>}
+      </> : <ul className="plan-items">{p.items.map(([t, on]) => <li key={t} className={on ? "" : "off"}>{on ? <Check size={15} aria-hidden="true" /> : <span className="plan-dash" aria-hidden="true">–</span>}{t}</li>)}</ul>}
       {p.per
         ? <a className={"btn " + (p.featured ? "btn-primary" : "btn-secondary")} href="https://apps.brandcore.id/register">Pilih {p.name} <ArrowUpRight size={16} aria-hidden="true" /></a>
         : <a className="btn btn-secondary" href={WA_URL + "?text=" + encodeURIComponent("Halo BrandCore, saya ingin tanya paket CorePR Custom.")} target="_blank" rel="noopener noreferrer">Hubungi tim</a>}
     </div>)}</div>
-    <p className="pricing-note"><Check size={16} aria-hidden="true" /> Hemat 15% untuk pembayaran tahunan.</p>
+    <p className="pricing-note"><Check size={16} aria-hidden="true" /> Hemat 15% untuk pembayaran tahunan.{!detail && <Link className="textlink" href="/products/corepr#harga-corepr">Lihat detail isi tiap paket <ArrowRight size={16} aria-hidden="true" /></Link>}</p>
+    {detail && <><p className="pricing-note">{PLAN_NOTE}</p><PlanCompare /></>}
   </div>;
 }
