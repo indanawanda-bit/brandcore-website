@@ -115,7 +115,7 @@ export default function CorePRPage() {
       <section className="section section-tint" id="harga-corepr" aria-labelledby="harga-title">
         <div className="shell">
           <div className="section-head center" data-reveal><h2 className="section-title" id="harga-title"><Write text="Harga CorePR" /></h2><p>Harga langganan per bulan. Pembayaran tahunan hemat 15%.</p></div>
-          <div data-reveal><FareBoard showPromo={false} /></div>
+          <div data-reveal><FareBoard showPromo={false} detail /></div>
         </div>
       </section>
 
