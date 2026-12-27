@@ -26,7 +26,7 @@ const SKIES: Record<string, Sky> = {
 };
 const DAY = SKIES.prinsip;
 
-export type FullPagePanel = { id: string; label: string; /** Nama bab di benang cerita. */ chapter: string; /** Benda cerita jatuh lurus dari bab sebelumnya ke bab ini. */ fall?: boolean; tone?: "hero" | "tint" | "plain"; content: ReactNode };
+export type FullPagePanel = { id: string; label: string; /** Nama bab di navigator kanan. */ chapter: string; /** Benda cerita jatuh lurus dari bab sebelumnya ke bab ini. */ fall?: boolean; tone?: "hero" | "tint" | "plain"; content: ReactNode };
 
 /* Mode satu bagian per layar hanya untuk layar yang cukup lebar dan tinggi.
    HP dan layar pendek memakai gulir biasa (lebih aman untuk sentuhan dan keyboard virtual). */
@@ -57,8 +57,8 @@ const isTyping = (el: EventTarget | null) => {
 
 /**
  * Beranda bergaya "satu bagian per layar": halaman tidak bergulir panjang, tetapi berpindah
- * antarbagian dengan transisi halus. Navigasi di kanan: logo BrandCore (ke bagian berikutnya)
- * dan benang maroon dengan satu simpul per bab. Latar ikut berubah pelan di tiap bab. Mendukung roda mouse/trackpad, tombol panah/PageUp/PageDown/Spasi/Home/End,
+ * antarbagian dengan transisi halus. Navigasi di kanan: garis lurus tipis dengan
+ * satu titik per bab, dan panah ke bagian berikutnya. Latar ikut berubah pelan di tiap bab. Mendukung roda mouse/trackpad, tombol panah/PageUp/PageDown/Spasi/Home/End,
  * usapan di layar sentuh lebar, tautan #id, dan prefers-reduced-motion.
  * Bagian yang isinya lebih tinggi dari layar bisa digulir di dalamnya dulu sebelum pindah.
  */
@@ -343,13 +343,12 @@ export default function FullPage({ panels }: { panels: FullPagePanel[] }) {
     </div>
 
     {on && <nav className="fp-rail" aria-label="Bab halaman">
-      <button type="button" className={"fp-logo" + (last ? " is-last" : "")} onClick={e => { if (e.detail) e.currentTarget.blur(); next(); }}
+      <ChapterThread chapters={order.map(i => panels[i].chapter)} at={Math.max(0, order.indexOf(active))} onPick={k => go(order[k])} />
+      <button type="button" className={"fp-next" + (last ? " is-last" : "")} onClick={e => { if (e.detail) e.currentTarget.blur(); next(); }}
         aria-label={last ? "Kembali ke bagian pertama" : "Ke bagian berikutnya: " + upcoming?.label}>
-        <img src="/brandcore-logo.png" alt="" width="138" height="155" />
-        <svg className="fp-logo-arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
         <span className="fp-tip">{last ? "Kembali ke atas" : "Berikutnya: " + upcoming?.label}</span>
       </button>
-      <ChapterThread chapters={order.map(i => panels[i].chapter)} at={Math.max(0, order.indexOf(active))} onPick={k => go(order[k])} />
     </nav>}
     {on === false && <ScrollThread onReach={setReading} find={() => order.map(i => ({ el: panelEl(i)!, label: panels[i].chapter })).filter(x => x.el)} />}
   </>;

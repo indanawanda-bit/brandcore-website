@@ -11,7 +11,7 @@ const headings = (): Stop[] => Array.from(document.querySelectorAll<HTMLElement>
   .map(el => { const t = el.textContent || ""; return { el, label: t.length > 44 ? t.slice(0, 42).replace(/\s+\S*$/, "") + "…" : t }; });
 
 /**
- * Cerita di halaman yang digulir biasa: benang maroon di sisi halaman, dan satu benda (data-actor)
+ * Cerita di halaman yang digulir biasa: navigator garis lurus di sisi halaman, dan satu benda (data-actor)
  * yang ikut turun dari bagian ke bagian sambil berubah bentuk. Tempat yang ditinggalkan benda itu
  * tinggal garis jahitan (data-away). Elemen berisi informasi asli (data-real) tidak pernah dikosongkan.
  * Taruh di dalam <main>.

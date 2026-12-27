@@ -50,7 +50,7 @@ export default function Motion() {
     const watch = () => document.querySelectorAll("[data-reveal]:not(.is-in)").forEach(el => io.observe(el));
     watch();
     const mo = new MutationObserver(list => {
-      /* Lapisan terbang dan benang hanya hiasan sementara: tidak perlu diperiksa. */
+      /* Lapisan terbang dan navigator hanya hiasan sementara: tidak perlu diperiksa. */
       if (list.every(m => (m.target as Element).closest?.(".fly,.fp-rail,.demo,.th"))) return;
       markHolders(); watch();
     });
