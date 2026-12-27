@@ -40,7 +40,8 @@
 /* Lingkaran penuh tanpa garis tepi, seukuran tombol WhatsApp (.whatsapp-float) dan bertumpuk tepat di atasnya. */
 .as-open{position:fixed;right:22px;bottom:90px;z-index:50;display:grid;place-items:center;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:#f3cfd5;color:var(--ink);font-family:var(--sans);box-shadow:0 10px 24px -8px rgba(0,0,0,.35);cursor:pointer;transition:transform .2s}
 .as-open:hover{transform:translateY(-2px)}
-.as-open:is(:hover,:focus-visible) .fp-tip{opacity:1;transform:translate(0,-50%)}
+/* Tulisan "Tanya Asha" selalu terlihat, tidak menunggu kursor. */
+.as-open .fp-tip{right:calc(100% + 8px);padding:6px 11px;border-radius:999px;background:#fff;color:var(--brand);font-weight:600;box-shadow:0 4px 14px -4px rgba(0,0,0,.3);opacity:1;transform:translate(0,-50%);pointer-events:auto}
 .as-open[hidden]{display:none}
 .as :focus-visible,.as-open:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .as{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;width:min(410px,calc(100vw - 44px));height:min(680px,calc(100dvh - 44px));overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 2px 6px rgba(31,29,30,.06),0 30px 70px -20px rgba(31,29,30,.4);font-size:15.5px;line-height:1.5;animation:as-in .28s cubic-bezier(.22,1,.36,1)}
