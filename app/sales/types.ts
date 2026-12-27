@@ -19,7 +19,7 @@ export type AttendanceRow = {
   /** Lead yang dicatat kegiatannya dan lead baru pada hari itu. */
   touched: number; fresh: number; fix: { by: string; reason: string; at: string } | null;
 };
-export type AttendanceToday = { late_after: string; since: string; rows: AttendanceRow[] };
+export type AttendanceToday = { late_after: string; out_after: string; since: string; rows: AttendanceRow[] };
 export type AttendancePerson = { id: string; name: string; active: boolean; joined: string };
 export type AttendanceMonth = { month: string; rows: AttendanceRow[]; people: AttendancePerson[] };
 export type LeadDetail = { lead: Lead; activities: Activity[] };
@@ -58,12 +58,13 @@ export function relativeDay(day: string, today: string) {
   return n === 0 ? "hari ini" : n === 1 ? "kemarin" : n > 1 && n < 30 ? `${n} hari lalu` : shortDate(day, today);
 }
 export const clock = (iso: string | null) => iso ? new Date(iso).toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" }) : "";
+/** Jam sekarang di Jakarta, misalnya "09:05". */
+export const nowTime = () => clock(new Date().toISOString()).replace(".", ":");
 export const fullDay = (day: string) => new Date(`${day}T00:00:00Z`).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
 export const isWeekend = (day: string) => [0, 6].includes(new Date(`${day}T00:00:00Z`).getUTCDay());
 
 /* ---------- Absensi ---------- */
 export const ATTENDANCE: Record<AttendanceStatus, string> = { hadir: "Hadir", dinas: "Dinas luar", izin: "Izin", sakit: "Sakit" };
-export const ATTENDANCES = Object.keys(ATTENDANCE) as AttendanceStatus[];
 export const attendanceLabel = (r: Pick<AttendanceRow, "status" | "late">) => r.late ? "Terlambat" : ATTENDANCE[r.status];
 /** Hari kerja (Senin sampai Jumat) yang sudah lewat tanpa absen sama sekali, sejak absensi berjalan atau akunnya dibuat. */
 export function missedDays(p: AttendancePerson, rows: AttendanceRow[], month: string, since: string, today: string) {
