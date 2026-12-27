@@ -2,7 +2,7 @@ import Link from "next/link";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 import AshaChat from "./asha/AshaChat";
 import MobileMenu from "./MobileMenu";
-import { ArrowRight, Instagram, MapPin, ServiceIcon, WhatsApp } from "./Icons";
+import { ArrowRight, Instagram, Mail, MapPin, ServiceIcon, WhatsApp } from "./Icons";
 import { ABOUT_LINKS, SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
 import { ADDRESS, INSTAGRAM_HANDLE, INSTAGRAM_URL, LOGO_URL, WA_URL } from "../lib/seo";
 
@@ -17,8 +17,8 @@ export function SiteFooter() {
         </div>
         <div className="footer-contact">
           <a className="btn btn-primary" href={WA_URL} target="_blank" rel="noopener noreferrer"><WhatsApp /> +62 812-8689-7880</a>
-          <a href="mailto:info@brandcore.id">info@brandcore.id</a>
-          <a href="mailto:business@brandcore.id">business@brandcore.id</a>
+          <a className="footer-line" href="mailto:info@brandcore.id"><Mail size={18} aria-hidden="true" />info@brandcore.id</a>
+          <a className="footer-line" href="mailto:business@brandcore.id"><Mail size={18} aria-hidden="true" />business@brandcore.id</a>
           <a className="footer-line" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram BrandCore, ${INSTAGRAM_HANDLE}`}><Instagram size={18} aria-hidden="true" />{INSTAGRAM_HANDLE}</a>
           <address className="footer-line"><MapPin size={18} aria-hidden="true" />{ADDRESS}</address>
         </div>
