@@ -88,7 +88,7 @@ export default function AshaChat() {
   </>;
 
   return <>
-    <button ref={openRef} type="button" className="as-open" hidden={open} aria-expanded={open} aria-controls="asha" onClick={() => { setMood("hello"); setOpen(true); }}><Asha size={44} /><span className="fp-tip">Tanya Asha</span></button>
+    <button ref={openRef} type="button" className="as-open" hidden={open} aria-expanded={open} aria-controls="asha" onClick={() => { setMood("hello"); setOpen(true); }}><Asha size={40} /><span className="fp-tip">Tanya Asha</span></button>
     {open && <section className="as" id="asha" role="dialog" aria-label="Asha, asisten BrandCore" onKeyDown={e => { if (e.key === "Escape" && !dialog) close(); }}>
       <header className="as-head"><Asha size={46} mood={busy ? "think" : mood} /><div><h2>Asha</h2><p>Asisten AI BrandCore</p></div><button type="button" className="as-close" aria-label="Tutup chat" onClick={close}><X size={20} /></button></header>
       <div className="as-list" ref={listRef} aria-live="polite">
