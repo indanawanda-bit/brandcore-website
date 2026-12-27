@@ -143,7 +143,7 @@ export default async function Home() {
       <div className="shell">
         <div className="section-head center" data-reveal>
           <h2 id="harga-title" className="section-title"><Write text="Harga yang jelas sejak awal" /></h2>
-          <p>Promo publikasi untuk kebutuhan sekali jalan, atau langganan CorePR untuk tim yang rutin mengelola PR. Penawaran resmi tetap dikirim sebelum pekerjaan berjalan.</p>
+          <p>Pilih promo publikasi, atau langganan CorePR. Bayar tahunan hemat 15%.</p>
         </div>
         <div data-reveal className="rise"><FareBoard banner={banner} /></div>
       </div>
