@@ -34,7 +34,16 @@ export const metadata: Metadata = {
     images: [{ url: LOGO_URL, width: 138, height: 155, alt: "Logo BrandCore Indonesia" }]
   },
   twitter: { card: "summary", title: `${home.title} | BrandCore`, description: home.description, images: [LOGO_URL] },
-  icons: { icon: [{ url: LOGO_URL, type: "image/png" }], shortcut: [LOGO_URL], apple: [{ url: LOGO_URL, type: "image/png" }] },
+  // Ikon harus dari domain ini sendiri dan kotak, supaya terbaca Google untuk hasil pencarian.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" }
+    ],
+    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }]
+  },
   robots: {
     index: true,
     follow: true,
