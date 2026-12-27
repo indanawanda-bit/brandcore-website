@@ -3,7 +3,7 @@ import "./globals.css";
 import Motion from "./components/Motion";
 import localFont from "next/font/local";
 import SiteLayout from "./components/SiteLayout";
-import { LOGO_URL, SEO, SITE_URL, SOCIAL_URLS, WA_NUMBER } from "./lib/seo";
+import { ADDRESS_LD, LOGO_URL, SEO, SITE_URL, SOCIAL_URLS, WA_NUMBER } from "./lib/seo";
 
 const home = SEO[""];
 /* Font disimpan di repo (bukan diunduh dari Google saat build) supaya build Vercel tidak gagal bila Google Fonts bermasalah. */
@@ -68,7 +68,7 @@ const orgLd = {
       image: LOGO_URL,
       email: "info@brandcore.id",
       telephone: `+${WA_NUMBER}`,
-      address: { "@type": "PostalAddress", addressCountry: "ID" },
+      address: ADDRESS_LD,
       areaServed: { "@type": "Country", name: "Indonesia" },
       knowsAbout: ["Digital PR", "Public Relations", "Press Release", "Distribusi Media", "Media Monitoring", "SEO", "Manajemen Reputasi"],
       contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", telephone: `+${WA_NUMBER}`, email: "business@brandcore.id", availableLanguage: ["id", "en"] }]

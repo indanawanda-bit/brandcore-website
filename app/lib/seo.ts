@@ -1,7 +1,13 @@
 export const SITE_URL = "https://www.brandcore.id";
 export const LOGO_URL = "https://apps.brandcore.id/brandcore-logo-transparent.png";
 /** Akun resmi BrandCore, dipakai di schema Organization (sameAs). */
-export const SOCIAL_URLS = ["https://www.linkedin.com/company/brandcore-id/", "https://www.instagram.com/brandcore_id/"];
+export const INSTAGRAM_URL = "https://www.instagram.com/brandcore_id/";
+export const INSTAGRAM_HANDLE = "@brandcore_id";
+export const SOCIAL_URLS = ["https://www.linkedin.com/company/brandcore-id/", INSTAGRAM_URL];
+/** Alamat resmi, ditulis persis seperti dari pemilik. Jangan menambah kecamatan atau kode pos tanpa konfirmasi. */
+const STREET = "GTA Blok A, Waringin Jaya", REGION = "Kab. Bogor";
+export const ADDRESS = `${STREET}, ${REGION}`;
+export const ADDRESS_LD = { "@type": "PostalAddress", streetAddress: STREET, addressLocality: REGION, addressCountry: "ID" };
 export const WA_NUMBER = "6281286897880";
 export const WA_URL = `https://wa.me/${WA_NUMBER}`;
 

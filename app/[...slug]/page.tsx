@@ -1,6 +1,6 @@
 import Write from "../components/Write";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ServiceIcon, WhatsApp, X } from "../components/Icons";
+import { ArrowRight, ArrowUpRight, Check, Instagram, MapPin, ServiceIcon, WhatsApp, X } from "../components/Icons";
 import AppDemo from "../components/demo/AppDemo";
 import { CoverageSection, TeamSection } from "../components/ProofSections";
 import type { ScriptName } from "../components/demo/scripts";
@@ -26,7 +26,7 @@ import { CASE_STUDIES, TESTIMONIALS } from "../lib/proof";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PAGE_OVERRIDES, REMOVED_PAGES, RELATED, type PageContent } from "../lib/content";
-import { SEO, canonical, pageLd, pageMetadata, WA_URL } from "../lib/seo";
+import { ADDRESS, INSTAGRAM_HANDLE, INSTAGRAM_URL, SEO, canonical, pageLd, pageMetadata, WA_URL } from "../lib/seo";
 import { SERVICE_LINKS, SECTOR_LINKS } from "../lib/nav";
 import Breadcrumbs from "../components/Breadcrumbs";
 import FaqSection from "../components/FaqSection";
@@ -182,7 +182,7 @@ const ABOUT_EXPECT = [["Jelas sejak awal", "Hasil kerja, jadwal, biaya, dan pemb
 function AboutExtra() {
  return <>
   <section className="doc-section" data-reveal><h2><Write text="Yang bisa Anda harapkan" /></h2><div className="doc-body"><ul className="mini-cards">{ABOUT_EXPECT.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}</ul></div></section>
-  <section className="doc-section" data-reveal><h2><Write text="Nama resmi dan kontak" /></h2><div className="doc-body"><dl className="kn-id"><div><dt>Badan usaha</dt><dd>PT Brand Core Indonesia</dd></div><div><dt>Berdiri sejak</dt><dd>2020</dd></div><div><dt>Produk</dt><dd><Link className="textlink" href="/products/corepr">CorePR</Link></dd></div><div><dt>WhatsApp</dt><dd>+62 812-8689-7880</dd></div><div><dt>Email</dt><dd>info@brandcore.id</dd></div></dl></div></section>
+  <section className="doc-section" data-reveal><h2><Write text="Nama resmi dan kontak" /></h2><div className="doc-body"><dl className="kn-id"><div><dt>Badan usaha</dt><dd>PT Brand Core Indonesia</dd></div><div><dt>Berdiri sejak</dt><dd>2020</dd></div><div><dt>Produk</dt><dd><Link className="textlink" href="/products/corepr">CorePR</Link></dd></div><div><dt>WhatsApp</dt><dd>+62 812-8689-7880</dd></div><div><dt>Email</dt><dd>info@brandcore.id</dd></div><div><dt>Instagram</dt><dd><a className="textlink" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">{INSTAGRAM_HANDLE}</a></dd></div><div><dt>Alamat</dt><dd>{ADDRESS}</dd></div></dl></div></section>
  </>;
 }
 
@@ -203,6 +203,8 @@ function ContactBlock() {
    <li><a href={WA_URL} target="_blank" rel="noopener noreferrer"><span className="icon-badge"><WhatsApp size={20} /></span><span><small>WhatsApp, paling cepat</small><b>+62 812-8689-7880</b></span></a></li>
    <li><a href="mailto:business@brandcore.id"><span className="icon-badge"><ServiceIcon href="/industries/corporate" size={20} /></span><span><small>Kerja sama & penawaran</small><b>business@brandcore.id</b></span></a></li>
    <li><a href="mailto:info@brandcore.id"><span className="icon-badge"><ServiceIcon href="/jasa-press-release" size={20} /></span><span><small>Informasi umum</small><b>info@brandcore.id</b></span></a></li>
+   <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer"><span className="icon-badge"><Instagram size={20} aria-hidden="true" /></span><span><small>Instagram</small><b>{INSTAGRAM_HANDLE}</b></span></a></li>
+   <li><address className="contact-place"><span className="icon-badge"><MapPin size={20} aria-hidden="true" /></span><span><small>Alamat</small><b>{ADDRESS}</b></span></address></li>
    <li><a href="https://apps.brandcore.id/login"><span className="icon-badge"><ServiceIcon href="/products/corepr" size={20} /></span><span><small>Sudah punya akun CorePR?</small><b>Masuk ke CorePR</b></span></a></li>
   </ul>
   <ContactForm />

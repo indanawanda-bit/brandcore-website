@@ -2,9 +2,9 @@ import Link from "next/link";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 import AshaChat from "./asha/AshaChat";
 import MobileMenu from "./MobileMenu";
-import { ArrowRight, ServiceIcon, WhatsApp } from "./Icons";
+import { ArrowRight, Instagram, MapPin, ServiceIcon, WhatsApp } from "./Icons";
 import { ABOUT_LINKS, SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
-import { LOGO_URL, WA_URL } from "../lib/seo";
+import { ADDRESS, INSTAGRAM_HANDLE, INSTAGRAM_URL, LOGO_URL, WA_URL } from "../lib/seo";
 
 export function SiteFooter() {
   return <>
@@ -19,6 +19,8 @@ export function SiteFooter() {
           <a className="btn btn-primary" href={WA_URL} target="_blank" rel="noopener noreferrer"><WhatsApp /> +62 812-8689-7880</a>
           <a href="mailto:info@brandcore.id">info@brandcore.id</a>
           <a href="mailto:business@brandcore.id">business@brandcore.id</a>
+          <a className="footer-line" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label={`Instagram BrandCore, ${INSTAGRAM_HANDLE}`}><Instagram size={18} aria-hidden="true" />{INSTAGRAM_HANDLE}</a>
+          <address className="footer-line"><MapPin size={18} aria-hidden="true" />{ADDRESS}</address>
         </div>
       </div>
       <div className="footer-cols">

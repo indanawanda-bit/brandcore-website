@@ -19,7 +19,7 @@ npm run dev
 - CorePR application: https://apps.brandcore.id
 
 ## Before production launch
-1. Confirm official company address, email, telephone, office hours, legal entity details and leadership.
+1. Confirm official company email, telephone, office hours, legal entity details and leadership.
 2. Replace placeholder portfolio/team information with approved content.
 3. Configure a real contact form endpoint and spam protection.
 4. Review legal pages with qualified counsel and align them with actual data practices.
