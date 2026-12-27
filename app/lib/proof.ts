@@ -65,6 +65,8 @@ export const COVERAGE: Coverage[] = [
  * Contoh: { name: "Nama Lengkap", role: "Founder & Managing Director", bio: "15 tahun di media relations...", photo: "/team/nama.jpg" }
  */
 export type Member = { name: string; role: string; bio: string; photo?: string; linkedin?: string };
+/** Foto tim tersedia dalam dua ukuran: nama.jpg (480px) dan nama-264.jpg untuk layar yang tidak butuh ukuran penuh. */
+export const photoSet = (photo: string) => `${photo.replace(/\.jpg$/, "-264.jpg")} 264w, ${photo} 480w`;
 export const TEAM: Member[] = [
   { name: "Ramanda", role: "Chief Operating Officer", bio: "Mengelola operasional layanan, tim, dan kualitas eksekusi setiap proyek.", photo: "/team/ramanda.jpg" },
   { name: "Ahmad Munjin", role: "Chief Executive Officer", bio: "Memimpin arah dan strategi BrandCore serta pengembangan layanan untuk klien.", photo: "/team/ahmad-munjin.jpg" }

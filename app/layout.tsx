@@ -3,7 +3,7 @@ import "./globals.css";
 import Motion from "./components/Motion";
 import localFont from "next/font/local";
 import SiteLayout from "./components/SiteLayout";
-import { LOGO_URL, SEO, SITE_URL, WA_NUMBER } from "./lib/seo";
+import { LOGO_URL, SEO, SITE_URL, SOCIAL_URLS, WA_NUMBER } from "./lib/seo";
 
 const home = SEO[""];
 /* Font disimpan di repo (bukan diunduh dari Google saat build) supaya build Vercel tidak gagal bila Google Fonts bermasalah. */
@@ -63,6 +63,7 @@ const orgLd = {
       alternateName: "BrandCore",
       description: "Digital PR Agency dan agency PR di Indonesia untuk press release, distribusi media online, media monitoring, SEO, dan manajemen reputasi.",
       url: SITE_URL,
+      sameAs: SOCIAL_URLS,
       logo: { "@type": "ImageObject", url: LOGO_URL, width: 138, height: 155 },
       image: LOGO_URL,
       email: "info@brandcore.id",

@@ -64,7 +64,7 @@ export default async function Home() {
       <div className="hero-bg" aria-hidden="true"><span className="orb orb-1" /><span className="orb orb-2" /></div>
       <div className="shell hero-grid has-demo">
         <div className="hero-copy">
-          <h1 id="hero-title"><Write now text="Digital PR Agency untuk membangun" of={9} /> <span className="accent"><Write now text="reputasi dan visibilitas brand." from={5} of={9} /></span></h1>
+          <h1 id="hero-title"><Write now text="BrandCore, Digital PR Agency untuk" of={9} /> <span className="accent"><Write now text="reputasi dan visibilitas brand." from={5} of={9} /></span></h1>
           <p className="lead"><strong className="lead-line">Urusan PR, seperti belanja di marketplace.</strong> Pilih media, lihat harganya, bayar, lalu pantau sampai tayang. Butuh dibantu? Tim BrandCore mengerjakan press release, media monitoring, sampai SEO.</p>
           <div className="actions">
             <a className="btn btn-primary btn-lg" href={WA_CONSULT} target="_blank" rel="noopener noreferrer"><WhatsApp size={19} /> Konsultasi gratis</a>
@@ -82,7 +82,7 @@ export default async function Home() {
     <section className="logos" aria-labelledby="clients-title">
       <div className="shell">
         <h2 id="clients-title">Dipercaya berbagai organisasi dan brand</h2>
-        <div className="marquee"><ul className="marquee-track">{[...CLIENTS, ...CLIENTS].map((c, i) => <li key={c.name + i} aria-hidden={i >= CLIENTS.length || undefined}><img src={c.src} alt={i < CLIENTS.length ? "Logo " + c.name : ""} loading="lazy" /></li>)}</ul></div>
+        <div className="marquee"><ul className="marquee-track">{[...CLIENTS, ...CLIENTS].map((c, i) => <li key={c.name + i} aria-hidden={i >= CLIENTS.length || undefined}><img src={c.src} width={c.w} height={c.h} alt={i < CLIENTS.length ? "Logo " + c.name : ""} loading="lazy" /></li>)}</ul></div>
       </div>
     </section>
     </> },
@@ -160,7 +160,7 @@ export default async function Home() {
         <p className="center-link"><Link className="textlink" href="/jasa-distribusi-media">Lihat jasa distribusi media <ArrowRight size={16} aria-hidden="true" /></Link></p>
         </Split>
         <ul className="sr-only">{MEDIA_NETWORK.map(([name]) => <li key={name}>{name}</li>)}</ul>
-        <div className="media-marquee" aria-hidden="true">{[0, 1].map(row => { const list = row ? MEDIA_NETWORK.slice(16) : MEDIA_NETWORK.slice(0, 16); return <div className={"marquee" + (row ? " marquee-reverse" : "")} key={row}><ul className="marquee-track">{[...list, ...list].map(([name, domain], i) => <li className="media-chip" key={domain + i}><img src={mediaFavicon(domain)} alt="" width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul></div>; })}</div>
+        <div className="media-marquee" aria-hidden="true">{[0, 1].map(row => { const list = row ? MEDIA_NETWORK.slice(16) : MEDIA_NETWORK.slice(0, 16); return <div className={"marquee" + (row ? " marquee-reverse" : "")} key={row}><ul className="marquee-track">{[...list, ...list].map(([name, domain], i) => <li className="media-chip" key={domain + i}><img src={mediaFavicon(domain)} alt={i < list.length ? "Logo " + name : ""} width="20" height="20" loading="lazy" /><span>{name}</span></li>)}</ul></div>; })}</div>
       </div>
     </section>
     </> },

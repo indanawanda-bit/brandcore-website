@@ -14,11 +14,14 @@ const PHOTOS={
  digital:{src:"https://images.unsplash.com/photo-1712904311048-dd345c13a7c2"+PARAMS,alt:"Laptop di meja kerja menampilkan statistik kinerja konten digital"},
  strategic:{src:"https://images.unsplash.com/photo-1758691736493-aa6d22c0f8a6"+PARAMS,alt:"Tim komunikasi berdiskusi strategi dalam rapat di kantor"}
 };
-export function insightPhoto(a:PhotoInput){
+/** Ukuran lebih kecil dari foto yang sama, supaya HP tidak memuat foto selebar 1600px. */
+const photoSet=(src:string)=>[480,800,1200,1600].map(w=>src.replace("w=1600&h=900","w="+w+"&h="+w*9/16)+" "+w+"w").join(", ");
+const ready=(p:{src:string;alt:string})=>({...p,srcSet:photoSet(p.src)});
+export function insightPhoto(a:PhotoInput):{src:string;alt:string;srcSet?:string}{
  const own=(a.cover_image_url||"").trim();
  if(/^https?:\/\//i.test(own)&&!/\.svg(\?|$)/i.test(own))return {src:own,alt:"Foto artikel: "+(a.title||"")};
  const text=((a.category||"")+" "+(a.title||"")).toLowerCase();
- if(text.includes("media")||text.includes("press")||text.includes("relations"))return PHOTOS.media;
- if(text.includes("digital")||text.includes("seo")||text.includes("visibility"))return PHOTOS.digital;
- return PHOTOS.strategic;
+ if(text.includes("media")||text.includes("press")||text.includes("relations"))return ready(PHOTOS.media);
+ if(text.includes("digital")||text.includes("seo")||text.includes("visibility"))return ready(PHOTOS.digital);
+ return ready(PHOTOS.strategic);
 }

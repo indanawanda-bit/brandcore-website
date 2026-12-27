@@ -7,7 +7,7 @@ import { compact, place, pressLabel, rupiah, type CatalogMedia } from "../lib/ca
 export function MediaLogo({ media, size = 40, eager, token = true }: { media: CatalogMedia; size?: number; eager?: boolean; /** Ikut terbang di animasi cerita beranda. */ token?: boolean }) {
   const [failed, setFailed] = useState(false);
   return <span className="mk-logo" style={{ width: size, height: size }} aria-hidden="true">
-    {failed ? media.name.slice(0, 2).toUpperCase() : <img data-token={token ? "" : undefined} src={media.logo} alt="" width={size} height={size} loading={eager ? "eager" : "lazy"} decoding="async" ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true); }} onError={() => setFailed(true)} />}
+    {failed ? media.name.slice(0, 2).toUpperCase() : <img data-token={token ? "" : undefined} src={media.logo} alt={"Logo " + media.name} width={size} height={size} loading={eager ? "eager" : "lazy"} decoding="async" ref={el => { if (el?.complete && !el.naturalWidth) setFailed(true); }} onError={() => setFailed(true)} />}
   </span>;
 }
 

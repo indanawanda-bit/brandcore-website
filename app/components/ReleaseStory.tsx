@@ -61,7 +61,7 @@ export default function ReleaseStory() {
         </svg>)}
 
         <ul className="rs-media">{MEDIA.map(([name, domain], i) => <li key={domain} style={{ "--m": i, "--col": i % 2, "--row": Math.floor(i / 2) } as CSSProperties}>
-          <img src={mediaFavicon(domain)} alt="" width="32" height="32" />
+          <img src={mediaFavicon(domain)} alt={"Logo " + name} width="32" height="32" />
           <span><b>{name}</b><span className="rs-status"><em className="rs-sent">Terkirim</em><em className="rs-up">Tayang</em></span></span>
           <i className="rs-tick"><Check strokeWidth={3} /></i>
         </li>)}</ul>
@@ -78,7 +78,7 @@ export default function ReleaseStory() {
           <div className="rs-page rs-report">
             <div className="rs-rhead"><img src="/brandcore-logo.png" alt="" width="138" height="155" /><span><b>Laporan Publikasi</b><small>Perusahaan Anda</small></span></div>
             <div className="rs-sum"><b>6</b><span>dari 6 media<br />sudah tayang</span></div>
-            <ul>{MEDIA.map(([name, domain], i) => <li key={domain} style={{ "--m": i } as CSSProperties}><img src={mediaFavicon(domain)} alt="" width="32" height="32" /><b>{name}</b><u>Buka tautan</u></li>)}</ul>
+            <ul>{MEDIA.map(([name, domain], i) => <li key={domain} style={{ "--m": i } as CSSProperties}><img src={mediaFavicon(domain)} alt={"Logo " + name} width="32" height="32" /><b>{name}</b><u>Buka tautan</u></li>)}</ul>
           </div>
           <span className="rs-note rs-note-link"><Check strokeWidth={3} /> Tautan artikel tercatat</span>
           <span className="rs-note rs-note-pdf"><Check strokeWidth={3} /> PDF siap dikirim</span>
