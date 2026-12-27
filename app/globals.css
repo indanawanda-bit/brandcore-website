@@ -287,6 +287,8 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
 .footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .footer-contact a:not(.btn){color:var(--ink-2)}
 .footer-contact a:not(.btn):hover{color:var(--brand)}
+.footer-line{display:inline-flex;align-items:center;gap:8px;font-style:normal}
+.footer-line svg{flex:none}
 .footer-cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;padding:36px 0}
 .footer-cols h2{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px;letter-spacing:0}
 .footer-cols a{display:block;padding:5px 0;color:var(--ink-3)}
@@ -337,7 +339,8 @@ a.card-row:hover .card-row-arrow{color:var(--brand)}
 /* Kontak */
 .contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .contact-list{list-style:none;display:grid;gap:12px}
-.contact-list a{display:flex;align-items:center;gap:16px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:border-color .2s}
+.contact-list a,.contact-place{display:flex;align-items:center;gap:16px;padding:18px 20px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:border-color .2s}
+.contact-place{font-style:normal}
 .contact-list a:hover{border-color:var(--brand-line)}
 .contact-list small{display:block;font-size:14px;color:var(--ink-3)}
 .contact-list b{display:block;font-size:18px;font-weight:600}

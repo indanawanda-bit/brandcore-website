@@ -7,7 +7,7 @@ import { asksPress, pressFacts } from "./dewan-pers";
 import { asksScope, findMedia, mediaFacts, scopeFacts, type MediaResult, type Turn } from "./media-intent";
 import { SERVICE_LINKS } from "./nav";
 import { STATS } from "./proof";
-import { HOME_FAQ, SEO } from "./seo";
+import { ADDRESS, HOME_FAQ, INSTAGRAM_HANDLE, SEO } from "./seo";
 
 /**
  * Data untuk Asha, asisten di website. Sumbernya isi website sendiri (FAQ, halaman layanan, paket), katalog media,
@@ -55,9 +55,16 @@ const OWN: Doc[] = [
     text: "Pemilik media online bisa mengajukan medianya lewat WhatsApp. Kirim nama media, alamat website, kontak, layanan, dan harga. Tim BrandCore memeriksa dulu, lalu harga dan cara pembayaran disepakati bersama sebelum media ditampilkan." },
   { title: "Sejak kapan BrandCore berdiri", keys: "berdiri sejak kapan tahun sejarah kisah siapa brandcore profil pandemi umkm brand kecil", link: { label: "Siapa BrandCore", href: "/about" },
     text: "BrandCore berdiri sejak 2020, di awal pandemi, saat kegiatan dan pekerjaan PR pindah ke online. BrandCore ingin brand kecil juga punya kesempatan tampil di media: media bisa dipesan satu per satu dan harganya terlihat sejak awal." },
-  { title: "Kontak BrandCore", keys: "kontak hubungi whatsapp wa telepon nomor email alamat kantor cs admin orang manusia sales",
-    text: "WhatsApp admin: +62 812-8689-7880. Email: info@brandcore.id dan business@brandcore.id. Konsultasi awal gratis. Bisa juga meninggalkan nama dan nomor WhatsApp lewat tombol Minta dihubungi di chat ini. Alamat kantor belum ada di website." }
+  { title: "Kontak BrandCore", keys: "kontak hubungi whatsapp wa telepon nomor email cs admin orang manusia sales", link: { label: "Halaman Kontak", href: "/contact" },
+    text: "WhatsApp admin: +62 812-8689-7880. Email: info@brandcore.id dan business@brandcore.id. Konsultasi awal gratis. Bisa juga meninggalkan nama dan nomor WhatsApp lewat tombol Minta dihubungi di chat ini." },
+  { title: "Alamat dan Instagram BrandCore", keys: "alamat kantor kantornya lokasi lokasinya letak address office location instagram ig medsos sosmed akun resmi", link: { label: "Halaman Kontak", href: "/contact" },
+    text: `Alamat BrandCore: ${ADDRESS}. Instagram resmi BrandCore: ${INSTAGRAM_HANDLE}. Jam buka kantor tidak tercantum di website, jadi kalau mau datang, tanyakan dulu ke admin lewat WhatsApp.` }
 ];
+
+/** Menanyakan alamat atau Instagram milik BrandCore sendiri, bukan mencari media di suatu daerah atau posting Homeless Media. */
+const OWN_PLACE = /\b(?:alamat|lokasi|letak|kantor)(?:nya|mu)?\b.*\b(?:brandcore|kantor(?:nya|mu)?|kalian|kamu|mana|bogor)\b|\bbrandcore\b.*\b(?:alamat|lokasi|kantor)(?:nya)?\b|\b(?:office|address)\b/i;
+const OWN_INSTAGRAM = /\b(?:instagram|ig|medsos|sosmed)(?:nya|mu)?\b.*\b(?:brandcore|kalian|kamu)\b|\bbrandcore\b.*\b(?:instagram|ig|medsos|sosmed)(?:nya)?\b|^\W*(?:ada |punya |apa )?(?:akun )?(?:instagram|ig)nya\b/i;
+const asksOwnContact = (q: string) => !/\b(?:media|berita|liputan|homeless|posting|pasang|iklan|harga)\b/i.test(q) && (OWN_PLACE.test(q) || OWN_INSTAGRAM.test(q));
 
 const PLAN_DOC: Doc = {
   title: "Harga dan isi paket langganan CorePR", keys: "beda bedanya perbedaan harga paket langganan biaya tarif starter business bisnis professional custom bulanan tahunan diskon klien pengguna isi detail dapat didapat fitur lengkap kuota termasuk", link: LINK.harga,
@@ -138,8 +145,15 @@ export async function gather(question: string, history: Turn[], search?: string)
     title: `Promo: ${banner.title}`, keys: "promo diskon murah paket hemat harga media 100",
     text: `${banner.title}: harga normal ${rupiah(Number(banner.original_price))}, harga promo ${rupiah(Number(banner.promo_price))} (${banner.discount_label}). ${banner.footnote}. Klaim lewat WhatsApp admin.`
   });
-  const media = search ? findMedia(catalog, search) : findMedia(catalog, question, history);
+  const own = !search && asksOwnContact(question);
+  const media = own ? null : search ? findMedia(catalog, search) : findMedia(catalog, question, history);
   const ranked = rank(docs, question, previous);
+  if (own) {
+    const doc = OWN.find(d => d.title === "Alamat dan Instagram BrandCore")!;
+    const at = ranked.findIndex(r => r.doc === doc);
+    if (at >= 0) ranked.splice(at, 1);
+    ranked.unshift({ doc, score: 100 });
+  }
   // Soal verifikasi media, penjelasan Dewan Pers selalu dibawa paling depan.
   if (asksPress(question)) ranked.unshift({ doc: { title: "Media terverifikasi Dewan Pers", text: pressFacts(catalog), link: LINK.katalog,
     short: "Media dengan centang hijau di Katalog Media tercatat di daftar resmi Dewan Pers. Administratif artinya dokumen perusahaannya sudah diperiksa, faktual artinya Dewan Pers juga mengecek langsung ke medianya. Media tanpa tanda belum ditemukan di daftar itu, tapi bukan berarti abal-abal." }, score: 99 });
