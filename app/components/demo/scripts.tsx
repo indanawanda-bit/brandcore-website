@@ -1,6 +1,6 @@
 "use client";
 import type { ReactNode } from "react";
-import { Activity, AlertTriangle, Bell, CalendarDays, CheckCircle2, ChevronDown, Contact, Download, FileText, Globe, LayoutDashboard, Link2, Megaphone, Search, Send, ShoppingCart, TrendingUp, Users } from "lucide-react";
+import { Activity, Bell, CalendarDays, CheckCircle2, ChevronDown, Contact, Download, FileText, Globe, LayoutDashboard, Link2, Megaphone, Search, Send, ShoppingCart, TrendingUp, Users } from "lucide-react";
 import { rupiah } from "../../lib/catalog";
 
 export const STAGE_W = 880;
@@ -25,7 +25,7 @@ const MEDIA = [
 /* ---------- Kerangka aplikasi CorePR ---------- */
 const NAV: [string, typeof LayoutDashboard][] = [
   ["Overview", LayoutDashboard], ["Clients", Users], ["PR Management", Megaphone], ["PR Monitoring", Link2], ["PR Activities", Activity],
-  ["PR Calendar", CalendarDays], ["Keyword Monitoring", Search], ["Publication Review", CheckCircle2], ["Media Relations", Contact], ["Social & CSR", Activity], ["Reports", FileText]
+  ["PR Calendar", CalendarDays], ["Reputasi", Search], ["Publication Review", CheckCircle2], ["Media Relations", Contact], ["Social & CSR", Activity], ["Reports", FileText]
 ];
 function Shell({ active, crumb, cart = 0, bell = 0, children }: { active: string; crumb?: string; cart?: number; bell?: number; children: ReactNode }) {
   return <div className="cp">
@@ -128,7 +128,7 @@ const FEED = [
 function Monitoring({ s }: { s: DemoState }) {
   const n = s.feed || 0;
   return <>
-    <div className="cp-head"><div><div className="cp-title">Keyword Monitoring</div><p>Pantau pemberitaan berdasarkan kata kunci</p></div></div>
+    <div className="cp-head"><div><div className="cp-title">Reputasi</div><p>Pantau pemberitaan berdasarkan kata kunci</p></div></div>
     <div className="cp-tool"><span className="cp-search wide" data-t="kw"><Search size={13} />{s.kw || <i>Tambah kata kunci…</i>}</span><span data-t="kw-add" className="cp-btn">Pantau</span></div>
     <div className="cp-split">
       <div className="cp-card cp-feed">{FEED.slice(0, n).map(f => <div className="cp-feed-i" key={f.t}><Logo d={f.d} n={f.m} /><span><b>{f.t}</b><small>{f.m} · baru saja</small></span><Pill tone={f.s === "ok" ? "ok" : f.s === "bad" ? "bad" : "muted"}>{f.s === "ok" ? "Positif" : f.s === "bad" ? "Negatif" : "Netral"}</Pill></div>)}
@@ -139,15 +139,23 @@ function Monitoring({ s }: { s: DemoState }) {
     </div>
   </>;
 }
-function Alerts({ s }: { s: DemoState }) {
+// Meniru menu Reputasi > Penanganan Isu di aplikasi. Kalau halaman itu berubah, ubah juga di sini.
+const ISSUE = { title: "Keluhan antrean panjang saat promo", date: "Mulai 3 Feb 2027" };
+function Issues({ s }: { s: DemoState }) {
+  const done = s.done || 0;
+  if (!s.issue) return <>
+    <div className="cp-head"><div><div className="cp-title">Berita</div><p>Berita negatif yang perlu ditanggapi</p></div></div>
+    <div className="cp-feed">{["Pelanggan Keluhkan Antrean Panjang saat Promo", "Antrean Promo Mengular di Sejumlah Gerai"].map((t, i) => <div key={t} className="cp-neg"><span><b>{t}</b><small>{i ? "Media Contoh B" : "Media Contoh A"} · 3 Feb 2027</small></span><Pill tone="bad">Negatif</Pill><span data-t={"make-" + i} className="cp-btn">Jadikan isu</span></div>)}</div>
+  </>;
   return <>
-    {s.open && <div className="cp-drop"><b>Notifikasi</b><div data-t="notice" className="cp-note bad"><AlertTriangle size={14} /><span><b>Lonjakan pemberitaan negatif</b><small>Kata kunci "layanan pelanggan" · 12 menit lalu</small></span></div><div className="cp-note"><CheckCircle2 size={14} /><span><b>3 publikasi baru tayang</b><small>1 jam lalu</small></span></div></div>}
-    <div className="cp-head"><div><div className="cp-title">{s.issue ? "Isu: Keluhan layanan pelanggan" : "Overview"}</div><p>{s.issue ? "Prioritas tinggi · dipantau tim" : "Ringkasan workspace"}</p></div>{s.issue && <Pill tone="bad">Perlu respons</Pill>}</div>
-    {s.issue ? <div className="cp-split">
-      <div className="cp-card cp-chart"><div className="cp-chart-h"><b>Volume pemberitaan</b><span className="cp-muted">24 jam</span></div>
-        <svg viewBox="0 0 300 110" className="cp-line-chart"><path className={s.draw ? "draw" : ""} d="M0 95 L40 92 L80 90 L120 86 L160 80 L190 55 L220 30 L250 22 L300 40" /></svg></div>
-      <div className="cp-card cp-check"><b>Langkah respons</b>{["Verifikasi fakta dengan tim internal", "Siapkan holding statement", "Tunjuk juru bicara", "Pantau perkembangan 48 jam"].map((t, i) => <div key={t} data-t={"task-" + i} className={"cp-task" + (i < (s.done || 0) ? " done" : "")}><span className="cp-box">{i < (s.done || 0) && <CheckCircle2 size={13} />}</span>{t}</div>)}</div>
-    </div> : <div className="cp-kpis">{[["Publikasi bulan ini", "128"], ["Isu dipantau", "4"], ["Sentimen positif", "81%"], ["Laporan", "6"]].map(([k, v]) => <div key={k} className="cp-kpi"><small>{k}</small><b>{v}</b></div>)}</div>}
+    <div className="cp-head"><div><div className="cp-title">{ISSUE.title}</div><p>Penanganan Isu · {ISSUE.date}</p></div><Pill tone="bad">Bahaya Tinggi</Pill></div>
+    <div className="cp-split">
+      <div className="cp-card cp-check"><b>Langkah respons <span className="cp-muted">{done} dari 4 selesai</span></b>{["Kumpulkan fakta di lapangan", "Tunjuk satu juru bicara", "Lengkapi pernyataan singkat", "Kirim pernyataan ke media"].map((t, i) => <div key={t} data-t={"task-" + i} className={"cp-task" + (i < done ? " done" : "")}><span className="cp-box">{i < done && <CheckCircle2 size={13} />}</span>{t}</div>)}</div>
+      <div className="cp-card cp-chart"><div className="cp-chart-h"><b>Sebelum dan sesudah ditanggapi</b></div>
+        <div className="cp-ba"><span><small>14 hari sebelum</small><b>5</b></span><span><small>14 hari sesudah</small><b>{s.draw ? "1" : "–"}</b></span></div>
+        <svg viewBox="0 0 300 90" className="cp-line-chart"><line x1="150" y1="4" x2="150" y2="86" className="cp-cut" /><path className={s.draw ? "draw" : ""} d="M0 86 L105 86 L125 16 L145 86 L210 86 L225 70 L240 86 L300 86" /></svg></div>
+    </div>
+    <div className="cp-card cp-say"><b>Pernyataan singkat</b><p>Kami memahami kekecewaan pelanggan yang mengantre lama. Kasir tambahan sudah dibuka di semua gerai, dan perkembangan berikutnya akan kami sampaikan secara terbuka.</p><div className="cp-row"><span className="cp-btn ghost">Salin</span><span className="cp-btn ghost">Kirim ke tim lewat WA</span><span className="cp-btn ghost">Unduh PDF</span></div></div>
   </>;
 }
 function Calendar({ s }: { s: DemoState }) {
@@ -262,16 +270,16 @@ const monitoring: Script = {
     { set: { feed: 1 }, wait: 600 }, { set: { feed: 2 }, wait: 600 }, { set: { feed: 3 }, wait: 600 }, { set: { feed: 4 }, wait: 600 }, { set: { feed: 5 }, wait: 1200 },
     { at: "nav-Publication Review", click: true, wait: 900 }
   ],
-  render: s => <Shell active="Keyword Monitoring"><Monitoring s={s} /></Shell>
+  render: s => <Shell active="Reputasi"><Monitoring s={s} /></Shell>
 };
 const reputation: Script = {
-  label: "Animasi ilustrasi: notifikasi isu, analisis lonjakan pemberitaan, dan langkah respons di CorePR",
-  init: { open: false, issue: false, done: 0, draw: false, bell: 2 }, poster: { issue: true, done: 2, draw: true, bell: 0 },
+  label: "Animasi ilustrasi: berita negatif dijadikan isu, lalu langkah responsnya dikerjakan satu per satu di Penanganan Isu CorePR",
+  init: { issue: false, done: 0, draw: false }, poster: { issue: true, done: 2, draw: true },
   steps: [
-    { at: "bell", click: true, set: { open: true }, wait: 700 }, { at: "notice", click: true, set: { open: false, issue: true, bell: 0 }, wait: 300 }, { set: { draw: true }, wait: 1400 },
-    { at: "task-0", click: true, set: { done: 1 }, wait: 500 }, { at: "task-1", click: true, set: { done: 2 }, wait: 500 }, { at: "task-2", click: true, set: { done: 3 }, wait: 500 }, { at: "task-3", click: true, set: { done: 4 }, wait: 1200 }
+    { at: "make-0", click: true, set: { issue: true }, wait: 700 },
+    { at: "task-0", click: true, set: { done: 1 }, wait: 500 }, { at: "task-1", click: true, set: { done: 2 }, wait: 500 }, { at: "task-2", click: true, set: { done: 3 }, wait: 500 }, { at: "task-3", click: true, set: { done: 4 }, wait: 500 }, { set: { draw: true }, wait: 1800 }
   ],
-  render: s => <Shell active="Keyword Monitoring" crumb={s.issue ? "Isu" : "Overview"} bell={s.bell}><Alerts s={s} /></Shell>
+  render: s => <Shell active="Reputasi" crumb={s.issue ? "Penanganan Isu" : "Berita"}><Issues s={s} /></Shell>
 };
 const calendar: Script = {
   label: "Animasi ilustrasi: menyusun rencana komunikasi di PR Calendar CorePR",
