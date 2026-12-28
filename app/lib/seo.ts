@@ -137,7 +137,7 @@ export const SEO: Record<string, PageSeo> = {
     name: "Manajemen Reputasi",
     service: "Jasa Manajemen Reputasi",
     faq: [
-      { q: "Apakah BrandCore bisa menghapus berita negatif?", a: "Tidak. Kami tidak menghapus atau menekan pemberitaan. Kami membantu menyiapkan respons yang jujur, meluruskan fakta, dan membangun informasi positif yang sah." },
+      { q: "Apakah BrandCore bisa menghapus berita negatif?", a: "Tidak. Kami tidak menghapus berita dan tidak meminta media mencabutnya. Yang kami bantu adalah menyiapkan respons yang jujur, meluruskan fakta, lalu menerbitkan informasi resmi dan berita positif yang benar supaya lebih mudah ditemukan di Google. Urutan hasil pencarian tetap ditentukan Google, jadi hasilnya tidak bisa kami jamin." },
       { q: "Kapan sebaiknya mulai menyiapkan manajemen reputasi?", a: "Sebelum krisis terjadi. Peta risiko dan panduan respons yang siap pakai membuat tim lebih cepat dan tenang saat isu muncul." }
     ]
   },

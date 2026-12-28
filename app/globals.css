@@ -823,9 +823,20 @@ a.card:hover .icon-badge{background:var(--brand);color:#fff}
 .cp-note small{display:block;color:#8b98a8;font-size:10px}
 .cp-check{display:grid;gap:8px;align-content:start}
 .cp-task{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;border:1px solid #f0f2f5;font-size:11.5px;transition:background-color .3s,color .3s}
-.cp-task.done{background:#f3fbf6;color:#1d7a46;text-decoration:line-through;text-decoration-color:rgba(29,122,70,.4)}
+.cp-task.done{background:#f3fbf6;color:#1d7a46}
 .cp-box{width:16px;height:16px;border-radius:4px;border:1.5px solid #c9d1db;display:grid;place-items:center;flex:0 0 auto}
 .cp-task.done .cp-box{border-color:#1d7a46}
+.cp-check>b{display:flex;justify-content:space-between;gap:8px}.cp-check>b .cp-muted{font-weight:500}
+.cp-neg{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e5eaf0;border-radius:10px;background:#fff;margin-bottom:6px}
+.cp-neg>span:first-child{flex:1;min-width:0}
+.cp-neg b{display:block;font-size:12px;line-height:1.35;color:#24364b}
+.cp-neg small{display:block;font-size:10px;color:#8b98a8;margin-top:2px}
+.cp-ba{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.cp-ba span{padding:7px 9px;border-radius:8px;background:#f7f8fa}
+.cp-ba small{display:block;font-size:10px;color:#5e6b7a}
+.cp-ba b{display:block;font-size:18px;color:#24364b}
+.cp-say{margin-top:12px}.cp-say p{margin:6px 0 10px;font-size:11.5px;line-height:1.55;color:#4a5868}
+.cp-cut{stroke:#aab4c0;stroke-width:1.5;stroke-dasharray:4 4}
 .cp-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .cp-cal>b{font-size:10px;color:#8b98a8;text-align:center;padding-bottom:2px}
 .cp-day{height:62px;border:1px solid #e5eaf0;border-radius:8px;background:#fff;padding:5px;display:flex;flex-direction:column;gap:3px;transition:border-color .25s,background-color .25s}
