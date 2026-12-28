@@ -3,6 +3,7 @@ import FloatingWhatsApp from "./FloatingWhatsApp";
 import AshaChat from "./asha/AshaChat";
 import MobileMenu from "./MobileMenu";
 import { ArrowRight, Instagram, Mail, MapPin, ServiceIcon, WhatsApp } from "./Icons";
+import BrandLogo from "./BrandLogo";
 import { ABOUT_LINKS, SECTOR_LINKS, SERVICE_LINKS } from "../lib/nav";
 import { ADDRESS, INSTAGRAM_HANDLE, INSTAGRAM_URL, LOGO_URL, WA_URL } from "../lib/seo";
 
@@ -39,7 +40,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return <>
     <a className="skip" href="#isi">Langsung ke isi</a>
     <header className="nav"><div className="shell navinner">
-      <Link href="/" className="brand-logo" aria-label="BrandCore Indonesia, ke beranda"><img src={LOGO_URL} alt="Logo BrandCore Indonesia" width="138" height="155" loading="eager" fetchPriority="high" /></Link>
+      <Link href="/" className="brand-logo" aria-label="BrandCore Indonesia, ke beranda"><BrandLogo /></Link>
       <nav className="navlinks" aria-label="Menu utama">
         <div className="navdrop">
           <Link href="/services" className="navdrop-trigger">Layanan <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></Link>
