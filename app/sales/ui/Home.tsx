@@ -1,11 +1,12 @@
 "use client";
-import { CalendarCheck, FileSpreadsheet, Plus } from "lucide-react";
+import { CalendarCheck, CalendarClock, CircleAlert, FileSpreadsheet, Plus, Send, UsersRound, Wallet } from "lucide-react";
 import { useMemo, useState } from "react";
-import { ACTIVITY, METRICS, SOURCE, SOURCES, STATUS, addDays, dayOf, isComplete, isDue, isOpen, isStale, leadName, monthName, relativeDay, rupiah, shortDate, staleDays, type BoardRow, type Lead, type Numbers, type Recent, type Status } from "../types";
+import { ACTIVITY, GROUP, GROUPS, METRICS, SOURCE, SOURCES, STATUS, addDays, dayOf, isComplete, isDue, isOpen, leadName, leadsIn, monthName, relativeDay, rupiah, shortDate, staleDays, type BoardRow, type Group, type Lead, type Numbers, type Recent, type Status } from "../types";
 import type { Go } from "./SalesBar";
 import { ClockCard, TodayCard } from "./Attendance";
+import Board from "./Board";
 import { AreaChart, Bars, Segmented, type Point } from "./charts";
-import { ContactIcons, FollowUp, StatusPill, WhoSelect, useDesk } from "./parts";
+import { Avatar, ContactIcons, FollowUp, WhoSelect, useDesk } from "./parts";
 
 const ZERO: Numbers = { leads: 0, contacted: 0, demos: 0, deals: 0 };
 const sum = (rows: Numbers[]) => rows.reduce((a, r) => ({ leads: a.leads + r.leads, contacted: a.contacted + r.contacted, demos: a.demos + r.demos, deals: a.deals + r.deals }), ZERO);
@@ -26,12 +27,30 @@ function LeadRows({ leads, side, today }: { leads: Lead[]; side: (l: Lead) => Re
   return <>
     <ul className="sw-rows">{leads.slice(0, all ? undefined : 5).map(l => <li key={l.id}>
       <button type="button" className="sw-row" onClick={() => open(l.id)}>
-        <span className="sw-row-main"><b>{leadName(l)}</b><small>{[l.name && l.company, admin && !who && data.members.find(m => m.id === l.owner_id)?.name].filter(Boolean).join(", ") || (l.last_touch_at ? `Terakhir ${relativeDay(dayOf(l.last_touch_at), today)}` : "Belum dihubungi")}</small></span>
-        <StatusPill status={l.status} /><span className="sw-row-side">{side(l)}</span>
+        <Avatar lead={l} /><span className="sw-row-main"><b>{leadName(l)}</b><small>{[l.name && l.company, admin && !who && data.members.find(m => m.id === l.owner_id)?.name].filter(Boolean).join(", ") || (l.last_touch_at ? `Terakhir ${relativeDay(dayOf(l.last_touch_at), today)}` : "Belum dihubungi")}</small><small className="sw-call-side">{side(l)}</small></span>
       </button><ContactIcons lead={l} />
     </li>)}</ul>
     {leads.length > 5 && <button type="button" className="sw-more" onClick={() => setAll(!all)}>{all ? "Tampilkan lebih sedikit" : `Lihat semua (${leads.length})`}</button>}
   </>;
+}
+
+/* ---------- Siapa yang dihubungi sekarang ---------- */
+const NONE: Record<Group, string> = {
+  due: "Tidak ada follow-up yang jatuh tempo. Jadwal berikutnya diisi saat mencatat kegiatan.",
+  baru: "Semua leads sudah pernah dihubungi.",
+  diam: "Aman. Leads tanpa jadwal yang didiamkan 7 hari akan muncul di sini."
+};
+function CallList({ leads, today }: { leads: Lead[]; today: string }) {
+  const { open } = useDesk();
+  const lists = useMemo(() => Object.fromEntries(GROUPS.map(g => [g, leadsIn(leads, g, today)])) as Record<Group, Lead[]>, [leads, today]);
+  const [group, setGroup] = useState<Group>(() => GROUPS.find(g => lists[g].length) || "due");
+  const list = lists[group];
+  return <section className="sw-card sw-call" aria-labelledby="sw-call"><div className="sw-card-head"><h2 id="sw-call">Hubungi sekarang</h2>
+      <button type="button" className="sw-wa-full" onClick={() => open(`kirim-${group}`)}><Send size={16} aria-hidden="true" /> Kirim beruntun</button></div>
+    <div className="sw-tabline" role="group" aria-label="Kelompok leads">{GROUPS.map(g => <button key={g} type="button" aria-pressed={group === g} onClick={() => setGroup(g)}>{GROUP[g].label} <small>{lists[g].length}</small></button>)}</div>
+    {list.length ? <LeadRows key={group} leads={list} today={today} side={l => group === "due" ? <FollowUp lead={l} today={today} /> : group === "diam" ? `${staleDays(l, today)} hari` : `Masuk ${relativeDay(dayOf(l.created_at), today)}`} />
+      : <p className="sw-empty"><CalendarCheck size={20} aria-hidden="true" /> {NONE[group]}</p>}
+  </section>;
 }
 
 export const recentText = (a: Pick<Recent, "type" | "to_status">) =>
@@ -116,9 +135,8 @@ export default function Home({ go }: { go: Go }) {
   const one = rows.length === 1 && (who || !admin) ? rows[0] : null;
   const mine = one && one.active && one.of > 1 && one.leads + one.contacted + one.demos + one.deals > 0 ? one : null;
   const leads = useMemo(() => data.leads.filter(l => !who || l.owner_id === who), [data.leads, who]);
-  const due = leads.filter(l => isDue(l, today)).sort((a, b) => a.next_follow_up!.localeCompare(b.next_follow_up!));
+  const due = leads.filter(l => isDue(l, today));
   const late = due.filter(l => l.next_follow_up! < today).length;
-  const stale = leads.filter(l => isStale(l, today)).sort((a, b) => staleDays(b, today) - staleDays(a, today));
   const fresh = leads.filter(l => l.status === "baru").length;
   const missing = leads.filter(l => !isComplete(l)).length;
   const open_ = leads.filter(isOpen), running = open_.reduce((a, l) => a + (l.value || 0), 0);
@@ -137,11 +155,13 @@ export default function Home({ go }: { go: Go }) {
         {admin && data.members.length === 1 && <button type="button" className="btn btn-secondary btn-sm" onClick={() => go("tim")}>Buat akun sales</button>}</div></section>}
 
     <div className="sw-kpis">
-      <button type="button" onClick={() => go("leads")}><span>Total leads</span><b>{nf(leads.length)}</b><small>{fresh ? `${nf(fresh)} belum dihubungi` : "semua sudah dihubungi"}</small></button>
-      <button type="button" onClick={() => go("leads", "due")}><span>Perlu follow-up</span><b>{nf(due.length)}</b><small className={late ? "sw-late" : undefined}>{late ? `${nf(late)} terlambat` : "jatuh tempo hari ini"}</small></button>
-      <button type="button" onClick={() => go("leads", "kurang")}><span>Data belum lengkap</span><b>{nf(missing)}</b><small>PIC, jabatan, atau perusahaan</small></button>
-      <button type="button" onClick={() => go("papan")}><span>Nilai yang berjalan</span><b>{rupiah(running)}</b><small>dari {nf(open_.length)} leads terbuka</small></button>
+      <button type="button" onClick={() => go("leads")}><span><UsersRound size={18} aria-hidden="true" />Total leads</span><b>{nf(leads.length)}</b><small>{fresh ? `${nf(fresh)} belum dihubungi` : "semua sudah dihubungi"}</small></button>
+      <button type="button" onClick={() => go("leads", "due")}><span><CalendarClock size={18} aria-hidden="true" />Perlu follow-up</span><b>{nf(due.length)}</b><small className={late ? "sw-late" : undefined}>{late ? `${nf(late)} terlambat` : "jatuh tempo hari ini"}</small></button>
+      <button type="button" onClick={() => go("leads", "kurang")}><span><CircleAlert size={18} aria-hidden="true" />Data belum lengkap</span><b>{nf(missing)}</b><small>PIC, jabatan, atau perusahaan</small></button>
+      <button type="button" onClick={() => go("papan")}><span><Wallet size={18} aria-hidden="true" />Nilai yang berjalan</span><b title={rupiah(running)}>{running < 1e9 ? rupiah(running) : `Rp${(running / 1e9).toLocaleString("id-ID", { maximumFractionDigits: 2 })} miliar`}</b><small>dari {nf(open_.length)} leads terbuka</small></button>
     </div>
+
+    {data.leads.length > 0 && <div className="sw-desk"><Board mini={go} /><CallList key={who} leads={leads} today={today} /></div>}
 
     <div className="sw-wide">
       <Trend leads={leads} />
@@ -155,17 +175,8 @@ export default function Home({ go }: { go: Go }) {
     <div className={admin && !who ? "sw-three" : "sw-two"}>
       <Funnel leads={leads} />
       <section className="sw-card" aria-labelledby="sw-source"><div className="sw-card-head"><h2 id="sw-source">Sumber leads</h2></div>
-        <Bars rows={SOURCES.map(s => ({ key: s, label: SOURCE[s], value: leads.filter(l => l.source === s).length })).sort((a, b) => b.value - a.value)} /></section>
+        <Bars rows={SOURCES.map(s => ({ key: s, label: SOURCE[s], value: leads.filter(l => l.source === s).length })).filter(r => r.value > 0).sort((a, b) => b.value - a.value)} /></section>
       {admin && !who && <Performance go={go} />}
-    </div>
-
-    <div className="sw-two">
-      <section className="sw-card" aria-labelledby="sw-due"><div className="sw-card-head"><h2 id="sw-due">Follow-up hari ini</h2>{due.length > 0 && <p>{due.length} leads</p>}</div>
-        {due.length ? <LeadRows leads={due} today={today} side={l => <FollowUp lead={l} today={today} />} />
-          : <p className="sw-empty"><CalendarCheck size={20} aria-hidden="true" /> Tidak ada follow-up yang jatuh tempo. Jadwal berikutnya diisi saat mencatat kegiatan.</p>}</section>
-      <section className="sw-card" aria-labelledby="sw-stale"><div className="sw-card-head"><h2 id="sw-stale">Lama tidak disentuh</h2>{stale.length > 0 && <p>{stale.length} leads</p>}</div>
-        {stale.length ? <LeadRows leads={stale} today={today} side={l => `${staleDays(l, today)} hari`} />
-          : <p className="sw-empty"><CalendarCheck size={20} aria-hidden="true" /> Aman. Leads tanpa jadwal yang didiamkan 7 hari akan muncul di sini.</p>}</section>
     </div>
 
     {!who && data.recent.length > 0 && <section className="sw-card" aria-labelledby="sw-recent"><div className="sw-card-head"><h2 id="sw-recent">Kegiatan terbaru</h2></div>

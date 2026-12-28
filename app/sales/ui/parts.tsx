@@ -47,6 +47,8 @@ export function Drawer({ title, sub, onClose, children }: { title: string; sub?:
   </dialog>;
 }
 
+export const Avatar = ({ lead }: { lead: Lead }) => <span className="sw-ava" aria-hidden="true">{leadName(lead).replace(/^(PT|CV|dr\.?)\s+/i, "").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase()}</span>;
+
 export const StatusPill = ({ status }: { status: Status }) => <span className={`sw-pill sw-${status}`}>{STATUS[status]}</span>;
 
 const ICON = { wa: <WhatsApp size={18} />, telepon: <Phone size={17} aria-hidden="true" />, email: <Mail size={17} aria-hidden="true" /> };
@@ -67,8 +69,8 @@ export function Copy({ text }: { text: string }) {
     {done ? <Check size={16} aria-hidden="true" /> : <CopyIcon size={15} aria-hidden="true" />}</button>;
 }
 
-/** Hanya ikon, untuk kartu Papan dan daftar di Beranda. */
-export const ContactIcons = ({ lead }: { lead: Lead }) => <span className="sw-links">{contactsOf(lead).map(c => <ContactLink key={c.kind} lead={lead} contact={c} />)}</span>;
+/** Hanya ikon, untuk kartu Papan dan daftar di Beranda. `one` = cukup kontak utama. */
+export const ContactIcons = ({ lead, one }: { lead: Lead; one?: boolean }) => <span className="sw-links">{contactsOf(lead).slice(0, one ? 1 : undefined).map(c => <ContactLink key={c.kind} lead={lead} contact={c} />)}</span>;
 
 /** Ikon, isi kontak, dan tombol salin, untuk tabel Leads. */
 export function ContactLines({ lead }: { lead: Lead }) {
