@@ -40,7 +40,7 @@ export const PLANS: Plan[] = [
     features: [
       ["Reputasi", "Pantau berita media online tentang brand Anda. Berita baru dicari setiap 15 menit."],
       ["Sentimen dan laporan Reputasi", "Berita positif, netral, atau negatif, lalu unduh PDF-nya."],
-      ["Penanganan Isu", "Jadikan berita negatif sebagai isu, lalu atur langkah respons, pernyataan, dan tanya jawab wartawan."],
+      ["Penanganan Isu", "Atur respons untuk berita negatif, atau susun rencana menggeser artikel lama dari halaman 1 Google."],
       ["Performa Website", "Hubungkan Google Search Console untuk 10 website. Lihat pencarian brand sebelum dan sesudah berita tayang."],
       ["ESG lengkap", "Aturan yang terkait, hal yang belum terpenuhi, dan laporan PDF."],
       ["Quotation dan Invoice", "Penawaran dan tagihan ke klien, lengkap dengan Laporan Keuangan. Untuk akun agensi."],
@@ -101,7 +101,7 @@ export const COMPARE: { title: string; rows: Row[] }[] = [
     { label: "Berita per bulan", hint: "Batas berita yang masuk ke Reputasi", cells: [false, "20.000", "60.000", "Khusus"] },
     { label: "Dashboard dan sentimen", hint: "Berita positif, netral, dan negatif, Share of Voice, dan media teratas", cells: FROM_BUSINESS },
     { label: "Laporan Reputasi PDF", cells: FROM_BUSINESS },
-    { label: "Penanganan Isu", hint: "Langkah respons, juru bicara, pernyataan singkat, tanya jawab wartawan, dan laporan PDF", cells: FROM_BUSINESS },
+    { label: "Penanganan Isu", hint: "Langkah respons, juru bicara, pernyataan singkat, tanya jawab wartawan, rencana geser artikel lama di Google, dan laporan PDF", cells: FROM_BUSINESS },
     { label: "Kompetitor", hint: "Bandingkan Share of Voice, Brand Positioning, dan Coverage Race dengan pesaing", cells: FROM_PRO }
   ] },
   { title: "SEO dan website", rows: [
