@@ -3,7 +3,7 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { sales } from "../actions";
 import type { Channel } from "../pesan";
-import type { AttendanceToday, LeadDetail, Result, Workspace as Data } from "../types";
+import { GROUPS, isDue, type AttendanceToday, type LeadDetail, type Result, type Workspace as Data } from "../types";
 import Attendance from "./Attendance";
 import Board from "./Board";
 import Home from "./Home";
@@ -12,6 +12,7 @@ import LeadDrawer from "./LeadDrawer";
 import Leads from "./Leads";
 import PasswordDrawer from "./PasswordDrawer";
 import SalesBar, { tabHref, type Focus, type Go, type Tab } from "./SalesBar";
+import SendQueue from "./SendQueue";
 import Team from "./Team";
 import { DeskProvider, type Desk } from "./parts";
 
@@ -23,6 +24,7 @@ export default function Workspace({ initial }: { initial: Data }) {
   const wanted = params.get("tab");
   const tab: Tab = wanted === "leads" || wanted === "papan" || wanted === "absensi" || (wanted === "tim" && admin) ? wanted as Tab : "beranda";
   const panel = params.get("panel");
+  const queue = GROUPS.find(g => panel === `kirim-${g}`);
   const wantsText = params.get("tulis");
   const write: Channel | null = wantsText === "wa" || wantsText === "email" ? wantsText : null;
   const seen = params.get("lihat");
@@ -73,7 +75,7 @@ export default function Workspace({ initial }: { initial: Data }) {
 
   return <DeskProvider value={desk}>
     <div className="sw">
-      <SalesBar name={data.me.name} admin={admin} active={tab} go={go} onPassword={() => open("password")} />
+      <SalesBar name={data.me.name} admin={admin} active={tab} due={data.leads.filter(l => isDue(l, data.today)).length} go={go} onPassword={() => open("password")} />
       <main className="sw-wrap sw-main" key={here}>
         {tab === "beranda" && <Home go={go} />}
         {tab === "leads" && <Leads focus={focus || null} />}
@@ -81,7 +83,7 @@ export default function Workspace({ initial }: { initial: Data }) {
         {tab === "absensi" && <Attendance />}
         {tab === "tim" && <Team />}
       </main>
-      {panel === "impor" ? <ImportDrawer /> : panel === "password" ? <PasswordDrawer /> : panel ? <LeadDrawer key={panel} id={panel} write={write} /> : null}
+      {panel === "impor" ? <ImportDrawer /> : panel === "password" ? <PasswordDrawer /> : queue ? <SendQueue first={queue} /> : panel ? <LeadDrawer key={panel} id={panel} write={write} /> : null}
     </div>
   </DeskProvider>;
 }

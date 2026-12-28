@@ -87,6 +87,20 @@ export const staleDays = (l: Lead, today: string) => isOpen(l) && !l.next_follow
 export const isStale = (l: Lead, today: string) => staleDays(l, today) >= STALE_DAYS;
 export const isDue = (l: Lead, today: string) => isOpen(l) && !!l.next_follow_up && l.next_follow_up <= today;
 
+/** Kelompok leads yang perlu dihubungi. Satu lead hanya masuk satu kelompok. */
+export type Group = "due" | "baru" | "diam";
+export const GROUP: Record<Group, { label: string; hint: string }> = {
+  due: { label: "Follow-up", hint: "Jadwalnya hari ini atau sudah lewat" },
+  baru: { label: "Baru", hint: "Belum pernah dihubungi" },
+  diam: { label: "Didiamkan", hint: `${STALE_DAYS} hari atau lebih tanpa kabar dan tanpa jadwal` }
+};
+export const GROUPS = Object.keys(GROUP) as Group[];
+export function leadsIn(leads: Lead[], g: Group, today: string): Lead[] {
+  if (g === "due") return leads.filter(l => isDue(l, today)).sort((a, b) => a.next_follow_up!.localeCompare(b.next_follow_up!));
+  if (g === "baru") return leads.filter(l => l.status === "baru" && !isDue(l, today));
+  return leads.filter(l => l.status !== "baru" && isStale(l, today)).sort((a, b) => staleDays(b, today) - staleDays(a, today));
+}
+
 export const rupiah = (n: number) => `Rp${n.toLocaleString("id-ID")}`;
 export const digits = (s: string) => s.replace(/\D/g, "");
 /** Kode area dua angka (021, 022, 024, 031, 061); kode area lain tiga angka. */

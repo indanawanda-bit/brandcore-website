@@ -8,7 +8,7 @@ import { NameForm } from "./PasswordDrawer";
 import { Segmented } from "./charts";
 import { Err, useDesk } from "./parts";
 
-type Props = { lead: Lead; channel: Channel; activities: Activity[] | null; loadError: string; onLogged: (a: Activity[]) => void };
+type Props = { lead: Lead; channel: Channel; activities: Activity[] | null; loadError: string; onLogged: (a: Activity[]) => void; /** Di Kirim beruntun: setelah dicatat, lanjut ke lead berikutnya. */ inQueue?: boolean };
 
 const reveal = (el: HTMLElement | null) => el?.scrollIntoView({ block: "end" });
 
@@ -19,7 +19,7 @@ export default function Composer(p: Props) {
   return <Editor {...p} activities={p.activities} />;
 }
 
-function Editor({ lead, channel, activities, onLogged }: Props & { activities: Activity[] }) {
+function Editor({ lead, channel, activities, onLogged, inQueue }: Props & { activities: Activity[] }) {
   const { data, open, run } = useDesk();
   const { me, today, templates } = data;
   const [first] = useState(() => {
@@ -48,12 +48,12 @@ function Editor({ lead, channel, activities, onLogged }: Props & { activities: A
     setState({ busy: true });
     const r = await run<LeadDetail>("activity_add", { lead_id: lead.id, type: channel === "wa" ? "chat" : "email", note: `Kirim pesan: ${template.name}`, ...(future && remind && { next_follow_up: next }) });
     if (!r.data) return setState({ error: r.error });
-    onLogged(r.data.activities); open(lead.id);
+    onLogged(r.data.activities); if (!inQueue) open(lead.id);
   };
   const same = TEMPLATES.filter(t => t.status === lead.status), others = TEMPLATES.filter(t => t.status !== lead.status);
   return <div className="sw-write">
-    <div className="sw-write-msg"><button type="button" className="textlink" onClick={() => open(lead.id)}><ArrowLeft size={17} aria-hidden="true" /> Detail lead</button>
-      {contacts.filter(c => c.kind !== "telepon").length > 1 && <Segmented label="Kirim lewat" value={channel} onChange={c => open(lead.id, c)} options={[{ id: "wa", label: "WhatsApp" }, { id: "email", label: "Email" }]} />}</div>
+    {!inQueue && <div className="sw-write-msg"><button type="button" className="textlink" onClick={() => open(lead.id)}><ArrowLeft size={17} aria-hidden="true" /> Detail lead</button>
+      {contacts.filter(c => c.kind !== "telepon").length > 1 && <Segmented label="Kirim lewat" value={channel} onChange={c => open(lead.id, c)} options={[{ id: "wa", label: "WhatsApp" }, { id: "email", label: "Email" }]} />}</div>}
     {!senderName(me.name) && <div className="sw-tip-box"><p>Nama akun ini masih &quot;{me.name}&quot;, jadi pesannya memakai &quot;tim BrandCore&quot;. Isi nama Anda supaya lebih personal.</p>
       <NameForm onSaved={() => { const el = document.querySelector<HTMLInputElement>("#pw-name"); if (el && !edited) setMsg(write({ sender: el.value })); }} /></div>}
     <div className="sw-form">
@@ -78,7 +78,7 @@ function Editor({ lead, channel, activities, onLogged }: Props & { activities: A
     {sent ? <section className="sw-sent" aria-live="polite" ref={reveal}><h3>Pesannya sudah terkirim?</h3>
       {future && <label className="sw-check"><input type="checkbox" checked={remind} onChange={e => setRemind(e.target.checked)} /> Ingatkan follow-up {shortDate(next, today)}</label>}
       <Err>{state.error}</Err>
-      <div className="sw-submit"><button type="button" className="btn btn-primary btn-sm" disabled={state.busy} onClick={log}>{state.busy ? "Mencatat..." : "Catat sebagai kegiatan"}</button><button type="button" className="btn btn-secondary btn-sm" onClick={() => setSent(false)}>Belum dikirim</button></div></section>
+      <div className="sw-submit"><button type="button" className="btn btn-primary btn-sm" disabled={state.busy} onClick={log}>{state.busy ? "Mencatat..." : inQueue ? "Sudah, lanjut" : "Catat sebagai kegiatan"}</button><button type="button" className="btn btn-secondary btn-sm" onClick={() => setSent(false)}>Belum dikirim</button></div></section>
       : <p className="sw-hint">{channel === "wa" ? `WhatsApp terbuka ke ${target.text} dengan pesan ini.` : `Email ke ${target.text} terbuka dengan isi ini.`} Anda tetap menekan tombol kirim sendiri.</p>}
   </div>;
 }

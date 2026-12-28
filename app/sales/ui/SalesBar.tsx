@@ -19,7 +19,7 @@ const TABS = [
 export const tabHref = (id: string, focus?: Focus) => id === "materi" ? "/sales/materi" : id === "beranda" ? "/sales" : `/sales?tab=${id}${focus ? `&lihat=${focus}` : ""}`;
 
 /** Menu samping seperti CorePR; di HP dibuka dan ditutup lewat tombol menu. `name` kosong = masuk dengan password lama (hanya Materi). */
-export default function SalesBar({ name, admin, active, go, onPassword }: { name?: string; admin?: boolean; active: Tab | "materi"; go?: Go; onPassword?: () => void }) {
+export default function SalesBar({ name, admin, active, due = 0, go, onPassword }: { name?: string; /** Follow-up yang jatuh tempo, ditulis di samping menu Leads. */ due?: number; admin?: boolean; active: Tab | "materi"; go?: Go; onPassword?: () => void }) {
   const [menu, setMenu] = useState(false);
   const [side, setSide] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -32,7 +32,7 @@ export default function SalesBar({ name, admin, active, go, onPassword }: { name
     {name && <nav className="sw-tabs" aria-label="Menu ruang kerja">
       {TABS.filter(t => admin || !("admin" in t)).map(t => <a key={t.id} href={tabHref(t.id)} aria-current={active === t.id ? "page" : undefined}
         onClick={e => { if (go && t.id !== "materi" && !e.metaKey && !e.ctrlKey) { e.preventDefault(); setSide(false); go(t.id); } }}>
-        <t.icon size={18} strokeWidth={1.8} aria-hidden="true" />{t.label}
+        <t.icon size={18} strokeWidth={1.8} aria-hidden="true" />{t.label}{t.id === "leads" && due > 0 && <em title={`${due} perlu follow-up`}>{due}<span className="sr-only"> perlu follow-up</span></em>}
       </a>)}
     </nav>}
     <div className="sw-user" onKeyDown={e => e.key === "Escape" && setMenu(false)} onBlur={e => !e.currentTarget.contains(e.relatedTarget) && setMenu(false)}>
