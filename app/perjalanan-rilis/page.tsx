@@ -24,10 +24,22 @@ const PREPARE: [string, string][] = [
 ];
 
 export default function Page() {
+  const howToLd = {
+    "@type": "HowTo",
+    name: "Cara Menerbitkan Press Release di Media Online lewat BrandCore & CorePR",
+    description: "Alur penerbitan press release dari pemilihan media hingga laporan tautan tayang di CorePR.",
+    step: STAGES.map((s, idx) => ({
+      "@type": "HowToStep",
+      position: idx + 1,
+      name: s.name,
+      text: `${s.you} ${s.us}`
+    }))
+  };
   return <KenaliPage path="perjalanan-rilis" title="Perjalanan satu rilis, dari bahan sampai jadi berita"
     lead="Lihat siapa mengerjakan apa di setiap tahap, dan status apa yang muncul di layar Anda."
     actions={<><Link className="btn btn-primary btn-lg" href="/katalog-media">Buka Katalog Media</Link><a className="btn btn-secondary btn-lg" href="#tahap">Lihat tahapnya</a></>}
-    face={<AppDemo script="distribution" caption="Ilustrasi CorePR dengan data contoh." />}>
+    face={<AppDemo script="distribution" caption="Ilustrasi CorePR dengan data contoh." />}
+    extraLd={[howToLd]}>
     <div id="tahap"><Block id="tahap-title" title="Siapa mengerjakan apa" lead="Statusnya bisa Anda lihat kapan saja di menu Pesanan Saya di CorePR.">
       <table className="kn-table kn-stages">
         <thead><tr><th scope="col">Tahap</th><th scope="col">Anda</th><th scope="col">Tim BrandCore</th><th scope="col">Status di CorePR</th></tr></thead>

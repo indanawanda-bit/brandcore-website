@@ -46,6 +46,11 @@ export default function MediaCatalog({ initial, total }: { initial: CatalogMedia
   const { buy, detail, dialog } = useMediaDialog();
 
   useEffect(() => {
+    const qParam = new URLSearchParams(window.location.search).get("q");
+    if (qParam) setQuery(qParam);
+  }, []);
+
+  useEffect(() => {
     const ctl = new AbortController();
     setFailed(false);
     fetch(CATALOG_API, { signal: ctl.signal })

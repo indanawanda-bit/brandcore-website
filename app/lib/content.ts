@@ -133,14 +133,14 @@ export const REMOVED_PAGES = ["press-release", "services/press-release-distribut
 
 /** Tautan terkait di bawah setiap halaman layanan (internal linking). */
 export const RELATED: Record<string, string[]> = {
-  "jasa-press-release": ["jasa-distribusi-media", "services/pr-consulting", "services/media-intelligence", "products/corepr"],
-  "jasa-distribusi-media": ["jasa-press-release", "products/corepr", "services/seo", "services/media-intelligence"],
-  "services/seo": ["jasa-press-release", "jasa-distribusi-media", "services/digital-campaign"],
+  "jasa-press-release": ["katalog-media", "jasa-distribusi-media", "press-release-atau-advertorial", "kalau-berita-tidak-tayang", "products/corepr"],
+  "jasa-distribusi-media": ["katalog-media", "jasa-press-release", "perjalanan-rilis", "kalau-berita-tidak-tayang", "products/corepr"],
+  "services/seo": ["jasa-press-release", "katalog-media", "jasa-distribusi-media", "services/digital-campaign"],
   "services/pr-consulting": ["jasa-press-release", "services/reputation-management", "services/media-intelligence"],
   "services/media-intelligence": ["services/reputation-management", "services/pr-consulting", "products/corepr"],
   "services/digital-campaign": ["services/seo", "jasa-distribusi-media", "services/pr-consulting"],
   "services/reputation-management": ["services/media-intelligence", "services/pr-consulting", "jasa-press-release"],
   "services/digital-intelligence": ["services/media-intelligence", "products/corepr"],
-  "industries/corporate": ["jasa-press-release", "services/pr-consulting", "services/seo", "industries/government"],
+  "industries/corporate": ["jasa-press-release", "katalog-media", "services/pr-consulting", "services/seo"],
   "industries/government": ["jasa-distribusi-media", "services/media-intelligence", "services/pr-consulting", "industries/corporate"]
 };

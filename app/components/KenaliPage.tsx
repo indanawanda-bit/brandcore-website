@@ -8,9 +8,11 @@ import { WA_URL, pageLd } from "../lib/seo";
 export const waLink = (text: string) => WA_URL + "?text=" + encodeURIComponent(text);
 
 /** Kerangka halaman di menu Kenali Kami: pembuka dengan ilustrasi di kanan, lalu isi. */
-export default function KenaliPage({ path, title, lead, actions, face, children }: { path: string; title: string; lead: string; actions?: ReactNode; face: ReactNode; children: ReactNode }) {
+export default function KenaliPage({ path, title, lead, actions, face, extraLd, children }: { path: string; title: string; lead: string; actions?: ReactNode; face: ReactNode; extraLd?: object[]; children: ReactNode }) {
+  const baseLd = pageLd(path);
+  const ld = extraLd?.length ? { ...baseLd, "@graph": [...baseLd["@graph"], ...extraLd] } : baseLd;
   return <main className="page-story">
-    <JsonLd data={pageLd(path)} />
+    <JsonLd data={ld} />
     <section className="page-hero"><div className="shell">
       <Breadcrumbs path={path} />
       <div className="kr-hero">
