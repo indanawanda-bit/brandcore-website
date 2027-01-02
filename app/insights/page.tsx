@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Breadcrumbs from "../components/Breadcrumbs";
 import { insightPhoto } from "../lib/insight-photos";
 import JsonLd from "../components/JsonLd";
-import { pageLd, pageMetadata } from "../lib/seo";
+import { SITE_URL, canonical, pageLd, pageMetadata } from "../lib/seo";
 export const revalidate=600;
 type Article={id:string;slug:string;title:string;excerpt:string;category:string;cover_image_url:string|null;author_name:string;published_at:string};
 async function getArticles():Promise<Article[]>{
@@ -11,9 +12,30 @@ export const metadata=pageMetadata("insights");
 const date=(d:string)=>new Date(d).toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 export default async function InsightsPage(){
  const articles=await getArticles();
+ const baseLd=pageLd("insights");
+ const insightsLd={
+  ...baseLd,
+  "@graph":[
+   ...baseLd["@graph"],
+   {
+    "@type":"CollectionPage",
+    "@id":canonical("insights")+"#collection",
+    url:canonical("insights"),
+    name:"Insights BrandCore: Artikel PR, Press Release & SEO",
+    inLanguage:"id-ID",
+    isPartOf:{"@id":SITE_URL+"/#website"},
+    ...(articles.length>0?{mainEntity:{
+     "@type":"ItemList",
+     numberOfItems:articles.length,
+     itemListElement:articles.slice(0,20).map((a,i)=>({"@type":"ListItem",position:i+1,url:canonical("insights/"+a.slug),name:a.title}))
+    }}:{})
+   }
+  ]
+ };
  return <main>
-  <JsonLd data={pageLd("insights")} />
+  <JsonLd data={insightsLd} />
   <section className="page-hero"><div className="shell">
+   <Breadcrumbs path="insights" />
    <h1>Artikel PR, media relations &amp; SEO</h1>
    <p className="lead">Perspektif dan analisis tentang komunikasi strategis, reputasi, media intelligence, SEO, GEO, dan perkembangan ekosistem digital.</p>
   </div></section>

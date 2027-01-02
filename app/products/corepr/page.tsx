@@ -1,7 +1,7 @@
 import Write from "../../components/Write";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata, pageLd, SITE_URL as SITE, WA_URL } from "../../lib/seo";
+import { faqLd, OG_IMAGE_URL, pageMetadata, pageLd, SITE_URL as SITE, WA_URL } from "../../lib/seo";
 import JsonLd from "../../components/JsonLd";
 import Breadcrumbs from "../../components/Breadcrumbs";
 import AppDemo from "../../components/demo/AppDemo";
@@ -58,9 +58,41 @@ const faq = [
 ];
 
 export default function CorePRPage() {
+  const baseLd = pageLd("products/corepr");
+  const coreprLd = {
+    ...baseLd,
+    "@graph": [
+      ...baseLd["@graph"],
+      {
+        "@type": "SoftwareApplication",
+        name: "CorePR",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        inLanguage: "id-ID",
+        url: "https://apps.brandcore.id",
+        screenshot: OG_IMAGE_URL,
+        description: "Aplikasi manajemen PR, marketplace distribusi press release, AI media monitoring, dan pelaporan publikasi dari BrandCore Indonesia.",
+        featureList: features.map(([title]) => title),
+        publisher: { "@id": SITE + "/#organization" },
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "IDR",
+          lowPrice: "899000",
+          highPrice: "2499000",
+          offerCount: 3,
+          offers: [
+            { "@type": "Offer", name: "CorePR Starter", price: "899000", priceCurrency: "IDR", url: `${SITE}/products/corepr#harga-corepr` },
+            { "@type": "Offer", name: "CorePR Business", price: "1390000", priceCurrency: "IDR", url: `${SITE}/products/corepr#harga-corepr` },
+            { "@type": "Offer", name: "CorePR Professional", price: "2499000", priceCurrency: "IDR", url: `${SITE}/products/corepr#harga-corepr` }
+          ]
+        }
+      },
+      faqLd(faq.map(([q, a]) => ({ q, a })))
+    ]
+  };
   return (
     <main className="page-story">
-      <JsonLd data={{...pageLd("products/corepr"), "@graph":[...pageLd("products/corepr")["@graph"], {"@type":"SoftwareApplication",name:"CorePR",applicationCategory:"BusinessApplication",operatingSystem:"Web",url:"https://apps.brandcore.id",description:"Aplikasi manajemen PR dan distribusi media dari BrandCore.",publisher:{"@id":SITE+"/#organization"},offers:{"@type":"AggregateOffer",priceCurrency:"IDR",lowPrice:"899000",highPrice:"2499000",offerCount:3}}]}} />
+      <JsonLd data={coreprLd} />
 
       <section className="hero hero-sub"><div className="shell hero-grid has-demo">
         <Breadcrumbs path="products/corepr" />

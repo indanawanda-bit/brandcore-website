@@ -4,7 +4,7 @@ import JsonLd from "../../components/JsonLd";
 import { insightPhoto } from "../../lib/insight-photos";
 import { SITE_URL, canonical } from "../../lib/seo";
 export const revalidate=600;
-type Article={id:string;slug:string;title:string;excerpt:string;content:string;category:string;cover_image_url:string|null;author_name:string;seo_title:string|null;seo_description:string|null;published_at:string};
+type Article={id:string;slug:string;title:string;excerpt:string;content:string;category:string;cover_image_url:string|null;author_name:string;seo_title:string|null;seo_description:string|null;published_at:string;updated_at?:string|null};
 async function getArticle(slug:string):Promise<Article|null>{
  try{const r=await fetch("https://apps.brandcore.id/api/public/insights?slug="+encodeURIComponent(slug),{next:{revalidate:600}});if(!r.ok)return null;const j=await r.json();return j.article||null;}catch{return null;}
 }
@@ -47,7 +47,12 @@ function safeArticleHtml(content:string){
   const t=tag.toLowerCase(),allowed=["p","h2","h3","h4","ul","ol","li","strong","b","em","i","u","blockquote","a","img","br"];
   if(!allowed.includes(t))return "";
   if(t==="img"){const src=attrs.match(/\bsrc\s*=\s*("|')(https?:\/\/[^"']+)\1/i)?.[2];const alt=attrs.match(/\balt\s*=\s*("|')([^"']*)\1/i)?.[2]||"";return src?'<img src="'+src+'" alt="'+escapeHtml(alt)+'" loading="lazy" />':"";}
-  if(t==="a"){const href=attrs.match(/\bhref\s*=\s*("|')(https?:\/\/[^"']+)\1/i)?.[2];return href?'<a href="'+href+'" target="_blank" rel="noopener noreferrer">':"<span>";}
+  if(t==="a"){
+   const href=attrs.match(/\bhref\s*=\s*("|')((?:https?:\/\/|\/)[^"']+)\1/i)?.[2];
+   if(!href)return "<span>";
+   const isInternal=href.startsWith("/")||/^https?:\/\/(www\.)?brandcore\.id(\/|$)/i.test(href);
+   return isInternal?'<a href="'+href+'">':'<a href="'+href+'" target="_blank" rel="noopener noreferrer">';
+  }
   return "<"+t+">";
  }).replace(/<\/([a-z][a-z0-9]*)\s*>/gi,(all,tag)=>{const t=tag.toLowerCase();return ["p","h2","h3","h4","ul","ol","li","strong","b","em","i","u","blockquote","a"].includes(t)?"</"+t+">":t==="a"?"</span>":"";});
 }
@@ -65,7 +70,7 @@ function articleLd(a:Article){
  // Penulis bernama BrandCore = organisasi, bukan orang.
  const author=!a.author_name||/brandcore/i.test(a.author_name)?org:{"@type":"Person",name:a.author_name};
  return {"@context":"https://schema.org","@graph":[
-  {"@type":"BlogPosting","@id":url+"#article",headline:a.title,description:a.seo_description||a.excerpt,image:insightPhoto(a).src,datePublished:a.published_at||undefined,author,publisher:org,mainEntityOfPage:url,inLanguage:"id-ID"},
+  {"@type":"BlogPosting","@id":url+"#article",headline:a.title,description:a.seo_description||a.excerpt,image:insightPhoto(a).src,articleSection:a.category||undefined,datePublished:a.published_at||undefined,dateModified:a.updated_at||a.published_at||undefined,author,publisher:org,mainEntityOfPage:{"@type":"WebPage","@id":url},inLanguage:"id-ID"},
   {"@type":"BreadcrumbList",itemListElement:[["Beranda",SITE_URL],["Insights",canonical("insights")],[a.title,url]].map(([name,item],i)=>({"@type":"ListItem",position:i+1,name,item}))}
  ]};
 }
@@ -73,7 +78,7 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
  const {slug}=await params;const a=await getArticle(slug);if(!a)return {};
  const name=a.seo_title||a.title,url=canonical("insights/"+a.slug);
  // Judul panjang tampil tanpa akhiran "| BrandCore" supaya tidak terpotong di Google.
- return {title:name.length>48?{absolute:name}:name,description:a.seo_description||a.excerpt,alternates:{canonical:url},openGraph:{type:"article",locale:"id_ID",siteName:"BrandCore Indonesia",url,publishedTime:a.published_at||undefined,title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]},twitter:{card:"summary_large_image",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]}};
+ return {title:name.length>48?{absolute:name}:name,description:a.seo_description||a.excerpt,alternates:{canonical:url},openGraph:{type:"article",locale:"id_ID",siteName:"BrandCore Indonesia",url,publishedTime:a.published_at||undefined,modifiedTime:a.updated_at||a.published_at||undefined,section:a.category||undefined,title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]},twitter:{card:"summary_large_image",title:a.seo_title||a.title,description:a.seo_description||a.excerpt,images:[insightPhoto(a).src]}};
 }
 export default async function InsightArticlePage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params;const a=await getArticle(slug);if(!a)notFound();

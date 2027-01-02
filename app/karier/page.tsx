@@ -83,8 +83,30 @@ function Role({ job }: { job: Job }) {
 }
 
 export default function KarierPage() {
+  const baseLd = pageLd("karier");
+  const jobsLd = JOBS.map(job => ({
+    "@type": "JobPosting",
+    title: job.title,
+    description: `${job.intro} ${job.tasks.join(" ")}`,
+    datePosted: "2027-01-01",
+    employmentType: "CONTRACTOR",
+    hiringOrganization: {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "BrandCore Indonesia",
+      sameAs: SITE_URL
+    },
+    jobLocation: {
+      "@type": "Place",
+      address: { "@type": "PostalAddress", addressLocality: "Kab. Bogor", addressCountry: "ID" }
+    },
+    applicantLocationRequirements: { "@type": "Country", name: "Indonesia" },
+    directApply: true
+  }));
+  const karierLd = { ...baseLd, "@graph": [...baseLd["@graph"], ...jobsLd] };
+
   return <main className="page-story">
-    <JsonLd data={pageLd("karier")} />
+    <JsonLd data={karierLd} />
     {JOBS.map(job => <Role key={job.title} job={job} />)}
     {JOBS.length === 0 && <section className="page-hero"><div className="shell">
       <Breadcrumbs path="karier" />

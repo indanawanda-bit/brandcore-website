@@ -2,7 +2,7 @@ import Link from "next/link";
 import Closing from "../components/Closing";
 import KenaliPage, { Block, waLink } from "../components/KenaliPage";
 import { WhatsApp } from "../components/Icons";
-import { pageMetadata } from "../lib/seo";
+import { faqLd, pageMetadata } from "../lib/seo";
 
 export const metadata = pageMetadata("kalau-berita-tidak-tayang");
 
@@ -36,9 +36,15 @@ function Status() {
 }
 
 export default function Page() {
+  const guaranteeFaq = faqLd([
+    { q: "Apa yang terjadi jika press release gagal tayang atau ditolak media?", a: "Anda memiliki dua pilihan langsung di menu Pesanan Saya di CorePR: pindah ke media lain (jika harganya sama tanpa biaya tambahan, lebih mahal bayar selisihnya, lebih murah sisanya kembali) atau ajukan pengembalian dana 100% tanpa potongan." },
+    { q: "Bagaimana proses pengembalian dana (refund) 100%?", a: "Untuk pembayaran lewat Transfer BCA atau QRIS, dana ditransfer kembali ke rekening Anda. Untuk pembayaran memakai Kredit Layanan, dana langsung kembali menjadi kredit atau dapat ditransfer ke rekening jika Anda memilihnya." },
+    { q: "Mana layanan yang bergaransi tayang?", a: "Sebagian besar Advertorial di katalog BrandCore bergaransi tayang selama produk dan isi sesuai kebijakan redaksi. Press Release tidak bergaransi karena redaksi menilainya sebagai berita (perkiraan peluang tayang Press Release sekitar 50%, Advertorial sekitar 95%)." }
+  ]);
   return <KenaliPage path="kalau-berita-tidak-tayang" title="Kalau berita Anda tidak tayang"
     lead="Tidak semua materi langsung dimuat. Ini yang terjadi pada pesanan dan dana Anda di setiap keadaan."
-    actions={<a className="btn btn-primary btn-lg" href="#keadaan">Lihat penjelasannya</a>} face={<Status />}>
+    actions={<a className="btn btn-primary btn-lg" href="#keadaan">Lihat penjelasannya</a>} face={<Status />}
+    extraLd={[guaranteeFaq]}>
     <div id="keadaan"><Block id="keadaan-title" title="Lihat dulu statusnya di CorePR">
       <ul className="kn-cases">{CASES.map(c => <li key={c.status} data-reveal><span className={`pill pill-${c.tone}`}>{c.status}</span><div><h3>{c.title}</h3><p>{c.text}</p></div><div><h4>Selanjutnya</h4><p>{c.next}</p></div></li>)}</ul>
     </Block></div>

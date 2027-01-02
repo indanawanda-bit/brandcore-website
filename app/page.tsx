@@ -6,7 +6,7 @@ import ReleaseStory from "./components/ReleaseStory";
 import ServiceVignette from "./components/ServiceVignette";
 import FareBoard, { type Banner } from "./components/FareBoard";
 import { ArrowRight, ArrowUpRight, Check, Eye, FileText, Receipt, ServiceIcon, Target, Users, WhatsApp } from "./components/Icons";
-import { HOME_FAQ, SEO, SITE_URL, WA_URL, faqLd, pageMetadata } from "./lib/seo";
+import { HOME_FAQ, OG_IMAGE_URL, SEO, SITE_URL, WA_URL, faqLd, pageMetadata } from "./lib/seo";
 import { SERVICE_LINKS } from "./lib/nav";
 import { CLIENTS, MEDIA_NETWORK, mediaFavicon } from "./lib/media";
 import { StatsBand, ProofSection, CoverageSection, TeamSection, LatestInsights } from "./components/ProofSections";
@@ -22,7 +22,7 @@ import Write from "./components/Write";
 import { SiteFooter } from "./components/SiteLayout";
 
 export const revalidate = 600;
-export const metadata = { ...pageMetadata(""), title: { absolute: SEO[""].title + " | BrandCore" } };
+export const metadata = { ...pageMetadata(""), title: { absolute: `BrandCore: ${SEO[""].title}` } };
 
 const WA_CONSULT = WA_URL + "?text=" + encodeURIComponent("Halo BrandCore, saya ingin konsultasi kebutuhan PR / publikasi.");
 
@@ -49,7 +49,23 @@ export default async function Home() {
   const bannerPayload = bannerResponse?.ok ? await bannerResponse.json().catch(() => null) : null;
   const bannerEnabled = bannerResponse?.ok ? !!bannerPayload?.banner : true;
   const banner: Banner | null = bannerEnabled ? (bannerPayload?.banner || FALLBACK_BANNER) : null;
-  const homeLd = { "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", "@id": SITE_URL + "/#webpage", url: SITE_URL, name: SEO[""].title, description: SEO[""].description, inLanguage: "id-ID", about: { "@id": SITE_URL + "/#organization" } }, faqLd(HOME_FAQ)] };
+  const homeLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": SITE_URL + "/#webpage",
+        url: SITE_URL,
+        name: `BrandCore: ${SEO[""].title}`,
+        description: SEO[""].description,
+        inLanguage: "id-ID",
+        isPartOf: { "@id": SITE_URL + "/#website" },
+        about: { "@id": SITE_URL + "/#organization" },
+        primaryImageOfPage: { "@type": "ImageObject", url: OG_IMAGE_URL, width: 1200, height: 630 }
+      },
+      faqLd(HOME_FAQ)
+    ]
+  };
   const main = [SERVICE_LINKS[0], SERVICE_LINKS[1], { href: "/products/corepr", label: "Aplikasi CorePR", desc: "Pesan media & buat laporan PR sendiri" }];
   const support = SERVICE_LINKS.slice(2);
 

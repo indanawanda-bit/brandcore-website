@@ -2,7 +2,7 @@ import Closing from "../components/Closing";
 import KenaliPage, { Block, waLink } from "../components/KenaliPage";
 import Link from "next/link";
 import { getCatalog, rupiah } from "../lib/catalog";
-import { pageMetadata } from "../lib/seo";
+import { faqLd, pageMetadata } from "../lib/seo";
 
 export const revalidate = 600;
 export const metadata = pageMetadata("press-release-atau-advertorial");
@@ -46,10 +46,16 @@ export default async function Page() {
   const media = await getCatalog();
   const pr = lowest(media.map(m => m.pr)), adv = lowest(media.map(m => m.adv));
   const rows: [string, string, string][] = pr && adv ? [...COMPARE, ["Harga", pr, adv]] : COMPARE;
+  const compareFaq = faqLd([
+    { q: "Apa perbedaan utama Press Release dan Advertorial?", a: "Press Release ditulis dengan gaya berita tanpa kalimat jualan (300–400 kata, perkiraan tayang sekitar 5 hari kerja), sedangkan Advertorial boleh berisi promosi produk (umumnya 500–800 kata, tayang 1–2 hari kerja) dan umumnya sudah termasuk 2 link dofollow ke website." },
+    { q: "Mana yang lebih cocok jika butuh backlink dofollow untuk SEO?", a: "Advertorial, karena umumnya sudah termasuk 2 link dofollow ke website Anda, sedangkan Press Release biasanya tidak menyertakan link." },
+    { q: "Berapa peluang tayang Press Release dan Advertorial?", a: "Sebagai perkiraan (bukan jaminan redaksi), peluang tayang Press Release sekitar 50% dan Advertorial sekitar 95%. Jika berita tidak tayang di media pilihan, Anda bisa pindah ke media lain atau dana untuk media tersebut kembali 100%." }
+  ]);
   return <KenaliPage path="press-release-atau-advertorial" title="Press Release atau Advertorial?"
     lead="Keduanya tayang di media online, tetapi tujuannya berbeda. Cocokkan dulu dengan kebutuhan Anda."
     actions={<><a className="btn btn-primary btn-lg" href="#cocokkan">Cocokkan kebutuhan</a><Link className="btn btn-secondary btn-lg" href="/katalog-media">Lihat harga tiap media</Link></>}
-    face={<Sheets />}>
+    face={<Sheets />}
+    extraLd={[compareFaq]}>
     <div id="cocokkan"><Block id="cocok-title" title="Kalau kebutuhan Anda ini, pilih yang ini">
       <ul className="kn-needs" data-reveal>{NEEDS.map(([need, pick, why]) => <li key={need}><b>{need}</b><span><strong className={pick === "Advertorial" ? "is-adv" : ""}>{pick}</strong>{why}</span></li>)}</ul>
     </Block></div>
